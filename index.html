@@ -27,7 +27,6 @@
       body { display: none !important; }
     }
 
-    /* Subtle tiled email watermark */
     #watermarkOverlay {
       position: fixed;
       inset: 0;
@@ -36,7 +35,6 @@
       background-repeat: repeat;
     }
 
-    /* Centered screens (Loading / Login / Not Approved) */
     .center-screen {
       min-height: 100vh;
       display: flex;
@@ -70,7 +68,6 @@
       color: #0f172a;
     }
 
-    /* Main app header */
     header { background: #0f172a; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
     header h1 { margin: 0; font-size: 1.05rem; white-space: nowrap; }
     .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -83,31 +80,98 @@
     .sync-dot.saving { background: #facc15; }
     .sync-dot.error { background: #ef4444; }
 
-    .container { max-width: 820px; margin: 14px auto; padding: 0 12px 40px; position: relative; z-index: 1; }
+    .container { max-width: 820px; margin: 14px auto; padding: 0 12px 44px; position: relative; z-index: 1; }
     .notice-banner { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; border-radius: 8px; padding: 9px 12px; font-size: 0.82rem; margin-bottom: 12px; display: none; }
+    .info-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 8px; padding: 8px 12px; font-size: 0.82rem; margin-bottom: 12px; line-height: 1.4; }
+    .sub-note { font-size: 0.79rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 10px; margin: 6px 0 8px; }
 
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
-    .tab-btn { flex: 1; padding: 10px 6px; border: none; border-radius: 8px; background: #e2e8f0; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab-btn { flex: 1; padding: 10px 6px; border: none; border-radius: 8px; background: #e2e8f0; font-weight: 600; font-size: 0.88rem; cursor: pointer; color: #1e293b; }
     .tab-btn.active { background: #2563eb; color: #fff; }
+
+    .dir-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.82rem; color: #475569; gap: 8px; }
+    .collapse-btn { background: #e2e8f0; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; color: #1e293b; }
+    .collapse-btn:hover { background: #cbd5e1; }
+
+    /* Hierarchical collapsible accordion tree */
+    .tree-group { margin-bottom: 8px; }
+    .tree-row {
+      width: 100%;
+      text-align: left;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: #0f172a;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .tree-row:hover { background: #eff6ff; border-color: #2563eb; }
+    .tree-row.depth-0 {
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      border-left: 4px solid #2563eb;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .tree-row.depth-0.open { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; background: #f8fafc; }
+    .tree-row.depth-1 {
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #f8fafc;
+    }
+    .tree-row.depth-1.folder { border-left: 3px solid #60a5fa; }
+    .tree-row.depth-2 {
+      padding: 9px 11px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      background: #fff;
+    }
+    .tree-left { display: flex; align-items: flex-start; gap: 8px; min-width: 0; line-height: 1.35; }
+    .chevron {
+      display: inline-block;
+      width: 14px;
+      flex-shrink: 0;
+      color: #2563eb;
+      font-size: 0.82rem;
+      margin-top: 2px;
+      transition: transform 0.15s ease;
+    }
+    .tree-row.open .chevron { transform: rotate(90deg); }
+    .leaf-dot { display: inline-block; width: 14px; flex-shrink: 0; text-align: center; color: #94a3b8; font-size: 0.8rem; margin-top: 1px; }
+    .node-num { color: #2563eb; font-weight: 700; margin-right: 4px; }
+    .node-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .count-pill { font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #e2e8f0; color: #334155; white-space: nowrap; }
+    .count-pill.all-done { background: #dcfce7; color: #15803d; }
+    .done-tag { color: #16a34a; font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
+    .empty-tag { color: #94a3b8; font-size: 0.71rem; font-weight: 600; background: #f1f5f9; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+    .tree-children {
+      margin: 6px 0 8px 12px;
+      padding-left: 10px;
+      border-left: 2px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .card { background: #fff; border-radius: 10px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    .subject-title { font-size: 1rem; font-weight: 700; margin: 0 0 10px; color: #0f172a; border-left: 4px solid #2563eb; padding-left: 8px; }
-    .topic-btn { width: 100%; text-align: left; padding: 11px 12px; margin-bottom: 7px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 0.92rem; }
-    .topic-btn:hover { background: #eff6ff; border-color: #2563eb; }
-    .done-tag { color: #16a34a; font-weight: 700; font-size: 0.8rem; margin-left: 8px; white-space: nowrap; }
-    .back-btn { background: #e2e8f0; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin-bottom: 12px; font-weight: 600; }
-    .sub-tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; }
-    .sub-tab { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
+    .back-btn { background: #e2e8f0; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin-bottom: 10px; font-weight: 600; color: #0f172a; }
+    .breadcrumb { font-size: 0.78rem; color: #64748b; margin-bottom: 6px; line-height: 1.35; }
+    .sub-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
+    .sub-tab { flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; font-weight: 600; font-size: 0.84rem; cursor: pointer; white-space: nowrap; color: #1e293b; }
     .sub-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .note-img { max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0; border: 1px solid #e2e8f0; pointer-events: none; }
 
-    /* Match-the-following table & multi-line statements */
     .match-table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.88rem; background: #fff; table-layout: fixed; }
     .match-table th { background: #e2e8f0; color: #0f172a; font-weight: 700; text-align: left; padding: 8px 10px; border: 1px solid #cbd5e1; width: 50%; word-break: break-word; }
     .match-table td { padding: 8px 10px; border: 1px solid #cbd5e1; vertical-align: top; line-height: 1.4; font-weight: 400; word-break: break-word; }
     .match-table tr:nth-child(even) td { background: #f8fafc; }
     .q-line { display: block; margin-top: 6px; font-weight: 400; }
 
-    /* MCQ card, ID badge & streak */
     .mcq-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #fafafa; }
     .mcq-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .streak-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #e0f2fe; color: #0369a1; }
@@ -119,7 +183,6 @@
     .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 600; opacity: 1; }
     .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; opacity: 1; }
 
-    /* Explanation toggle & box */
     .exp-toggle-btn { display: none; margin-top: 8px; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
     .exp-toggle-btn.subtle { background: transparent; color: #2563eb; border: 1px dashed #93c5fd; }
     .exp-toggle-btn.subtle:hover { background: #eff6ff; }
@@ -128,7 +191,6 @@
     .explanation { background: #f1f5f9; border-left: 3px solid #64748b; padding: 10px 12px; border-radius: 6px; margin-top: 8px; font-size: 0.88rem; line-height: 1.45; display: none; }
     .exp-ref { font-size: 0.8rem; font-weight: 700; color: #0f172a; margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid #cbd5e1; }
 
-    /* End-of-topic Score Card */
     .score-card { display: none; background: #eff6ff; border: 2px solid #2563eb; border-radius: 10px; padding: 16px; margin-top: 16px; text-align: center; }
     .score-card h3 { margin: 0 0 4px; color: #0f172a; font-size: 1.05rem; }
     .score-big { font-size: 1.75rem; font-weight: 800; color: #1d4ed8; margin: 4px 0; }
@@ -139,7 +201,8 @@
     .score-btn { padding: 9px 14px; border: none; border-radius: 7px; font-weight: 600; font-size: 0.88rem; cursor: pointer; background: #2563eb; color: #fff; }
     .score-btn.retry-wrong { background: #dc2626; }
 
-    .subj-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .section-divider { font-size: 0.92rem; font-weight: 700; color: #0f172a; margin: 16px 0 10px; padding-left: 8px; border-left: 4px solid #2563eb; }
+    .subj-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #fff; }
     .reveal-btn { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; margin-top: 8px; }
     .subj-ans { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 0.92rem; line-height: 1.5; }
     .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 0.85rem; color: #475569; }
@@ -147,15 +210,15 @@
     .complete-btn { width: 100%; padding: 12px; background: #16a34a; color: #fff; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 14px; }
     .complete-btn.completed { background: #64748b; }
 
-    /* Modals */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 420px; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; max-height: 90vh; overflow-y: auto; }
+    .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 430px; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; max-height: 90vh; overflow-y: auto; }
     .modal-close { position: absolute; top: 10px; right: 12px; background: transparent; border: none; font-size: 1.4rem; color: #64748b; cursor: pointer; line-height: 1; }
     .modal h2 { margin: 0 0 6px; font-size: 1.15rem; color: #0f172a; }
-    .modal-sub { margin: 0 0 12px; font-size: 0.84rem; color: #475569; line-height: 1.45; }
-    .modal-submit { width: 100%; margin-top: 12px; padding: 11px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .modal-sub { margin: 0 0 10px; font-size: 0.84rem; color: #475569; line-height: 1.45; }
+    .modal-submit { width: 100%; margin-top: 10px; padding: 11px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
     .modal-submit:disabled { background: #94a3b8; cursor: default; }
+    .modal-submit.amber { background: #d97706; }
     .modal-submit.secondary { background: #e2e8f0; color: #0f172a; margin-top: 8px; }
     .modal-submit.danger { background: #fee2e2; color: #b91c1c; margin-top: 8px; border: 1px solid #fca5a5; }
     .modal-link { display: inline-block; margin-top: 10px; background: none; border: none; color: #2563eb; font-size: 0.82rem; font-weight: 600; cursor: pointer; padding: 0; }
@@ -173,13 +236,14 @@
     @media (max-width: 480px) {
       header h1 { font-size: 0.96rem; }
       .progress-badge, .auth-btn { font-size: 0.74rem; padding: 4px 9px; }
+      .tree-row.depth-0 { font-size: 0.92rem; padding: 12px; }
+      .tree-children { margin-left: 8px; padding-left: 8px; }
     }
   </style>
 </head>
 <body>
   <div id="watermarkOverlay"></div>
 
-  <!-- Checking saved session -->
   <div id="loadingScreen" class="center-screen">
     <div class="auth-card" style="text-align:center;">
       <h1>UP Judiciary Prep</h1>
@@ -191,7 +255,6 @@
     </div>
   </div>
 
-  <!-- Invite-only Sign In Screen -->
   <div id="loginScreen" class="center-screen" style="display:none;">
     <div class="auth-card">
       <h1>UP Judiciary Prep</h1>
@@ -209,7 +272,6 @@
     </div>
   </div>
 
-  <!-- Shown if signed-in account is not in approvedUsers -->
   <div id="deniedScreen" class="center-screen" style="display:none;">
     <div class="auth-card">
       <h1>Access Pending</h1>
@@ -222,7 +284,6 @@
     </div>
   </div>
 
-  <!-- Main Protected App -->
   <div id="appScreen" style="display:none;">
     <header>
       <h1>UP Judiciary Prep</h1>
@@ -247,32 +308,28 @@
           <button class="tab-btn" onclick="switchCategory('Law (Prelims)', this)">Law (Prelims)</button>
           <button class="tab-btn" onclick="switchCategory('Law (Mains)', this)">Law (Mains)</button>
         </div>
+        <div id="sectionNoteBox" class="info-note" style="display:none;"></div>
+        <div class="dir-toolbar">
+          <span id="dirHint">Tap any heading to expand or collapse.</span>
+          <button class="collapse-btn" id="collapseAllBtn" type="button" style="display:none;" onclick="collapseAll()">Collapse All</button>
+        </div>
         <div id="subjectsContainer"></div>
       </div>
 
       <div id="topicView" style="display:none;">
         <button class="back-btn" onclick="goHome()">← Back to Directory</button>
         <div class="card">
-          <h2 id="topicTitle" style="margin:0 0 12px; font-size:1.15rem;"></h2>
-          <div class="sub-tabs">
-            <button class="sub-tab active" onclick="switchSubTab('theory', this)">Theory</button>
-            <button class="sub-tab" onclick="switchSubTab('pyqs', this)">PYQs</button>
-            <button class="sub-tab" onclick="switchSubTab('practice', this)">Practice</button>
-            <button class="sub-tab" onclick="switchSubTab('subjective', this)">Subjective</button>
-          </div>
-
-          <div id="panel_theory"></div>
-          <div id="panel_pyqs" style="display:none;"></div>
-          <div id="panel_practice" style="display:none;"></div>
-          <div id="panel_subjective" style="display:none;"></div>
-
+          <div class="breadcrumb" id="topicBreadcrumb"></div>
+          <h2 id="topicTitle" style="margin:0 0 12px; font-size:1.12rem; line-height:1.35;"></h2>
+          <div class="sub-tabs" id="subTabsBar"></div>
+          <div id="landmarkNoteBox" class="info-note" style="display:none;">For <b>Landmark Judgments</b>, refer to the <b>Law (Mains)</b> section.</div>
+          <div id="topicPanels"></div>
           <button class="complete-btn" id="completeBtn" onclick="toggleComplete()">Mark Topic as Completed</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Account Modal -->
   <div class="modal-backdrop" id="accountModal" onclick="if(event.target===this) closeModals()">
     <div class="modal">
       <button class="modal-close" type="button" aria-label="Close" onclick="closeModals()">×</button>
@@ -288,24 +345,23 @@
     </div>
   </div>
 
-  <!-- Admin Upload Modal (visible only to ADMIN_UID) -->
   <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModals()">
     <div class="modal">
       <button class="modal-close" type="button" aria-label="Close" onclick="closeModals()">×</button>
-      <h2>Admin Content Upload</h2>
-      <p class="modal-sub">Uploads each topic as its own private Firestore document (max 1 MiB per topic) and updates the directory automatically.</p>
+      <h2>Admin Directory &amp; Upload</h2>
+      <p class="modal-sub">All topics save privately in Firestore (max 1 MiB per topic). Existing streaks stay linked by ID.</p>
 
       <div class="admin-section">
-        <h3>One-Click Migration (from current GitHub repo)</h3>
-        <p class="modal-sub" style="margin:0 0 8px;">Reads <code>data.js</code> and <code>notes/ancient_history.js</code> from your repo right now and copies all topics into Firestore.</p>
-        <button class="modal-submit" id="importRepoBtn" type="button" style="margin-top:4px;">Import from GitHub Repo</button>
+        <h3>1. Apply New Collapsible Directory</h3>
+        <p class="modal-sub" style="margin:0 0 6px;">Updates Firestore to your 3-section hierarchy (GK, Law Prelims, Law Mains) and automatically links existing uploaded Ancient History topics under <b>1. History → 1.1 Ancient</b> without deleting any notes or streaks.</p>
+        <button class="modal-submit amber" id="applyDirBtn" type="button" style="margin-top:4px;">Apply New Directory Structure</button>
       </div>
 
       <div class="admin-section">
-        <h3>Upload Local .js File(s)</h3>
-        <p class="modal-sub" style="margin:0 0 6px;">For new subjects later: select <code>data.js</code> and/or any <code>notes/*.js</code> files from your computer.</p>
+        <h3>2. Upload Local .js File(s)</h3>
+        <p class="modal-sub" style="margin:0 0 6px;">Select any subject <code>.js</code> file (e.g., Medieval History, Jurisprudence, TPA) to upload and slot directly into the matching directory branch.</p>
         <input class="admin-file" id="adminFileInput" type="file" multiple accept=".js" />
-        <button class="modal-submit secondary" id="uploadFilesBtn" type="button">Upload Selected Files</button>
+        <button class="modal-submit" id="uploadFilesBtn" type="button">Upload Selected Files</button>
       </div>
 
       <div class="modal-msg" id="adminMsg"></div>
@@ -314,9 +370,245 @@
 
   <script>
     const MASTERY_TARGET = 5;
+
+    const DEFAULT_DIRECTORY_TREE = {
+      "GK": {
+        "label": "General Knowledge",
+        "tabProfile": "gk3",
+        "note": "",
+        "children": [
+          {
+            "id": "gk_history", "num": "1", "title": "History",
+            "children": [
+              {
+                "id": "gk_history_ancient", "num": "1.1", "title": "Ancient",
+                "children": [
+                  { "id": "gk_anc_art", "num": "1.1.1", "title": "Art, Architecture & Temples" },
+                  { "id": "gk_anc_vedic", "num": "1.1.2", "title": "Vedic Period, Epics & Puranas" },
+                  { "id": "gk_anc_buddhism", "num": "1.1.3", "title": "Buddhism, Jainism & Indian Philosophy" },
+                  { "id": "gk_anc_lit", "num": "1.1.4", "title": "Ancient Literature, Science & Medicine" },
+                  { "id": "gk_anc_ivc", "num": "1.1.5", "title": "Indus Valley Civilization (Harappan Culture)" },
+                  { "id": "gk_anc_maurya", "num": "1.1.6", "title": "Pre-Mauryan & Mauryan Empire" },
+                  { "id": "gk_anc_post_maurya", "num": "1.1.7", "title": "Post-Mauryan Period" },
+                  { "id": "gk_anc_gupta", "num": "1.1.8", "title": "Gupta & Post-Gupta Period (Harsha)" },
+                  { "id": "gk_anc_south", "num": "1.1.9", "title": "South Indian & Early Medieval Dynasties" },
+                  { "id": "gk_anc_travellers", "num": "1.1.10", "title": "Foreign Travellers & Historians" },
+                  { "id": "gk_anc_prehistory", "num": "1.1.11", "title": "Pre-History & Stone Age" }
+                ]
+              },
+              { "id": "gk_history_medieval", "num": "1.2", "title": "Medieval", "children": [] },
+              { "id": "gk_history_modern", "num": "1.3", "title": "Modern", "children": [] }
+            ]
+          },
+          { "id": "gk_geography", "num": "2", "title": "Geography", "children": [] },
+          { "id": "gk_polity", "num": "3", "title": "Indian Polity", "children": [] },
+          { "id": "gk_economy", "num": "4", "title": "Indian Economy", "children": [] },
+          { "id": "gk_current_affairs", "num": "5", "title": "Current Affairs", "children": [] },
+          { "id": "gk_intl_affairs", "num": "6", "title": "International Affairs", "children": [] },
+          {
+            "id": "gk_science_tech", "num": "7", "title": "Science and Technology",
+            "children": [
+              { "id": "gk_st_space", "num": "7.1", "title": "Space and Communications" },
+              { "id": "gk_st_defence", "num": "7.2", "title": "Defence" }
+            ]
+          },
+          { "id": "gk_intl_law", "num": "8", "title": "International Law", "children": [] },
+          {
+            "id": "gk_minor_laws", "num": "9", "title": "Minor Laws",
+            "children": [
+              { "id": "gk_ml_rpwd", "num": "9.1", "title": "The Rights of Persons with Disabilities Act, 2016" },
+              { "id": "gk_ml_senior", "num": "9.2", "title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007" },
+              { "id": "gk_ml_dowry", "num": "9.3", "title": "Dowry Prohibition Act, 1961" },
+              { "id": "gk_ml_pwdva", "num": "9.4", "title": "Protection of Women from Domestic Violence Act, 2005" },
+              { "id": "gk_ml_posh", "num": "9.5", "title": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013" },
+              { "id": "gk_ml_pcpndt", "num": "9.6", "title": "Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994" },
+              { "id": "gk_ml_mtp", "num": "9.7", "title": "Medical Termination of Pregnancy Act, 1971" },
+              { "id": "gk_ml_indecent", "num": "9.8", "title": "Indecent Representation of Women (Prohibition) Act, 1986" },
+              { "id": "gk_ml_pocso", "num": "9.9", "title": "Protection of Children from Sexual Offences Act, 2012" }
+            ]
+          }
+        ]
+      },
+      "Law (Prelims)": {
+        "label": "Law (Preliminary)",
+        "tabProfile": "prelims4",
+        "note": "",
+        "children": [
+          {
+            "id": "lp_jurisprudence", "num": "1", "title": "Jurisprudence",
+            "children": [
+              { "id": "lp_jur_meaning", "num": "1.1", "title": "Meaning, Nature, Definition and Scope", "tabProfile": "gk3" },
+              { "id": "lp_jur_schools", "num": "1.2", "title": "Schools of Jurisprudence", "tabProfile": "gk3" },
+              { "id": "lp_jur_sources", "num": "1.3", "title": "Sources of Law", "tabProfile": "gk3" },
+              { "id": "lp_jur_rights", "num": "1.4", "title": "Legal Rights and Duties", "tabProfile": "gk3" },
+              { "id": "lp_jur_ownership", "num": "1.5", "title": "Ownership", "tabProfile": "gk3" },
+              { "id": "lp_jur_possession", "num": "1.6", "title": "Possession", "tabProfile": "gk3" },
+              { "id": "lp_jur_personality", "num": "1.7", "title": "Personality", "tabProfile": "gk3" },
+              { "id": "lp_jur_justice", "num": "1.8", "title": "Administration of Justice", "tabProfile": "gk3" },
+              { "id": "lp_jur_jurists", "num": "1.9", "title": "Famous Jurists", "tabProfile": "gk3" },
+              { "id": "lp_jur_comb_pyq", "num": "1.10", "title": "Combined PYQs", "tabProfile": "pyqs_only" },
+              { "id": "lp_jur_comb_prac", "num": "1.11", "title": "Combined Practice Questions", "tabProfile": "practice_only" }
+            ]
+          },
+          { "id": "lp_intl_org", "num": "2", "title": "International Organisations" },
+          { "id": "lp_curr_intl", "num": "3", "title": "Current International Affairs" },
+          { "id": "lp_constitution", "num": "4", "title": "Indian Constitution" },
+          { "id": "lp_tpa", "num": "5", "title": "Transfer of Property Act" },
+          { "id": "lp_bsa", "num": "6", "title": "Bharatiya Sakshya Adhiniyam, 2023 / IEA" },
+          { "id": "lp_bns", "num": "7", "title": "Bharatiya Nyaya Sanhita, 2023 / IPC" },
+          { "id": "lp_cpc", "num": "8", "title": "Civil Procedure Code" },
+          { "id": "lp_bnss", "num": "9", "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 / CrPC" },
+          { "id": "lp_contract", "num": "10", "title": "Law of Contract" },
+          { "id": "lp_sra", "num": "11", "title": "Specific Relief Act" },
+          { "id": "lp_ni_act", "num": "12", "title": "Negotiable Instruments Act" },
+          { "id": "lp_recent_judgments", "num": "13", "title": "Recent Judgments" },
+          { "id": "lp_ipr", "num": "14", "title": "Intellectual Property Act" }
+        ]
+      },
+      "Law (Mains)": {
+        "label": "Law (Mains)",
+        "tabProfile": "mains3",
+        "note": "Paper 1 (General Knowledge) is covered in the General Knowledge section and is not repeated here.",
+        "children": [
+          { "id": "lm_p2_english", "num": "Paper 2", "title": "English Language" },
+          { "id": "lm_p3_hindi", "num": "Paper 3", "title": "Hindi Language" },
+          {
+            "id": "lm_p4_law1", "num": "Paper 4", "title": "Law-I (Substantive Law)",
+            "children": [
+              { "id": "lm_p4_contract", "num": "4.1", "title": "The Law of Contracts" },
+              { "id": "lm_p4_partnership", "num": "4.2", "title": "Law of Partnership" },
+              { "id": "lm_p4_easements", "num": "4.3", "title": "Law Concerning Easements" },
+              { "id": "lm_p4_torts", "num": "4.4", "title": "Law of Torts" },
+              { "id": "lm_p4_tpa", "num": "4.5", "title": "Law Relating to Transfer of Property" },
+              { "id": "lm_p4_equity", "num": "4.6", "title": "Principles of Equity (with special reference to Law of Trust)" },
+              { "id": "lm_p4_sra", "num": "4.7", "title": "Specific Relief Act" },
+              { "id": "lm_p4_hindu", "num": "4.8", "title": "Hindu Law" },
+              { "id": "lm_p4_muslim", "num": "4.9", "title": "Mohammedan Law" },
+              { "id": "lm_p4_const", "num": "4.10", "title": "Constitutional Law" }
+            ]
+          },
+          {
+            "id": "lm_p5_law2", "num": "Paper 5", "title": "Procedure & Evidence",
+            "children": [
+              { "id": "lm_p5_evidence", "num": "5.1", "title": "Evidence Law" },
+              { "id": "lm_p5_crpc", "num": "5.2", "title": "Criminal Procedure" },
+              { "id": "lm_p5_cpc", "num": "5.3", "title": "Civil Procedure" }
+            ]
+          },
+          {
+            "id": "lm_p6_law3", "num": "Paper 6", "title": "Penal, Revenue & Local Laws",
+            "note": "Local Laws are compulsory.",
+            "children": [
+              { "id": "lm_p6_penal", "num": "6.1", "title": "Penal Code" },
+              { "id": "lm_p6_up_rev", "num": "6.2", "title": "Uttar Pradesh Revenue Code, 2006" },
+              { "id": "lm_p6_up_rent72", "num": "6.3", "title": "Uttar Pradesh Urban Buildings (Regulation of Letting, Rent and Eviction) Act, 1972" },
+              { "id": "lm_p6_up_tenancy21", "num": "6.4", "title": "The Uttar Pradesh Regulation of Urban Premises Tenancy Act, 2021" },
+              { "id": "lm_p6_up_mun", "num": "6.5", "title": "Uttar Pradesh Municipalities Act" },
+              { "id": "lm_p6_up_panchayat", "num": "6.6", "title": "U.P. Panchayat Raj Act" },
+              { "id": "lm_p6_up_consol", "num": "6.7", "title": "U.P. Consolidation of Holdings Act" },
+              { "id": "lm_p6_up_urban", "num": "6.8", "title": "Uttar Pradesh Urban (Planning and Development) Act, 1973 (with rules)" }
+            ]
+          }
+        ]
+      }
+    };
+
+    const ANCIENT_MATCH_RULES = [
+      { id: "gk_anc_art", regex: /\b(art|architecture|temple|temples)\b/i },
+      { id: "gk_anc_vedic", regex: /\b(vedic|epic|epics|purana|puranas)\b/i },
+      { id: "gk_anc_buddhism", regex: /\b(buddhism|jainism|philosophy)\b/i },
+      { id: "gk_anc_lit", regex: /\b(literature|science|medicine)\b/i },
+      { id: "gk_anc_ivc", regex: /\b(indus|harappan|ivc)\b/i },
+      { id: "gk_anc_post_maurya", regex: /\b(post[\s-]*maurya|post[\s-]*mauryan)\b/i },
+      { id: "gk_anc_maurya", regex: /\b(pre[\s-]*maurya|pre[\s-]*mauryan|mauryan|maurya)\b/i },
+      { id: "gk_anc_gupta", regex: /\b(gupta|harsha|pushyabhuti)\b/i },
+      { id: "gk_anc_south", regex: /\b(south\s+indian|sangam|early\s+medieval|pallava|chola|chalukya)\b/i },
+      { id: "gk_anc_travellers", regex: /\b(traveller|travellers|traveler|travelers|historian|historians)\b/i },
+      { id: "gk_anc_prehistory", regex: /\b(pre[\s-]*history|prehistory|stone\s+age|paleolithic|neolithic|mesolithic)\b/i }
+    ];
+
+    const SUBJECT_ALIASES = {
+      "GK": {
+        "ancient history": "gk_history_ancient",
+        "ancient": "gk_history_ancient",
+        "medieval history": "gk_history_medieval",
+        "medieval": "gk_history_medieval",
+        "modern history": "gk_history_modern",
+        "modern": "gk_history_modern",
+        "history": "gk_history",
+        "geography": "gk_geography",
+        "indian polity": "gk_polity",
+        "polity": "gk_polity",
+        "indian economy": "gk_economy",
+        "economy": "gk_economy",
+        "current affairs": "gk_current_affairs",
+        "international affairs": "gk_intl_affairs",
+        "science and technology": "gk_science_tech",
+        "science & technology": "gk_science_tech",
+        "space and communications": "gk_st_space",
+        "defence": "gk_st_defence",
+        "international law": "gk_intl_law",
+        "minor laws": "gk_minor_laws",
+        "minor law": "gk_minor_laws"
+      },
+      "Law (Prelims)": {
+        "jurisprudence": "lp_jurisprudence",
+        "international organisations": "lp_intl_org",
+        "international organizations": "lp_intl_org",
+        "current international affairs": "lp_curr_intl",
+        "indian constitution": "lp_constitution",
+        "constitutional law": "lp_constitution",
+        "transfer of property act": "lp_tpa",
+        "evidence law": "lp_bsa",
+        "bharatiya sakshya adhiniyam": "lp_bsa",
+        "penal code": "lp_bns",
+        "bharatiya nyaya sanhita": "lp_bns",
+        "civil procedure": "lp_cpc",
+        "civil procedure code": "lp_cpc",
+        "criminal procedure": "lp_bnss",
+        "bharatiya nagarik suraksha sanhita": "lp_bnss",
+        "law of contract": "lp_contract",
+        "specific relief act": "lp_sra",
+        "negotiable instruments act": "lp_ni_act",
+        "recent judgments": "lp_recent_judgments",
+        "intellectual property act": "lp_ipr"
+      },
+      "Law (Mains)": {
+        "english language": "lm_p2_english",
+        "hindi language": "lm_p3_hindi",
+        "the law of contracts": "lm_p4_contract",
+        "law of contract": "lm_p4_contract",
+        "law of contracts": "lm_p4_contract",
+        "law of partnership": "lm_p4_partnership",
+        "law concerning easements": "lm_p4_easements",
+        "law of torts": "lm_p4_torts",
+        "torts": "lm_p4_torts",
+        "law relating to transfer of property": "lm_p4_tpa",
+        "transfer of property act": "lm_p4_tpa",
+        "principles of equity": "lm_p4_equity",
+        "law of trust": "lm_p4_equity",
+        "specific relief act": "lm_p4_sra",
+        "hindu law": "lm_p4_hindu",
+        "mohammedan law": "lm_p4_muslim",
+        "constitutional law": "lm_p4_const",
+        "evidence law": "lm_p5_evidence",
+        "criminal procedure": "lm_p5_crpc",
+        "civil procedure": "lm_p5_cpc",
+        "penal code": "lm_p6_penal",
+        "uttar pradesh revenue code": "lm_p6_up_rev",
+        "up revenue code": "lm_p6_up_rev"
+      }
+    };
+
     let currentCategory = "GK";
-    let directoryCategories = {};
-    let currentTopic = null;
+    let directoryTree = null;
+    let expandedNodes = new Set();
+    let currentNode = null;
+    let currentNodeSection = "GK";
+    let currentTopicData = null;
+    let currentTrackId = null;
+    let activeTabPanels = {};
+    let activeMcqLists = {};
     let showMastered = false;
     let hasInteractedInTopic = false;
     let isCurrentUserAdmin = false;
@@ -324,24 +616,15 @@
     let completedTopics = JSON.parse(localStorage.getItem("upj_completed") || "[]");
     let mcqStreaks = JSON.parse(localStorage.getItem("upj_streaks") || "{}");
 
-    /* Copy / right-click / print protection (keeps inputs & textareas usable) */
     function isEditable(target) {
       if (!target) return false;
       const tag = (target.tagName || "").toUpperCase();
       return tag === "INPUT" || tag === "TEXTAREA" || target.isContentEditable;
     }
-    document.addEventListener("contextmenu", e => {
-      if (!isEditable(e.target)) e.preventDefault();
-    });
-    document.addEventListener("copy", e => {
-      if (!isEditable(e.target)) e.preventDefault();
-    });
-    document.addEventListener("cut", e => {
-      if (!isEditable(e.target)) e.preventDefault();
-    });
-    document.addEventListener("dragstart", e => {
-      if (!isEditable(e.target)) e.preventDefault();
-    });
+    document.addEventListener("contextmenu", e => { if (!isEditable(e.target)) e.preventDefault(); });
+    document.addEventListener("copy", e => { if (!isEditable(e.target)) e.preventDefault(); });
+    document.addEventListener("cut", e => { if (!isEditable(e.target)) e.preventDefault(); });
+    document.addEventListener("dragstart", e => { if (!isEditable(e.target)) e.preventDefault(); });
     document.addEventListener("keydown", e => {
       const k = (e.key || "").toLowerCase();
       if (e.key === "PrintScreen") {
@@ -350,10 +633,8 @@
         }
         return;
       }
-      if ((e.ctrlKey || e.metaKey) && !isEditable(e.target)) {
-        if (["c", "x", "p", "s", "u", "a"].includes(k)) {
-          e.preventDefault();
-        }
+      if ((e.ctrlKey || e.metaKey) && !isEditable(e.target) && ["c", "x", "p", "s", "u", "a"].includes(k)) {
+        e.preventDefault();
       }
     });
 
@@ -366,12 +647,28 @@
         .replace(/'/g, "&#39;");
     }
 
+    function formatNum(num, withSpace) {
+      if (!num) return "";
+      const sep = num.startsWith("Paper") ? ":" : (num.includes(".") ? "" : ".");
+      return `${num}${sep}${withSpace ? " " : ""}`;
+    }
+
+    function normalizeText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/^(topic\s*)?\d+(\.\d+)*\s*[:.\-–—)]*\s*/i, "")
+        .replace(/&/g, " and ")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
+    function stripLeadingNumber(str) {
+      return String(str || "").replace(/^\d+(\.\d+)+\s*[:.\-–—)]*\s*/, "").trim();
+    }
+
     function setWatermark(email) {
       const el = document.getElementById("watermarkOverlay");
-      if (!email) {
-        el.style.backgroundImage = "none";
-        return;
-      }
+      if (!email) { el.style.backgroundImage = "none"; return; }
       const safeEmail = escapeHtml(email);
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><text x="160" y="110" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#0f172a" fill-opacity="0.075" transform="rotate(-24 160 110)">${safeEmail}</text></svg>`;
       el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
@@ -410,111 +707,478 @@
       }
     }
 
+    function getLeafStats(node) {
+      if (!node.children || node.children.length === 0) {
+        const tid = node.topicId || node.id;
+        return { total: 1, done: completedTopics.includes(tid) ? 1 : 0 };
+      }
+      let total = 0, done = 0;
+      node.children.forEach(ch => {
+        const s = getLeafStats(ch);
+        total += s.total;
+        done += s.done;
+      });
+      return { total, done };
+    }
+
     function updateProgress() {
-      let total = 0;
-      Object.values(directoryCategories || {}).forEach(subjects =>
-        Object.values(subjects || {}).forEach(topics => {
-          if (Array.isArray(topics)) total += topics.length;
-        })
-      );
-      const pct = total ? Math.round((completedTopics.length / total) * 100) : 0;
-      document.getElementById("progressBadge").textContent = `${completedTopics.length}/${total} (${pct}%)`;
+      let total = 0, done = 0;
+      if (directoryTree) {
+        Object.values(directoryTree).forEach(sec => {
+          (sec.children || []).forEach(node => {
+            const s = getLeafStats(node);
+            total += s.total;
+            done += s.done;
+          });
+        });
+      }
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressBadge").textContent = `${done}/${total} (${pct}%)`;
+    }
+
+    function convertLegacyCategoriesToTree(cats) {
+      const tree = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE));
+      if (!cats || typeof cats !== "object") return tree;
+      const stubs = [];
+      for (const [sec, subjects] of Object.entries(cats)) {
+        if (!subjects || typeof subjects !== "object") continue;
+        for (const [subj, topics] of Object.entries(subjects)) {
+          if (!Array.isArray(topics)) continue;
+          topics.forEach(t => {
+            if (t && t.id && t.title) stubs.push({ section: sec, subject: subj, id: t.id, title: t.title });
+          });
+        }
+      }
+      mergeStubsIntoTree(tree, stubs);
+      return tree;
+    }
+
+    function findNodeById(nodes, id) {
+      for (const n of (nodes || [])) {
+        if (n.id === id) return n;
+        if (n.children && n.children.length) {
+          const found = findNodeById(n.children, id);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function findNodeWithTrail(nodes, targetId, trail) {
+      for (const n of (nodes || [])) {
+        const nextTrail = [...trail, n];
+        if (n.id === targetId) return nextTrail;
+        if (n.children && n.children.length) {
+          const found = findNodeWithTrail(n.children, targetId, nextTrail);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function matchAncientNodeId(title) {
+      for (const rule of ANCIENT_MATCH_RULES) {
+        if (rule.regex.test(title)) return rule.id;
+      }
+      return null;
+    }
+
+    function findBestTargetNode(tree, sectionKey, subjectName) {
+      const sec = tree[sectionKey];
+      if (!sec) return null;
+      const normSubj = normalizeText(subjectName);
+      const aliases = SUBJECT_ALIASES[sectionKey] || {};
+      if (aliases[normSubj]) {
+        const n = findNodeById(sec.children, aliases[normSubj]);
+        if (n) return n;
+      }
+      let matched = null;
+      function scan(nodes) {
+        for (const n of (nodes || [])) {
+          if (normalizeText(n.title) === normSubj) { matched = n; return; }
+          if (n.children && n.children.length) scan(n.children);
+          if (matched) return;
+        }
+      }
+      scan(sec.children);
+      return matched;
+    }
+
+    function mergeStubsIntoTree(tree, stubs) {
+      let matchedCount = 0;
+      const unmatched = [];
+      const linkedTopicIds = new Set();
+
+      function collectLinked(nodes) {
+        for (const n of (nodes || [])) {
+          if (n.topicId) linkedTopicIds.add(n.topicId);
+          if (n.children) collectLinked(n.children);
+        }
+      }
+      Object.values(tree).forEach(s => collectLinked(s.children));
+
+      for (const stub of stubs) {
+        if (!stub || !stub.id || linkedTopicIds.has(stub.id)) {
+          if (stub && stub.id && linkedTopicIds.has(stub.id)) matchedCount++;
+          continue;
+        }
+        const secKey = tree[stub.section] ? stub.section : "GK";
+        const subjNorm = normalizeText(stub.subject);
+        let placed = false;
+
+        if (secKey === "GK" && (subjNorm.includes("ancient") || /^AH\d+/i.test(stub.id))) {
+          const ancId = matchAncientNodeId(stub.title);
+          if (ancId) {
+            const node = findNodeById(tree["GK"].children, ancId);
+            if (node && !node.topicId) {
+              node.topicId = stub.id;
+              linkedTopicIds.add(stub.id);
+              matchedCount++;
+              placed = true;
+            }
+          }
+        }
+
+        if (!placed) {
+          const target = findBestTargetNode(tree, secKey, stub.subject);
+          if (target) {
+            const normStubTitle = normalizeText(stub.title);
+            if (target.children && target.children.length) {
+              const childMatch = target.children.find(c => normalizeText(c.title) === normStubTitle && !c.topicId);
+              if (childMatch) {
+                childMatch.topicId = stub.id;
+                linkedTopicIds.add(stub.id);
+                matchedCount++;
+                placed = true;
+              }
+            } else if (normStubTitle === normalizeText(target.title) && !target.topicId) {
+              target.topicId = stub.id;
+              linkedTopicIds.add(stub.id);
+              matchedCount++;
+              placed = true;
+            }
+            if (!placed) {
+              if (!Array.isArray(target.children)) target.children = [];
+              const nextIdx = target.children.length + 1;
+              const prefix = target.num && /^\d+(\.\d+)*$/.test(target.num) ? `${target.num}.${nextIdx}` : `${nextIdx}`;
+              target.children.push({
+                id: `${target.id}_${stub.id.replace(/[^a-zA-Z0-9_-]/g, "")}`,
+                num: prefix,
+                title: stripLeadingNumber(stub.title) || stub.title,
+                topicId: stub.id
+              });
+              linkedTopicIds.add(stub.id);
+              matchedCount++;
+              placed = true;
+            }
+          }
+        }
+
+        if (!placed) {
+          unmatched.push(stub.title);
+          const fallbackList = tree[secKey].children;
+          fallbackList.push({
+            id: `unmapped_${stub.id.replace(/[^a-zA-Z0-9_-]/g, "")}`,
+            num: `${fallbackList.length + 1}`,
+            title: stripLeadingNumber(stub.title) || stub.title,
+            topicId: stub.id
+          });
+          linkedTopicIds.add(stub.id);
+        }
+      }
+      return { matchedCount, unmatched };
     }
 
     function switchCategory(cat, btn) {
       currentCategory = cat;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderSubjects();
+      renderDirectory();
     }
 
-    function renderSubjects() {
+    function collapseAll() {
+      expandedNodes.clear();
+      renderDirectory();
+    }
+
+    function toggleNodeExpand(nodeId) {
+      if (expandedNodes.has(nodeId)) expandedNodes.delete(nodeId);
+      else expandedNodes.add(nodeId);
+      renderDirectory();
+    }
+
+    function renderNodeList(nodes, depth, container) {
+      nodes.forEach(node => {
+        const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+        const isOpen = hasChildren && expandedNodes.has(node.id);
+        const wrapper = document.createElement("div");
+        wrapper.className = "tree-group";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const depthClass = depth === 0 ? "depth-0" : depth === 1 ? "depth-1" : "depth-2";
+        btn.className = `tree-row ${depthClass}${hasChildren ? " folder" : ""}${isOpen ? " open" : ""}`;
+
+        const left = document.createElement("span");
+        left.className = "tree-left";
+        const icon = hasChildren ? `<span class="chevron">▸</span>` : `<span class="leaf-dot">•</span>`;
+        const numPrefix = node.num ? `<span class="node-num">${escapeHtml(formatNum(node.num, false))}</span>` : "";
+        left.innerHTML = `${icon}<span>${numPrefix}${escapeHtml(node.title)}</span>`;
+
+        const meta = document.createElement("span");
+        meta.className = "node-meta";
+        if (hasChildren) {
+          const stats = getLeafStats(node);
+          const pill = document.createElement("span");
+          pill.className = stats.done === stats.total && stats.total > 0 ? "count-pill all-done" : "count-pill";
+          pill.textContent = `${stats.done}/${stats.total}`;
+          meta.appendChild(pill);
+        } else {
+          const trackId = node.topicId || node.id;
+          if (completedTopics.includes(trackId)) {
+            meta.innerHTML = `<span class="done-tag">✓ Done</span>`;
+          } else if (!node.topicId) {
+            meta.innerHTML = `<span class="empty-tag">Pending</span>`;
+          }
+        }
+
+        btn.appendChild(left);
+        btn.appendChild(meta);
+        btn.onclick = () => {
+          if (hasChildren) toggleNodeExpand(node.id);
+          else openTopic(node, currentCategory);
+        };
+        wrapper.appendChild(btn);
+
+        if (hasChildren && isOpen) {
+          const childBox = document.createElement("div");
+          childBox.className = "tree-children";
+          if (node.note) {
+            const noteEl = document.createElement("div");
+            noteEl.className = "sub-note";
+            noteEl.textContent = node.note;
+            childBox.appendChild(noteEl);
+          }
+          renderNodeList(node.children, depth + 1, childBox);
+          wrapper.appendChild(childBox);
+        }
+        container.appendChild(wrapper);
+      });
+    }
+
+    function renderDirectory() {
       const container = document.getElementById("subjectsContainer");
       container.innerHTML = "";
-      const subjects = (directoryCategories && directoryCategories[currentCategory]) || {};
-      const subjectNames = Object.keys(subjects);
+      if (!directoryTree) directoryTree = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE));
+      const sec = directoryTree[currentCategory] || { children: [], note: "" };
 
-      if (subjectNames.length === 0) {
-        const hint = isCurrentUserAdmin
-          ? "Click the orange <b>Upload</b> button in the top bar to import your topics into Firestore."
-          : "No topics have been published in this section yet.";
-        container.innerHTML = `<div class="card"><p style="margin:0; color:#475569;">${hint}</p></div>`;
-        updateProgress();
-        return;
+      const noteBox = document.getElementById("sectionNoteBox");
+      if (sec.note) {
+        noteBox.textContent = sec.note;
+        noteBox.style.display = "block";
+      } else {
+        noteBox.style.display = "none";
       }
 
-      for (const [subjectName, topics] of Object.entries(subjects)) {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `<div class="subject-title">${escapeHtml(subjectName)}</div>`;
+      document.getElementById("collapseAllBtn").style.display = expandedNodes.size > 0 ? "inline-block" : "none";
 
-        (topics || []).forEach(topicStub => {
-          const isDone = completedTopics.includes(topicStub.id);
-          const btn = document.createElement("button");
-          btn.className = "topic-btn";
-          btn.innerHTML = `<span>${escapeHtml(topicStub.title)}</span><span class="done-tag">${isDone ? "✓ Done" : ""}</span>`;
-          btn.onclick = () => openTopic(topicStub);
-          card.appendChild(btn);
-        });
-        container.appendChild(card);
+      if (!sec.children || sec.children.length === 0) {
+        container.innerHTML = `<div class="card"><p style="margin:0; color:#475569;">No headings configured in this section yet.</p></div>`;
+      } else {
+        renderNodeList(sec.children, 0, container);
       }
       updateProgress();
     }
 
-    async function openTopic(topicStub) {
-      currentTopic = { id: topicStub.id, title: topicStub.title, pyqs: [], practice: [], subjective: [], notes: "" };
+    function getTabsConfig(node, sectionKey) {
+      const secProfile = (directoryTree && directoryTree[sectionKey] && directoryTree[sectionKey].tabProfile) || "gk3";
+      const profile = node.tabProfile || secProfile;
+      if (profile === "prelims4") {
+        return {
+          tabs: [
+            { id: "index", label: "Index" },
+            { id: "pyqs", label: "PYQs" },
+            { id: "short_notes", label: "Short Notes" },
+            { id: "practice", label: "Practice" }
+          ],
+          showLandmarkNote: true
+        };
+      }
+      if (profile === "mains3") {
+        return {
+          tabs: [
+            { id: "theory", label: "Theory" },
+            { id: "judgments", label: "Landmark Judgments" },
+            { id: "mains_practice", label: "Practice & PYQs" }
+          ],
+          showLandmarkNote: false
+        };
+      }
+      if (profile === "pyqs_only") {
+        return { tabs: [{ id: "pyqs", label: "PYQs" }], showLandmarkNote: false };
+      }
+      if (profile === "practice_only") {
+        return { tabs: [{ id: "practice", label: "Practice Questions" }], showLandmarkNote: false };
+      }
+      return {
+        tabs: [
+          { id: "theory", label: "Theory" },
+          { id: "pyqs", label: "PYQs" },
+          { id: "practice", label: "Practice Questions" }
+        ],
+        showLandmarkNote: false
+      };
+    }
+
+    function switchSubTab(tabId, btn) {
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      Object.entries(activeTabPanels).forEach(([id, el]) => {
+        el.style.display = (id === tabId) ? "block" : "none";
+      });
+    }
+
+    async function openTopic(node, sectionKey) {
+      currentNode = node;
+      currentNodeSection = sectionKey;
+      currentTrackId = node.topicId || node.id;
+      currentTopicData = null;
       showMastered = false;
       hasInteractedInTopic = false;
+      activeMcqLists = {};
+
       document.getElementById("homeView").style.display = "none";
       document.getElementById("topicView").style.display = "block";
-      document.getElementById("topicTitle").textContent = topicStub.title;
 
-      document.querySelectorAll(".sub-tab").forEach((b, i) => b.classList.toggle("active", i === 0));
-      switchSubTab("theory", document.querySelector(".sub-tab"));
+      const secLabel = (directoryTree[sectionKey] && directoryTree[sectionKey].label) || sectionKey;
+      const trail = findNodeWithTrail((directoryTree[sectionKey] && directoryTree[sectionKey].children) || [], node.id, []) || [node];
+      const crumbParts = [secLabel, ...trail.slice(0, -1).map(n => `${formatNum(n.num, true)}${n.title}`)];
+      document.getElementById("topicBreadcrumb").textContent = crumbParts.join(" › ");
 
-      document.getElementById("panel_theory").innerHTML = "<p><i>Loading topic...</i></p>";
-      document.getElementById("panel_pyqs").innerHTML = "";
-      document.getElementById("panel_practice").innerHTML = "";
-      document.getElementById("panel_subjective").innerHTML = "";
+      document.getElementById("topicTitle").textContent = `${formatNum(node.num, true)}${node.title}`;
+
+      const cfg = getTabsConfig(node, sectionKey);
+      document.getElementById("landmarkNoteBox").style.display = cfg.showLandmarkNote ? "block" : "none";
+
+      const bar = document.getElementById("subTabsBar");
+      const panelsWrap = document.getElementById("topicPanels");
+      bar.innerHTML = "";
+      panelsWrap.innerHTML = "";
+      activeTabPanels = {};
+
+      cfg.tabs.forEach((t, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = idx === 0 ? "sub-tab active" : "sub-tab";
+        btn.textContent = t.label;
+        btn.onclick = () => switchSubTab(t.id, btn);
+        bar.appendChild(btn);
+
+        const panel = document.createElement("div");
+        panel.id = `panel_${t.id}`;
+        panel.style.display = idx === 0 ? "block" : "none";
+        panelsWrap.appendChild(panel);
+        activeTabPanels[t.id] = panel;
+      });
+
       updateCompleteBtn();
       window.scrollTo(0, 0);
 
+      if (!node.topicId) {
+        const hint = isCurrentUserAdmin
+          ? `<p><i>No content uploaded for this topic yet. Use the orange <b>Upload</b> button to add a <code>.js</code> file for it.</i></p>`
+          : `<p><i>Content for this topic will be added soon.</i></p>`;
+        Object.values(activeTabPanels).forEach(p => { p.innerHTML = hint; });
+        return;
+      }
+
+      const firstPanel = activeTabPanels[cfg.tabs[0].id];
+      if (firstPanel) firstPanel.innerHTML = "<p><i>Loading topic...</i></p>";
+
       try {
-        const fullTopic = await window.upjCloud.loadTopic(topicStub.id);
-        if (!currentTopic || currentTopic.id !== topicStub.id) return;
+        const fullTopic = await window.upjCloud.loadTopic(node.topicId);
+        if (!currentNode || currentNode.id !== node.id) return;
         if (!fullTopic) {
-          document.getElementById("panel_theory").innerHTML = "<p><i>Topic content not found in Firestore yet.</i></p>";
+          Object.values(activeTabPanels).forEach(p => { p.innerHTML = "<p><i>Topic content not found in Firestore.</i></p>"; });
           return;
         }
-        currentTopic = fullTopic;
-        document.getElementById("topicTitle").textContent = fullTopic.title || topicStub.title;
-        document.getElementById("panel_theory").innerHTML = fullTopic.notes || "<p><i>No theory notes added yet.</i></p>";
-        renderMCQList("panel_pyqs", fullTopic.pyqs || [], false);
-        renderMCQList("panel_practice", fullTopic.practice || [], false);
-        renderSubjective("panel_subjective", fullTopic.subjective || []);
+        currentTopicData = fullTopic;
+        renderLoadedTopicPanels(cfg.tabs, fullTopic);
       } catch (err) {
-        if (!currentTopic || currentTopic.id !== topicStub.id) return;
-        document.getElementById("panel_theory").innerHTML = `<p style="color:#b91c1c;">Could not load topic: ${escapeHtml(err.message || "Network error")}</p>`;
+        if (!currentNode || currentNode.id !== node.id) return;
+        if (firstPanel) {
+          firstPanel.innerHTML = `<p style="color:#b91c1c;">Could not load topic: ${escapeHtml(err.message || "Network error")}</p>`;
+        }
       }
     }
 
-    function switchSubTab(tabName, btn) {
-      document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      ["theory", "pyqs", "practice", "subjective"].forEach(t => {
-        document.getElementById("panel_" + t).style.display = (t === tabName) ? "block" : "none";
+    function renderLoadedTopicPanels(tabs, topic) {
+      tabs.forEach(t => {
+        const panel = activeTabPanels[t.id];
+        if (!panel) return;
+        if (t.id === "theory") {
+          panel.innerHTML = topic.notes || "<p><i>No theory notes added yet.</i></p>";
+        } else if (t.id === "index") {
+          panel.innerHTML = topic.index || "<p><i>No section index added yet.</i></p>";
+        } else if (t.id === "short_notes") {
+          panel.innerHTML = topic.shortNotes || topic.notes || "<p><i>No short notes added yet.</i></p>";
+        } else if (t.id === "judgments") {
+          panel.innerHTML = topic.judgments || "<p><i>No landmark judgments added yet.</i></p>";
+        } else if (t.id === "pyqs") {
+          activeMcqLists["panel_pyqs"] = Array.isArray(topic.pyqs) ? topic.pyqs : [];
+          renderMCQList("panel_pyqs", activeMcqLists["panel_pyqs"], false);
+        } else if (t.id === "practice") {
+          activeMcqLists["panel_practice"] = Array.isArray(topic.practice) ? topic.practice : [];
+          renderMCQList("panel_practice", activeMcqLists["panel_practice"], false);
+        } else if (t.id === "mains_practice") {
+          renderMainsPractice(panel, topic);
+        }
       });
+    }
+
+    function renderMainsPractice(panel, topic) {
+      panel.innerHTML = "";
+      const subj = Array.isArray(topic.subjective) ? topic.subjective : [];
+      const pyqs = Array.isArray(topic.pyqs) ? topic.pyqs : [];
+      const prac = Array.isArray(topic.practice) ? topic.practice : [];
+      if (!subj.length && !pyqs.length && !prac.length) {
+        panel.innerHTML = "<p><i>No practice questions or PYQs added yet.</i></p>";
+        return;
+      }
+      if (subj.length) {
+        const h = document.createElement("div");
+        h.className = "section-divider";
+        h.textContent = "Subjective Questions & PYQs";
+        panel.appendChild(h);
+        const sWrap = document.createElement("div");
+        sWrap.id = "panel_mains_subj";
+        panel.appendChild(sWrap);
+        renderSubjective(sWrap, subj);
+      }
+      const combinedMcqs = [...pyqs, ...prac];
+      if (combinedMcqs.length) {
+        const h2 = document.createElement("div");
+        h2.className = "section-divider";
+        h2.textContent = "Objective Practice & PYQs";
+        panel.appendChild(h2);
+        const mWrap = document.createElement("div");
+        mWrap.id = "panel_mains_mcqs";
+        panel.appendChild(mWrap);
+        activeMcqLists["panel_mains_mcqs"] = combinedMcqs;
+        renderMCQList("panel_mains_mcqs", combinedMcqs, false);
+      }
     }
 
     function renderMCQList(containerId, list, isRetryWrong) {
       const div = document.getElementById(containerId);
+      if (!div) return;
       div.innerHTML = "";
       if (!list || list.length === 0) {
         div.innerHTML = "<p><i>No questions added yet.</i></p>";
         return;
       }
 
-      const fullList = containerId === "panel_pyqs" ? (currentTopic.pyqs || []) : (currentTopic.practice || []);
+      const fullList = activeMcqLists[containerId] || list;
       const masteredCount = fullList.filter(q => (mcqStreaks[q.id] || 0) >= MASTERY_TARGET).length;
 
       const toolbar = document.createElement("div");
@@ -586,7 +1250,7 @@
           toggleBtn.textContent = isOpen ? closedLabel : openLabel;
         };
 
-        q.options.forEach((opt, oIdx) => {
+        (q.options || []).forEach((opt, oIdx) => {
           const optBtn = document.createElement("button");
           optBtn.className = "option-btn";
           optBtn.textContent = opt;
@@ -603,7 +1267,7 @@
               toggleBtn.className = "exp-toggle-btn subtle";
             } else {
               optBtn.classList.add("wrong");
-              allBtns[q.answer].classList.add("correct");
+              if (allBtns[q.answer]) allBtns[q.answer].classList.add("correct");
               mcqStreaks[q.id] = 0;
               wrongQuestions.push(q);
               closedLabel = "Show Explanation";
@@ -679,43 +1343,38 @@
     }
 
     function refreshCurrentMCQs(containerId) {
-      const list = containerId === "panel_pyqs" ? (currentTopic.pyqs || []) : (currentTopic.practice || []);
+      const list = activeMcqLists[containerId] || [];
       hasInteractedInTopic = false;
       renderMCQList(containerId, list, false);
     }
 
-    function renderSubjective(containerId, list) {
-      const div = document.getElementById(containerId);
-      div.innerHTML = "";
-      if (!list || list.length === 0) {
-        div.innerHTML = "<p><i>No subjective/Mains answers added yet.</i></p>";
-        return;
-      }
+    function renderSubjective(containerEl, list) {
+      containerEl.innerHTML = "";
       list.forEach(item => {
         const box = document.createElement("div");
         box.className = "subj-box";
         box.innerHTML = `
           <div><b>${item.question}</b></div>
-          <button class="reveal-btn" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">Show / Hide Model Answer</button>
+          <button class="reveal-btn" type="button" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">Show / Hide Model Answer</button>
           <div class="subj-ans">${item.answer}</div>
         `;
-        div.appendChild(box);
+        containerEl.appendChild(box);
       });
     }
 
     function updateCompleteBtn() {
-      if (!currentTopic) return;
+      if (!currentTrackId) return;
       const btn = document.getElementById("completeBtn");
-      const isDone = completedTopics.includes(currentTopic.id);
+      const isDone = completedTopics.includes(currentTrackId);
       btn.textContent = isDone ? "✓ Completed (Click to Undo)" : "Mark Topic as Completed";
       btn.className = isDone ? "complete-btn completed" : "complete-btn";
     }
 
     function toggleComplete() {
-      if (!currentTopic) return;
-      const idx = completedTopics.indexOf(currentTopic.id);
+      if (!currentTrackId) return;
+      const idx = completedTopics.indexOf(currentTrackId);
       if (idx > -1) completedTopics.splice(idx, 1);
-      else completedTopics.push(currentTopic.id);
+      else completedTopics.push(currentTrackId);
       saveLocalAndSync();
       updateCompleteBtn();
       updateProgress();
@@ -724,7 +1383,7 @@
     function goHome() {
       document.getElementById("topicView").style.display = "none";
       document.getElementById("homeView").style.display = "block";
-      renderSubjects();
+      renderDirectory();
     }
 
     function openAccountModal() {
@@ -746,22 +1405,33 @@
 
     window.upjApp = {
       getState: () => ({ completedTopics, mcqStreaks }),
-      getDirectory: () => directoryCategories,
-      setDirectory: (cats) => {
-        directoryCategories = (cats && typeof cats === "object") ? cats : {};
-        renderSubjects();
+      getTree: () => directoryTree || JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE)),
+      setDirectoryFromDoc: (dirData) => {
+        if (dirData && dirData.tree && typeof dirData.tree === "object") {
+          directoryTree = dirData.tree;
+        } else if (dirData && dirData.categories && typeof dirData.categories === "object") {
+          directoryTree = convertLegacyCategoriesToTree(dirData.categories);
+        } else {
+          directoryTree = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE));
+        }
+        renderDirectory();
+      },
+      setTree: (tree) => {
+        directoryTree = tree;
+        renderDirectory();
       },
       applyProgress: (newCompleted, newStreaks) => {
         completedTopics = Array.isArray(newCompleted) ? newCompleted : [];
         mcqStreaks = (newStreaks && typeof newStreaks === "object") ? newStreaks : {};
         updateProgress();
         if (document.getElementById("homeView").style.display !== "none") {
-          renderSubjects();
-        } else if (currentTopic) {
+          renderDirectory();
+        } else if (currentNode) {
           updateCompleteBtn();
-          if (!hasInteractedInTopic && (currentTopic.pyqs.length || currentTopic.practice.length)) {
-            renderMCQList("panel_pyqs", currentTopic.pyqs, false);
-            renderMCQList("panel_practice", currentTopic.practice, false);
+          if (!hasInteractedInTopic) {
+            Object.keys(activeMcqLists).forEach(cid => {
+              if (activeMcqLists[cid].length) renderMCQList(cid, activeMcqLists[cid], false);
+            });
           }
         }
       },
@@ -784,16 +1454,18 @@
       },
       showLogin: () => {
         isCurrentUserAdmin = false;
-        currentTopic = null;
-        directoryCategories = {};
+        currentNode = null;
+        currentTopicData = null;
+        expandedNodes.clear();
+        directoryTree = null;
         setWatermark("");
         closeModals();
         showScreen("loginScreen");
       },
       showDenied: (email, uid) => {
         isCurrentUserAdmin = false;
-        currentTopic = null;
-        directoryCategories = {};
+        currentNode = null;
+        currentTopicData = null;
         setWatermark("");
         document.getElementById("deniedEmail").textContent = email || "-";
         document.getElementById("deniedUid").textContent = uid || "-";
@@ -813,7 +1485,6 @@
     };
   </script>
 
-  <!-- Firebase Modular SDK v13.5.1 (CDN - no npm needed) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
@@ -935,8 +1606,7 @@
     async function loadDirectoryAndProgress(user) {
       initialSyncDone = false;
       const dirSnap = await getDoc(doc(db, "meta", "directory"));
-      const cats = dirSnap.exists() ? (dirSnap.data().categories || {}) : {};
-      window.upjApp.setDirectory(cats);
+      window.upjApp.setDirectoryFromDoc(dirSnap.exists() ? dirSnap.data() : null);
 
       const localState = window.upjApp.getState();
       const localUid = localStorage.getItem("upj_uid");
@@ -968,10 +1638,7 @@
         currentUser = null;
         approvedAccess = false;
         initialSyncDone = false;
-        if (saveTimer) {
-          clearTimeout(saveTimer);
-          saveTimer = null;
-        }
+        if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
         clearBrowserState();
         window.upjApp.showLogin();
         return;
@@ -990,7 +1657,6 @@
         if (!isAdminMatch) {
           const apprSnap = await getDoc(doc(db, "approvedUsers", user.uid));
           if (!apprSnap.exists()) {
-            // Check if Firestore Rules recognize this user as Admin (placeholder UID not updated yet)
             if (placeholderNotReplaced) {
               try {
                 await getDoc(doc(db, "meta", "directory"));
@@ -1046,24 +1712,85 @@
       signOutNow
     };
 
-    /* Parse and upload STUDY_DATA JS files to Firestore (Admin only) */
+    document.getElementById("applyDirBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("applyDirBtn");
+      btn.disabled = true;
+      showMsg("adminMsg", "Reading existing Firestore directory & applying new hierarchy...", "info");
+      try {
+        const dirSnap = await getDoc(doc(db, "meta", "directory"));
+        const oldData = dirSnap.exists() ? dirSnap.data() : {};
+        const newTree = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE));
+
+        const existingLinked = {};
+        if (oldData.tree && typeof oldData.tree === "object") {
+          function harvest(nodes) {
+            for (const n of (nodes || [])) {
+              if (n.topicId) existingLinked[n.id] = n.topicId;
+              if (n.children) harvest(n.children);
+            }
+          }
+          Object.values(oldData.tree).forEach(s => harvest(s.children));
+          function applyLinks(nodes) {
+            for (const n of (nodes || [])) {
+              if (existingLinked[n.id] && !n.topicId) n.topicId = existingLinked[n.id];
+              if (n.children) applyLinks(n.children);
+            }
+          }
+          Object.values(newTree).forEach(s => applyLinks(s.children));
+        }
+
+        const stubs = [];
+        if (oldData.categories && typeof oldData.categories === "object") {
+          for (const [sec, subjects] of Object.entries(oldData.categories)) {
+            if (!subjects || typeof subjects !== "object") continue;
+            for (const [subj, topics] of Object.entries(subjects)) {
+              if (!Array.isArray(topics)) continue;
+              topics.forEach(t => {
+                if (t && t.id && t.title) stubs.push({ section: sec, subject: subj, id: t.id, title: t.title });
+              });
+            }
+          }
+        }
+        const res = mergeStubsIntoTree(newTree, stubs);
+
+        await setDoc(doc(db, "meta", "directory"), {
+          tree: newTree,
+          categories: oldData.categories || {},
+          updatedAt: new Date().toISOString()
+        });
+
+        window.upjApp.setTree(newTree);
+        const extra = res.unmatched.length
+          ? ` Unmatched (added safely at bottom): ${res.unmatched.join(", ")}.`
+          : "";
+        showMsg("adminMsg", `Done! New collapsible directory saved. Auto-linked ${res.matchedCount} existing topic(s).${extra}`, "success");
+      } catch (err) {
+        console.error("Directory update error:", err);
+        showMsg("adminMsg", err.message || "Could not update directory.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     async function uploadStudyDataObject(parsed) {
       if (!parsed || typeof parsed !== "object") {
         throw new Error("Could not find STUDY_DATA inside the selected file(s).");
       }
-      const existingCats = JSON.parse(JSON.stringify(window.upjApp.getDirectory() || {}));
+      const dirSnap = await getDoc(doc(db, "meta", "directory"));
+      const dirData = dirSnap.exists() ? dirSnap.data() : {};
+      const tree = dirData.tree
+        ? JSON.parse(JSON.stringify(dirData.tree))
+        : convertLegacyCategoriesToTree(dirData.categories || {});
+
       let uploadedCount = 0;
       let maxBytes = 0;
       const encoder = new TextEncoder();
+      const uploadedStubs = [];
 
       for (const [catName, subjects] of Object.entries(parsed)) {
         if (!subjects || typeof subjects !== "object") continue;
-        if (!existingCats[catName]) existingCats[catName] = {};
-
         for (const [subjName, topics] of Object.entries(subjects)) {
           if (!Array.isArray(topics)) continue;
-          const stubs = [];
-
           for (const topic of topics) {
             if (!topic || !topic.id || !topic.title) continue;
             const topicId = String(topic.id).trim();
@@ -1076,6 +1803,9 @@
               category: catName,
               subject: subjName,
               notes: topic.notes || "",
+              shortNotes: topic.shortNotes || "",
+              index: topic.index || "",
+              judgments: topic.judgments || "",
               pyqs: Array.isArray(topic.pyqs) ? topic.pyqs : [],
               practice: Array.isArray(topic.practice) ? topic.practice : [],
               subjective: Array.isArray(topic.subjective) ? topic.subjective : [],
@@ -1088,10 +1818,9 @@
             if (bytes > maxBytes) maxBytes = bytes;
             showMsg("adminMsg", `Uploading ${topicId}: ${topic.title}...`, "info");
             await setDoc(doc(db, "topics", topicId), payload);
-            stubs.push({ id: topicId, title: String(topic.title) });
+            uploadedStubs.push({ section: catName, subject: subjName, id: topicId, title: String(topic.title) });
             uploadedCount++;
           }
-          existingCats[catName][subjName] = stubs;
         }
       }
 
@@ -1099,45 +1828,23 @@
         throw new Error("No valid topics found (each topic needs an id and title).");
       }
 
+      mergeStubsIntoTree(tree, uploadedStubs);
       await setDoc(doc(db, "meta", "directory"), {
-        categories: existingCats,
+        tree,
+        categories: dirData.categories || {},
         updatedAt: new Date().toISOString()
       });
 
       topicCache = {};
-      window.upjApp.setDirectory(existingCats);
+      window.upjApp.setTree(tree);
       return { uploadedCount, maxKB: (maxBytes / 1024).toFixed(1) };
     }
-
-    document.getElementById("importRepoBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("importRepoBtn");
-      btn.disabled = true;
-      showMsg("adminMsg", "Reading data.js and notes/ancient_history.js...", "info");
-      try {
-        const ts = Date.now();
-        const r1 = await fetch(`./data.js?t=${ts}`);
-        if (!r1.ok) throw new Error("Could not find data.js in the repo (use local file picker below if already deleted).");
-        const dataText = await r1.text();
-
-        const r2 = await fetch(`./notes/ancient_history.js?t=${ts}`);
-        const notesText = r2.ok ? await r2.text() : "";
-
-        const parsed = new Function(`${dataText}\n;\n${notesText}\n;return (typeof STUDY_DATA !== "undefined" ? STUDY_DATA : null);`)();
-        const res = await uploadStudyDataObject(parsed);
-        showMsg("adminMsg", `Done! Uploaded ${res.uploadedCount} topics privately to Firestore (largest topic: ${res.maxKB} KB of 1024 KB max).`, "success");
-      } catch (err) {
-        console.error("Import error:", err);
-        showMsg("adminMsg", err.message || "Import failed.", "error");
-      } finally {
-        btn.disabled = false;
-      }
-    });
 
     document.getElementById("uploadFilesBtn").addEventListener("click", async () => {
       const input = document.getElementById("adminFileInput");
       const files = Array.from(input.files || []);
       if (files.length === 0) {
-        showMsg("adminMsg", "Select data.js and/or notes/*.js files first.", "error");
+        showMsg("adminMsg", "Select one or more .js files first.", "error");
         return;
       }
       const btn = document.getElementById("uploadFilesBtn");
@@ -1145,13 +1852,11 @@
       try {
         files.sort((a, b) => (a.name === "data.js" ? -1 : b.name === "data.js" ? 1 : a.name.localeCompare(b.name)));
         const contents = [];
-        for (const f of files) {
-          contents.push(await f.text());
-        }
+        for (const f of files) contents.push(await f.text());
         const combined = contents.join("\n;\n");
         const parsed = new Function(`${combined}\n;return (typeof STUDY_DATA !== "undefined" ? STUDY_DATA : null);`)();
         const res = await uploadStudyDataObject(parsed);
-        showMsg("adminMsg", `Done! Uploaded ${res.uploadedCount} topics (largest: ${res.maxKB} KB).`, "success");
+        showMsg("adminMsg", `Done! Uploaded ${res.uploadedCount} topic(s) privately (largest: ${res.maxKB} KB of 1024 KB max).`, "success");
       } catch (err) {
         console.error("Upload error:", err);
         showMsg("adminMsg", err.message || "Upload failed.", "error");
