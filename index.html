@@ -8,65 +8,20 @@
   <title>UP Judiciary Prep</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: #f4f6f8;
-      color: #1e293b;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-    }
-    input, textarea, .allow-select {
-      -webkit-user-select: text;
-      -moz-user-select: text;
-      -ms-user-select: text;
-      user-select: text;
-    }
-    @media print {
-      body { display: none !important; }
-    }
+    body { margin: 0; background: #f4f6f8; color: #1e293b; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
+    input, textarea, .allow-select { -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text; }
+    @media print { body { display: none !important; } }
 
-    #watermarkOverlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      background-repeat: repeat;
-    }
+    #watermarkOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 90; background-repeat: repeat; }
 
-    .center-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .auth-card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 24px;
-      width: 100%;
-      max-width: 390px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
-      border: 1px solid #e2e8f0;
-    }
+    .center-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-card { background: #fff; border-radius: 12px; padding: 24px; width: 100%; max-width: 390px; box-shadow: 0 10px 30px rgba(15,23,42,.1); border: 1px solid #e2e8f0; }
     .auth-card h1 { margin: 0 0 6px; font-size: 1.25rem; color: #0f172a; }
     .auth-card p { margin: 0 0 14px; font-size: 0.87rem; color: #475569; line-height: 1.45; }
     .auth-label { display: block; font-size: 0.8rem; font-weight: 600; color: #334155; margin: 10px 0 4px; }
     .auth-input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 0.94rem; outline: none; }
-    .auth-input:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15); }
-    .uid-box {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      word-break: break-all;
-      margin: 8px 0 12px;
-      color: #0f172a;
-    }
+    .auth-input:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.15); }
+    .uid-box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; word-break: break-all; margin: 8px 0 12px; color: #0f172a; }
 
     header { background: #0f172a; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
     header h1 { margin: 0; font-size: 1.05rem; white-space: nowrap; }
@@ -83,64 +38,32 @@
     .container { max-width: 820px; margin: 14px auto; padding: 0 12px 44px; position: relative; z-index: 1; }
     .notice-banner { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; border-radius: 8px; padding: 9px 12px; font-size: 0.82rem; margin-bottom: 12px; display: none; }
     .info-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 8px; padding: 8px 12px; font-size: 0.82rem; margin-bottom: 12px; line-height: 1.4; }
-    .sub-note { font-size: 0.79rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 10px; margin: 6px 0 8px; }
+    .sub-note { font-size: 0.79rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 10px; margin: 4px 0 6px; }
 
-    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-    .tab-btn { flex: 1; padding: 10px 6px; border: none; border-radius: 8px; background: #e2e8f0; font-weight: 600; font-size: 0.88rem; cursor: pointer; color: #1e293b; }
+    .tabs { display: flex; gap: 5px; margin-bottom: 12px; flex-wrap: nowrap; }
+    .tab-btn { flex: 1; min-width: 0; padding: 10px 4px; border: none; border-radius: 8px; background: #e2e8f0; font-weight: 700; font-size: 0.85rem; cursor: pointer; color: #1e293b; white-space: nowrap; text-align: center; }
     .tab-btn.active { background: #2563eb; color: #fff; }
+
+    .rc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .rc-tab { padding: 7px 11px; border: 1px solid #cbd5e1; border-radius: 18px; background: #f8fafc; font-weight: 600; font-size: 0.8rem; cursor: pointer; color: #1e293b; white-space: nowrap; }
+    .rc-tab:hover { background: #eff6ff; border-color: #2563eb; }
+    .rc-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .rc-heading { font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; }
 
     .dir-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.82rem; color: #475569; gap: 8px; }
     .collapse-btn { background: #e2e8f0; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; color: #1e293b; }
     .collapse-btn:hover { background: #cbd5e1; }
 
-    /* Hierarchical collapsible accordion tree */
     .tree-group { margin-bottom: 8px; }
-    .tree-row {
-      width: 100%;
-      text-align: left;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #fff;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      color: #0f172a;
-      transition: background 0.12s, border-color 0.12s;
-    }
+    .tree-row { width: 100%; text-align: left; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: #0f172a; transition: background .12s, border-color .12s; }
     .tree-row:hover { background: #eff6ff; border-color: #2563eb; }
-    .tree-row.depth-0 {
-      padding: 13px 14px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      border-left: 4px solid #2563eb;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-    }
+    .tree-row.depth-0 { padding: 13px 14px; font-size: 0.96rem; font-weight: 700; border-left: 4px solid #2563eb; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
     .tree-row.depth-0.open { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; background: #f8fafc; }
-    .tree-row.depth-1 {
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      background: #f8fafc;
-    }
+    .tree-row.depth-1 { padding: 10px 12px; font-size: 0.9rem; font-weight: 600; background: #f8fafc; }
     .tree-row.depth-1.folder { border-left: 3px solid #60a5fa; }
-    .tree-row.depth-2 {
-      padding: 9px 11px;
-      font-size: 0.87rem;
-      font-weight: 500;
-      background: #fff;
-    }
+    .tree-row.depth-2 { padding: 9px 11px; font-size: 0.87rem; font-weight: 500; background: #fff; }
     .tree-left { display: flex; align-items: flex-start; gap: 8px; min-width: 0; line-height: 1.35; }
-    .chevron {
-      display: inline-block;
-      width: 14px;
-      flex-shrink: 0;
-      color: #2563eb;
-      font-size: 0.82rem;
-      margin-top: 2px;
-      transition: transform 0.15s ease;
-    }
+    .chevron { display: inline-block; width: 14px; flex-shrink: 0; color: #2563eb; font-size: 0.82rem; margin-top: 2px; transition: transform .15s ease; }
     .tree-row.open .chevron { transform: rotate(90deg); }
     .leaf-dot { display: inline-block; width: 14px; flex-shrink: 0; text-align: center; color: #94a3b8; font-size: 0.8rem; margin-top: 1px; }
     .node-num { color: #2563eb; font-weight: 700; margin-right: 4px; }
@@ -149,21 +72,24 @@
     .count-pill.all-done { background: #dcfce7; color: #15803d; }
     .done-tag { color: #16a34a; font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
     .empty-tag { color: #94a3b8; font-size: 0.71rem; font-weight: 600; background: #f1f5f9; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
-    .tree-children {
-      margin: 6px 0 8px 12px;
-      padding-left: 10px;
-      border-left: 2px solid #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .tree-children { margin: 6px 0 8px 12px; padding-left: 10px; border-left: 2px solid #cbd5e1; display: flex; flex-direction: column; gap: 6px; }
 
-    .card { background: #fff; border-radius: 10px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .card { background: #fff; border-radius: 10px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
     .back-btn { background: #e2e8f0; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin-bottom: 10px; font-weight: 600; color: #0f172a; }
     .breadcrumb { font-size: 0.78rem; color: #64748b; margin-bottom: 6px; line-height: 1.35; }
     .sub-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
     .sub-tab { flex: 1; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; font-weight: 600; font-size: 0.84rem; cursor: pointer; white-space: nowrap; color: #1e293b; }
     .sub-tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .nested-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .nested-tab { flex: 1; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; font-weight: 600; font-size: 0.82rem; cursor: pointer; color: #334155; }
+    .nested-tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .rich-content { font-size: 0.94rem; line-height: 1.58; color: #1e293b; overflow-x: auto; }
+    .rich-content h3 { font-size: 1rem; margin: 14px 0 6px; color: #0f172a; }
+    .rich-content h4 { font-size: 0.94rem; margin: 12px 0 4px; color: #1e293b; }
+    .rich-content p { margin: 6px 0 10px; }
+    .rich-content table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem; }
+    .rich-content th, .rich-content td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+    .rich-content th { background: #e2e8f0; color: #0f172a; }
     .note-img { max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0; border: 1px solid #e2e8f0; pointer-events: none; }
 
     .match-table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.88rem; background: #fff; table-layout: fixed; }
@@ -176,10 +102,10 @@
     .mcq-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .streak-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #e0f2fe; color: #0369a1; }
     .streak-tag.mastered { background: #dcfce7; color: #15803d; }
-    .q-id-tag { font-size: 0.72rem; font-weight: 600; color: #475569; background: #e2e8f0; padding: 2px 7px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.03em; }
+    .q-id-tag { font-size: 0.72rem; font-weight: 600; color: #475569; background: #e2e8f0; padding: 2px 7px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .03em; }
 
     .option-btn { display: block; width: 100%; text-align: left; padding: 10px 12px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; font-size: 0.92rem; color: #1e293b; }
-    .option-btn:disabled { cursor: default; opacity: 0.92; }
+    .option-btn:disabled { cursor: default; opacity: .92; }
     .option-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 600; opacity: 1; }
     .option-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; opacity: 1; }
 
@@ -203,6 +129,7 @@
 
     .section-divider { font-size: 0.92rem; font-weight: 700; color: #0f172a; margin: 16px 0 10px; padding-left: 8px; border-left: 4px solid #2563eb; }
     .subj-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #fff; }
+    .subj-ref { font-size: 0.76rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
     .reveal-btn { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; cursor: pointer; margin-top: 8px; }
     .subj-ans { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 0.92rem; line-height: 1.5; }
     .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 0.85rem; color: #475569; }
@@ -210,9 +137,9 @@
     .complete-btn { width: 100%; padding: 12px; background: #16a34a; color: #fff; border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-top: 14px; }
     .complete-btn.completed { background: #64748b; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 430px; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; max-height: 90vh; overflow-y: auto; }
+    .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 430px; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,.2); position: relative; max-height: 90vh; overflow-y: auto; }
     .modal-close { position: absolute; top: 10px; right: 12px; background: transparent; border: none; font-size: 1.4rem; color: #64748b; cursor: pointer; line-height: 1; }
     .modal h2 { margin: 0 0 6px; font-size: 1.15rem; color: #0f172a; }
     .modal-sub { margin: 0 0 10px; font-size: 0.84rem; color: #475569; line-height: 1.45; }
@@ -236,6 +163,8 @@
     @media (max-width: 480px) {
       header h1 { font-size: 0.96rem; }
       .progress-badge, .auth-btn { font-size: 0.74rem; padding: 4px 9px; }
+      .tab-btn { font-size: 0.76rem; padding: 9px 2px; }
+      .rc-tab { font-size: 0.76rem; padding: 6px 9px; }
       .tree-row.depth-0 { font-size: 0.92rem; padding: 12px; }
       .tree-children { margin-left: 8px; padding-left: 8px; }
     }
@@ -305,11 +234,12 @@
       <div id="homeView">
         <div class="tabs">
           <button class="tab-btn active" onclick="switchCategory('GK', this)">GK</button>
-          <button class="tab-btn" onclick="switchCategory('Law (Prelims)', this)">Law (Prelims)</button>
-          <button class="tab-btn" onclick="switchCategory('Law (Mains)', this)">Law (Mains)</button>
+          <button class="tab-btn" onclick="switchCategory('Law (Prelims)', this)">Law- Pre</button>
+          <button class="tab-btn" onclick="switchCategory('Law (Mains)', this)">Law- Mains</button>
+          <button class="tab-btn" onclick="switchCategory('Recent Cases', this)">Recent Cases</button>
         </div>
         <div id="sectionNoteBox" class="info-note" style="display:none;"></div>
-        <div class="dir-toolbar">
+        <div class="dir-toolbar" id="dirToolbar">
           <span id="dirHint">Tap any heading to expand or collapse.</span>
           <button class="collapse-btn" id="collapseAllBtn" type="button" style="display:none;" onclick="collapseAll()">Collapse All</button>
         </div>
@@ -322,7 +252,7 @@
           <div class="breadcrumb" id="topicBreadcrumb"></div>
           <h2 id="topicTitle" style="margin:0 0 12px; font-size:1.12rem; line-height:1.35;"></h2>
           <div class="sub-tabs" id="subTabsBar"></div>
-          <div id="landmarkNoteBox" class="info-note" style="display:none;">For <b>Landmark Judgments</b>, refer to the <b>Law (Mains)</b> section.</div>
+          <div id="landmarkNoteBox" class="info-note" style="display:none;">For Landmark Judgments, refer Mains Section.</div>
           <div id="topicPanels"></div>
           <button class="complete-btn" id="completeBtn" onclick="toggleComplete()">Mark Topic as Completed</button>
         </div>
@@ -352,14 +282,14 @@
       <p class="modal-sub">All topics save privately in Firestore (max 1 MiB per topic). Existing streaks stay linked by ID.</p>
 
       <div class="admin-section">
-        <h3>1. Apply New Collapsible Directory</h3>
-        <p class="modal-sub" style="margin:0 0 6px;">Updates Firestore to your 3-section hierarchy (GK, Law Prelims, Law Mains) and automatically links existing uploaded Ancient History topics under <b>1. History → 1.1 Ancient</b> without deleting any notes or streaks.</p>
-        <button class="modal-submit amber" id="applyDirBtn" type="button" style="margin-top:4px;">Apply New Directory Structure</button>
+        <h3>1. Apply Updated 4-Section Directory</h3>
+        <p class="modal-sub" style="margin:0 0 6px;">Updates Firestore to your 4-section layout (<b>GK</b>, <b>Law- Pre</b>, <b>Law- Mains</b>, and <b>Recent Cases</b>) and preserves your existing uploaded Ancient History topics and any previously uploaded chapters.</p>
+        <button class="modal-submit amber" id="applyDirBtn" type="button" style="margin-top:4px;">Apply Updated Directory</button>
       </div>
 
       <div class="admin-section">
         <h3>2. Upload Local .js File(s)</h3>
-        <p class="modal-sub" style="margin:0 0 6px;">Select any subject <code>.js</code> file (e.g., Medieval History, Jurisprudence, TPA) to upload and slot directly into the matching directory branch.</p>
+        <p class="modal-sub" style="margin:0 0 6px;">Select any subject <code>.js</code> file (Medieval History, Jurisprudence, English/Hindi, or Recent Cases) to upload privately into the matching branch or tab.</p>
         <input class="admin-file" id="adminFileInput" type="file" multiple accept=".js" />
         <button class="modal-submit" id="uploadFilesBtn" type="button">Upload Selected Files</button>
       </div>
@@ -403,28 +333,18 @@
           { "id": "gk_geography", "num": "2", "title": "Geography", "children": [] },
           { "id": "gk_polity", "num": "3", "title": "Indian Polity", "children": [] },
           { "id": "gk_economy", "num": "4", "title": "Indian Economy", "children": [] },
-          { "id": "gk_current_affairs", "num": "5", "title": "Current Affairs", "children": [] },
-          { "id": "gk_intl_affairs", "num": "6", "title": "International Affairs", "children": [] },
           {
-            "id": "gk_science_tech", "num": "7", "title": "Science and Technology",
+            "id": "gk_minor_laws", "num": "5", "title": "Minor Laws",
             "children": [
-              { "id": "gk_st_space", "num": "7.1", "title": "Space and Communications" },
-              { "id": "gk_st_defence", "num": "7.2", "title": "Defence" }
-            ]
-          },
-          { "id": "gk_intl_law", "num": "8", "title": "International Law", "children": [] },
-          {
-            "id": "gk_minor_laws", "num": "9", "title": "Minor Laws",
-            "children": [
-              { "id": "gk_ml_rpwd", "num": "9.1", "title": "The Rights of Persons with Disabilities Act, 2016" },
-              { "id": "gk_ml_senior", "num": "9.2", "title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007" },
-              { "id": "gk_ml_dowry", "num": "9.3", "title": "Dowry Prohibition Act, 1961" },
-              { "id": "gk_ml_pwdva", "num": "9.4", "title": "Protection of Women from Domestic Violence Act, 2005" },
-              { "id": "gk_ml_posh", "num": "9.5", "title": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013" },
-              { "id": "gk_ml_pcpndt", "num": "9.6", "title": "Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994" },
-              { "id": "gk_ml_mtp", "num": "9.7", "title": "Medical Termination of Pregnancy Act, 1971" },
-              { "id": "gk_ml_indecent", "num": "9.8", "title": "Indecent Representation of Women (Prohibition) Act, 1986" },
-              { "id": "gk_ml_pocso", "num": "9.9", "title": "Protection of Children from Sexual Offences Act, 2012" }
+              { "id": "gk_ml_rpwd", "num": "5.1", "title": "The Rights of Persons with Disabilities Act, 2016" },
+              { "id": "gk_ml_senior", "num": "5.2", "title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007" },
+              { "id": "gk_ml_dowry", "num": "5.3", "title": "Dowry Prohibition Act, 1961" },
+              { "id": "gk_ml_pwdva", "num": "5.4", "title": "Protection of Women from Domestic Violence Act, 2005" },
+              { "id": "gk_ml_posh", "num": "5.5", "title": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013" },
+              { "id": "gk_ml_pcpndt", "num": "5.6", "title": "Pre-Conception and Pre-natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994" },
+              { "id": "gk_ml_mtp", "num": "5.7", "title": "Medical Termination of Pregnancy Act, 1971" },
+              { "id": "gk_ml_indecent", "num": "5.8", "title": "Indecent Representation of Women (Prohibition) Act, 1986" },
+              { "id": "gk_ml_pocso", "num": "5.9", "title": "Protection of Children from Sexual Offences Act, 2012" }
             ]
           }
         ]
@@ -450,37 +370,32 @@
               { "id": "lp_jur_comb_prac", "num": "1.11", "title": "Combined Practice Questions", "tabProfile": "practice_only" }
             ]
           },
-          { "id": "lp_intl_org", "num": "2", "title": "International Organisations" },
-          { "id": "lp_curr_intl", "num": "3", "title": "Current International Affairs" },
-          { "id": "lp_constitution", "num": "4", "title": "Indian Constitution" },
-          { "id": "lp_tpa", "num": "5", "title": "Transfer of Property Act" },
-          { "id": "lp_bsa", "num": "6", "title": "Bharatiya Sakshya Adhiniyam, 2023 / IEA" },
-          { "id": "lp_bns", "num": "7", "title": "Bharatiya Nyaya Sanhita, 2023 / IPC" },
-          { "id": "lp_cpc", "num": "8", "title": "Civil Procedure Code" },
-          { "id": "lp_bnss", "num": "9", "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 / CrPC" },
-          { "id": "lp_contract", "num": "10", "title": "Law of Contract" },
-          { "id": "lp_sra", "num": "11", "title": "Specific Relief Act" },
-          { "id": "lp_ni_act", "num": "12", "title": "Negotiable Instruments Act" },
-          { "id": "lp_recent_judgments", "num": "13", "title": "Recent Judgments" },
-          { "id": "lp_ipr", "num": "14", "title": "Intellectual Property Act" }
+          { "id": "lp_intl_law_org", "num": "2", "title": "International Law & Organisations" },
+          { "id": "lp_constitution", "num": "3", "title": "Indian Constitution" },
+          { "id": "lp_tpa", "num": "4", "title": "Transfer of Property Act" },
+          { "id": "lp_bsa", "num": "5", "title": "Bharatiya Sakshya Adhiniyam, 2023 / IEA" },
+          { "id": "lp_bns", "num": "6", "title": "Bharatiya Nyaya Sanhita, 2023 / IPC" },
+          { "id": "lp_cpc", "num": "7", "title": "Civil Procedure Code" },
+          { "id": "lp_bnss", "num": "8", "title": "Bharatiya Nagarik Suraksha Sanhita, 2023 / CrPC" },
+          { "id": "lp_contract", "num": "9", "title": "Law of Contract" }
         ]
       },
       "Law (Mains)": {
         "label": "Law (Mains)",
         "tabProfile": "mains3",
-        "note": "Paper 1 (General Knowledge) is covered in the General Knowledge section and is not repeated here.",
+        "note": "GK will already be covered in preliminary hence not required.",
         "children": [
-          { "id": "lm_p2_english", "num": "Paper 2", "title": "English Language" },
-          { "id": "lm_p3_hindi", "num": "Paper 3", "title": "Hindi Language" },
+          { "id": "lm_p2_english", "num": "", "title": "Paper 2: English Language", "tabProfile": "lang3" },
+          { "id": "lm_p3_hindi", "num": "", "title": "Paper 3: Hindi Language", "tabProfile": "lang3" },
           {
-            "id": "lm_p4_law1", "num": "Paper 4", "title": "Law-I (Substantive Law)",
+            "id": "lm_p4_law1", "num": "", "title": "Paper 4: Law-I (Substantive Law)",
             "children": [
               { "id": "lm_p4_contract", "num": "4.1", "title": "The Law of Contracts" },
               { "id": "lm_p4_partnership", "num": "4.2", "title": "Law of Partnership" },
               { "id": "lm_p4_easements", "num": "4.3", "title": "Law Concerning Easements" },
-              { "id": "lm_p4_torts", "num": "4.4", "title": "Law of Torts" },
+              { "id": "lm_p4_torts", "num": "4.4", "title": "Torts" },
               { "id": "lm_p4_tpa", "num": "4.5", "title": "Law Relating to Transfer of Property" },
-              { "id": "lm_p4_equity", "num": "4.6", "title": "Principles of Equity (with special reference to Law of Trust)" },
+              { "id": "lm_p4_equity", "num": "4.6", "title": "Principles of Equity with special reference to the Law of Trust" },
               { "id": "lm_p4_sra", "num": "4.7", "title": "Specific Relief Act" },
               { "id": "lm_p4_hindu", "num": "4.8", "title": "Hindu Law" },
               { "id": "lm_p4_muslim", "num": "4.9", "title": "Mohammedan Law" },
@@ -488,7 +403,7 @@
             ]
           },
           {
-            "id": "lm_p5_law2", "num": "Paper 5", "title": "Procedure & Evidence",
+            "id": "lm_p5_law2", "num": "", "title": "Paper 5: Procedure & Evidence",
             "children": [
               { "id": "lm_p5_evidence", "num": "5.1", "title": "Evidence Law" },
               { "id": "lm_p5_crpc", "num": "5.2", "title": "Criminal Procedure" },
@@ -496,8 +411,8 @@
             ]
           },
           {
-            "id": "lm_p6_law3", "num": "Paper 6", "title": "Penal, Revenue & Local Laws",
-            "note": "Local Laws are compulsory.",
+            "id": "lm_p6_law3", "num": "", "title": "Paper 6: Penal, Revenue & Local Law",
+            "note": "Local Laws will be compulsory. Together with rules framed under the aforesaid Acts.",
             "children": [
               { "id": "lm_p6_penal", "num": "6.1", "title": "Penal Code" },
               { "id": "lm_p6_up_rev", "num": "6.2", "title": "Uttar Pradesh Revenue Code, 2006" },
@@ -506,9 +421,27 @@
               { "id": "lm_p6_up_mun", "num": "6.5", "title": "Uttar Pradesh Municipalities Act" },
               { "id": "lm_p6_up_panchayat", "num": "6.6", "title": "U.P. Panchayat Raj Act" },
               { "id": "lm_p6_up_consol", "num": "6.7", "title": "U.P. Consolidation of Holdings Act" },
-              { "id": "lm_p6_up_urban", "num": "6.8", "title": "Uttar Pradesh Urban (Planning and Development) Act, 1973 (with rules)" }
+              { "id": "lm_p6_up_urban", "num": "6.8", "title": "Uttar Pradesh Urban (Planning and Development) Act, 1973" }
             ]
           }
+        ]
+      },
+      "Recent Cases": {
+        "label": "Recent Cases",
+        "tabProfile": "cases_plain",
+        "note": "",
+        "children": [
+          { "id": "rc_cpc", "shortLabel": "CPC", "title": "Civil Procedure" },
+          { "id": "rc_constitution", "shortLabel": "Constitution", "title": "Constitutional Law" },
+          { "id": "rc_bnss_crpc", "shortLabel": "BNSS/CrPC", "title": "Criminal Procedure" },
+          { "id": "rc_dv_act", "shortLabel": "DV Act", "title": "Domestic Violence Act" },
+          { "id": "rc_bsa_iea", "shortLabel": "BSA/IEA", "title": "Evidence Law" },
+          { "id": "rc_ipr", "shortLabel": "IPR", "title": "Intellectual Property Act" },
+          { "id": "rc_contracts", "shortLabel": "Contracts", "title": "Law of Contract" },
+          { "id": "rc_ni_act", "shortLabel": "NI Act", "title": "Negotiable Instruments Act" },
+          { "id": "rc_bns_ipc", "shortLabel": "BNS/IPC", "title": "Penal Code" },
+          { "id": "rc_sra", "shortLabel": "SRA", "title": "Specific Relief Act" },
+          { "id": "rc_tpa", "shortLabel": "TPA", "title": "Transfer of Property Act" }
         ]
       }
     };
@@ -527,85 +460,82 @@
       { id: "gk_anc_prehistory", regex: /\b(pre[\s-]*history|prehistory|stone\s+age|paleolithic|neolithic|mesolithic)\b/i }
     ];
 
+    const SECTION_KEY_ALIASES = {
+      "gk": "GK",
+      "general knowledge": "GK",
+      "law prelims": "Law (Prelims)",
+      "law pre": "Law (Prelims)",
+      "law preliminary": "Law (Prelims)",
+      "prelims": "Law (Prelims)",
+      "law mains": "Law (Mains)",
+      "mains": "Law (Mains)",
+      "recent cases": "Recent Cases",
+      "recent case": "Recent Cases",
+      "recent judgments": "Recent Cases"
+    };
+
     const SUBJECT_ALIASES = {
       "GK": {
-        "ancient history": "gk_history_ancient",
-        "ancient": "gk_history_ancient",
-        "medieval history": "gk_history_medieval",
-        "medieval": "gk_history_medieval",
-        "modern history": "gk_history_modern",
-        "modern": "gk_history_modern",
-        "history": "gk_history",
-        "geography": "gk_geography",
-        "indian polity": "gk_polity",
-        "polity": "gk_polity",
-        "indian economy": "gk_economy",
-        "economy": "gk_economy",
-        "current affairs": "gk_current_affairs",
-        "international affairs": "gk_intl_affairs",
-        "science and technology": "gk_science_tech",
-        "science & technology": "gk_science_tech",
-        "space and communications": "gk_st_space",
-        "defence": "gk_st_defence",
-        "international law": "gk_intl_law",
-        "minor laws": "gk_minor_laws",
-        "minor law": "gk_minor_laws"
+        "ancient history": "gk_history_ancient", "ancient": "gk_history_ancient",
+        "medieval history": "gk_history_medieval", "medieval": "gk_history_medieval",
+        "modern history": "gk_history_modern", "modern": "gk_history_modern",
+        "history": "gk_history", "geography": "gk_geography",
+        "indian polity": "gk_polity", "polity": "gk_polity",
+        "indian economy": "gk_economy", "economy": "gk_economy",
+        "minor laws": "gk_minor_laws", "minor law": "gk_minor_laws"
       },
       "Law (Prelims)": {
         "jurisprudence": "lp_jurisprudence",
-        "international organisations": "lp_intl_org",
-        "international organizations": "lp_intl_org",
-        "current international affairs": "lp_curr_intl",
-        "indian constitution": "lp_constitution",
-        "constitutional law": "lp_constitution",
-        "transfer of property act": "lp_tpa",
-        "evidence law": "lp_bsa",
-        "bharatiya sakshya adhiniyam": "lp_bsa",
-        "penal code": "lp_bns",
-        "bharatiya nyaya sanhita": "lp_bns",
-        "civil procedure": "lp_cpc",
-        "civil procedure code": "lp_cpc",
-        "criminal procedure": "lp_bnss",
-        "bharatiya nagarik suraksha sanhita": "lp_bnss",
-        "law of contract": "lp_contract",
-        "specific relief act": "lp_sra",
-        "negotiable instruments act": "lp_ni_act",
-        "recent judgments": "lp_recent_judgments",
-        "intellectual property act": "lp_ipr"
+        "international law and organisations": "lp_intl_law_org", "international law and organizations": "lp_intl_law_org",
+        "international law": "lp_intl_law_org", "international organisations": "lp_intl_law_org",
+        "indian constitution": "lp_constitution", "constitutional law": "lp_constitution",
+        "transfer of property act": "lp_tpa", "tpa": "lp_tpa",
+        "bharatiya sakshya adhiniyam 2023 iea": "lp_bsa", "evidence law": "lp_bsa", "bsa iea": "lp_bsa",
+        "bharatiya nyaya sanhita 2023 ipc": "lp_bns", "penal code": "lp_bns", "bns ipc": "lp_bns",
+        "civil procedure code": "lp_cpc", "civil procedure": "lp_cpc", "cpc": "lp_cpc",
+        "bharatiya nagarik suraksha sanhita 2023 crpc": "lp_bnss", "criminal procedure": "lp_bnss", "bnss crpc": "lp_bnss",
+        "law of contract": "lp_contract", "contract": "lp_contract"
       },
       "Law (Mains)": {
-        "english language": "lm_p2_english",
-        "hindi language": "lm_p3_hindi",
-        "the law of contracts": "lm_p4_contract",
-        "law of contract": "lm_p4_contract",
-        "law of contracts": "lm_p4_contract",
-        "law of partnership": "lm_p4_partnership",
-        "law concerning easements": "lm_p4_easements",
-        "law of torts": "lm_p4_torts",
-        "torts": "lm_p4_torts",
-        "law relating to transfer of property": "lm_p4_tpa",
-        "transfer of property act": "lm_p4_tpa",
-        "principles of equity": "lm_p4_equity",
-        "law of trust": "lm_p4_equity",
-        "specific relief act": "lm_p4_sra",
-        "hindu law": "lm_p4_hindu",
-        "mohammedan law": "lm_p4_muslim",
-        "constitutional law": "lm_p4_const",
-        "evidence law": "lm_p5_evidence",
-        "criminal procedure": "lm_p5_crpc",
-        "civil procedure": "lm_p5_cpc",
-        "penal code": "lm_p6_penal",
-        "uttar pradesh revenue code": "lm_p6_up_rev",
-        "up revenue code": "lm_p6_up_rev"
+        "english language": "lm_p2_english", "english": "lm_p2_english",
+        "hindi language": "lm_p3_hindi", "hindi": "lm_p3_hindi",
+        "the law of contracts": "lm_p4_contract", "law of contract": "lm_p4_contract", "law of contracts": "lm_p4_contract",
+        "law of partnership": "lm_p4_partnership", "law concerning easements": "lm_p4_easements",
+        "torts": "lm_p4_torts", "law of torts": "lm_p4_torts",
+        "law relating to transfer of property": "lm_p4_tpa", "transfer of property act": "lm_p4_tpa",
+        "principles of equity with special reference to the law of trust": "lm_p4_equity",
+        "principles of equity": "lm_p4_equity", "law of trust": "lm_p4_equity",
+        "specific relief act": "lm_p4_sra", "hindu law": "lm_p4_hindu", "mohammedan law": "lm_p4_muslim",
+        "constitutional law": "lm_p4_const", "evidence law": "lm_p5_evidence",
+        "criminal procedure": "lm_p5_crpc", "civil procedure": "lm_p5_cpc",
+        "penal code": "lm_p6_penal", "uttar pradesh revenue code 2006": "lm_p6_up_rev", "up revenue code": "lm_p6_up_rev",
+        "uttar pradesh urban buildings regulation of letting rent and eviction act 1972": "lm_p6_up_rent72",
+        "the uttar pradesh regulation of urban premises tenancy act 2021": "lm_p6_up_tenancy21",
+        "uttar pradesh municipalities act": "lm_p6_up_mun",
+        "u p panchayat raj act": "lm_p6_up_panchayat", "up panchayat raj act": "lm_p6_up_panchayat",
+        "u p consolidation of holdings act": "lm_p6_up_consol", "up consolidation of holdings act": "lm_p6_up_consol",
+        "uttar pradesh urban planning and development act 1973": "lm_p6_up_urban"
+      },
+      "Recent Cases": {
+        "cpc": "rc_cpc", "civil procedure": "rc_cpc", "civil procedure code": "rc_cpc",
+        "constitution": "rc_constitution", "constitutional law": "rc_constitution", "indian constitution": "rc_constitution",
+        "bnss crpc": "rc_bnss_crpc", "criminal procedure": "rc_bnss_crpc", "bnss": "rc_bnss_crpc", "crpc": "rc_bnss_crpc",
+        "dv act": "rc_dv_act", "domestic violence act": "rc_dv_act",
+        "bsa iea": "rc_bsa_iea", "evidence law": "rc_bsa_iea", "bsa": "rc_bsa_iea", "iea": "rc_bsa_iea",
+        "ipr": "rc_ipr", "intellectual property act": "rc_ipr",
+        "contracts": "rc_contracts", "law of contract": "rc_contracts", "contract": "rc_contracts",
+        "ni act": "rc_ni_act", "negotiable instruments act": "rc_ni_act",
+        "bns ipc": "rc_bns_ipc", "penal code": "rc_bns_ipc", "bns": "rc_bns_ipc", "ipc": "rc_bns_ipc",
+        "sra": "rc_sra", "specific relief act": "rc_sra",
+        "tpa": "rc_tpa", "transfer of property act": "rc_tpa"
       }
     };
 
     let currentCategory = "GK";
+    let activeRecentCaseId = "rc_cpc";
     let directoryTree = null;
     let expandedNodes = new Set();
     let currentNode = null;
-    let currentNodeSection = "GK";
-    let currentTopicData = null;
     let currentTrackId = null;
     let activeTabPanels = {};
     let activeMcqLists = {};
@@ -616,10 +546,10 @@
     let completedTopics = JSON.parse(localStorage.getItem("upj_completed") || "[]");
     let mcqStreaks = JSON.parse(localStorage.getItem("upj_streaks") || "{}");
 
-    function isEditable(target) {
-      if (!target) return false;
-      const tag = (target.tagName || "").toUpperCase();
-      return tag === "INPUT" || tag === "TEXTAREA" || target.isContentEditable;
+    function isEditable(t) {
+      if (!t) return false;
+      const tag = (t.tagName || "").toUpperCase();
+      return tag === "INPUT" || tag === "TEXTAREA" || t.isContentEditable;
     }
     document.addEventListener("contextmenu", e => { if (!isEditable(e.target)) e.preventDefault(); });
     document.addEventListener("copy", e => { if (!isEditable(e.target)) e.preventDefault(); });
@@ -628,56 +558,39 @@
     document.addEventListener("keydown", e => {
       const k = (e.key || "").toLowerCase();
       if (e.key === "PrintScreen") {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("").catch(() => {});
-        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText("").catch(() => {});
         return;
       }
-      if ((e.ctrlKey || e.metaKey) && !isEditable(e.target) && ["c", "x", "p", "s", "u", "a"].includes(k)) {
-        e.preventDefault();
-      }
+      if ((e.ctrlKey || e.metaKey) && !isEditable(e.target) && ["c", "x", "p", "s", "u", "a"].includes(k)) e.preventDefault();
     });
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
-
     function formatNum(num, withSpace) {
       if (!num) return "";
-      const sep = num.startsWith("Paper") ? ":" : (num.includes(".") ? "" : ".");
-      return `${num}${sep}${withSpace ? " " : ""}`;
+      return `${num}${num.includes(".") ? "" : "."}${withSpace ? " " : ""}`;
     }
-
-    function normalizeText(str) {
-      return String(str || "")
-        .toLowerCase()
-        .replace(/^(topic\s*)?\d+(\.\d+)*\s*[:.\-–—)]*\s*/i, "")
-        .replace(/&/g, " and ")
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim();
+    function normalizeText(s) {
+      return String(s || "").toLowerCase().replace(/^(topic\s*|paper\s*)?\d+(\.\d+)*\s*[:.\-–—)]*\s*/i, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
     }
-
-    function stripLeadingNumber(str) {
-      return String(str || "").replace(/^\d+(\.\d+)+\s*[:.\-–—)]*\s*/, "").trim();
+    function resolveSectionKey(rawKey) {
+      return DEFAULT_DIRECTORY_TREE[rawKey] ? rawKey : (SECTION_KEY_ALIASES[normalizeText(rawKey)] || "GK");
+    }
+    function stripLeadingNumber(s) {
+      return String(s || "").replace(/^\d+(\.\d+)+\s*[:.\-–—)]*\s*/, "").trim();
     }
 
     function setWatermark(email) {
       const el = document.getElementById("watermarkOverlay");
       if (!email) { el.style.backgroundImage = "none"; return; }
-      const safeEmail = escapeHtml(email);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><text x="160" y="110" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#0f172a" fill-opacity="0.075" transform="rotate(-24 160 110)">${safeEmail}</text></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><text x="160" y="110" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#0f172a" fill-opacity="0.075" transform="rotate(-24 160 110)">${escapeHtml(email)}</text></svg>`;
       el.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
     }
 
-    function showScreen(screenId) {
-      ["loadingScreen", "loginScreen", "deniedScreen", "appScreen"].forEach(id => {
-        const el = document.getElementById(id);
-        el.style.display = (id === screenId) ? (id === "appScreen" ? "block" : "flex") : "none";
+    function showScreen(id) {
+      ["loadingScreen", "loginScreen", "deniedScreen", "appScreen"].forEach(x => {
+        document.getElementById(x).style.display = (x === id) ? (x === "appScreen" ? "block" : "flex") : "none";
       });
     }
 
@@ -685,16 +598,10 @@
       const uid = document.getElementById("deniedUid").textContent;
       const msg = document.getElementById("deniedMsg");
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(uid).then(() => {
-          msg.textContent = "UID copied.";
-          msg.className = "modal-msg success";
-        }).catch(() => {
-          msg.textContent = "Select and copy the UID box above.";
-          msg.className = "modal-msg info";
-        });
+        navigator.clipboard.writeText(uid).then(() => { msg.textContent = "UID copied."; msg.className = "modal-msg success"; })
+          .catch(() => { msg.textContent = "Select and copy the UID box above."; msg.className = "modal-msg info"; });
       } else {
-        msg.textContent = "Select and copy the UID box above.";
-        msg.className = "modal-msg info";
+        msg.textContent = "Select and copy the UID box above."; msg.className = "modal-msg info";
       }
     }
 
@@ -708,32 +615,30 @@
     }
 
     function getLeafStats(node) {
-      if (!node.children || node.children.length === 0) {
-        const tid = node.topicId || node.id;
-        return { total: 1, done: completedTopics.includes(tid) ? 1 : 0 };
+      if (!node.children || !node.children.length) {
+        return { total: 1, done: completedTopics.includes(node.topicId || node.id) ? 1 : 0 };
       }
       let total = 0, done = 0;
-      node.children.forEach(ch => {
-        const s = getLeafStats(ch);
-        total += s.total;
-        done += s.done;
-      });
+      node.children.forEach(ch => { const s = getLeafStats(ch); total += s.total; done += s.done; });
       return { total, done };
     }
 
     function updateProgress() {
       let total = 0, done = 0;
       if (directoryTree) {
-        Object.values(directoryTree).forEach(sec => {
-          (sec.children || []).forEach(node => {
-            const s = getLeafStats(node);
-            total += s.total;
-            done += s.done;
-          });
+        ["GK", "Law (Prelims)", "Law (Mains)"].forEach(k => {
+          const sec = directoryTree[k];
+          if (sec) (sec.children || []).forEach(n => { const s = getLeafStats(n); total += s.total; done += s.done; });
         });
       }
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      document.getElementById("progressBadge").textContent = `${done}/${total} (${pct}%)`;
+      document.getElementById("progressBadge").textContent = `${done}/${total} (${total ? Math.round((done / total) * 100) : 0}%)`;
+    }
+
+    function ensureRecentCasesSection(tree) {
+      if (!tree["Recent Cases"] || !Array.isArray(tree["Recent Cases"].children) || !tree["Recent Cases"].children.length) {
+        tree["Recent Cases"] = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE["Recent Cases"]));
+      }
+      return tree;
     }
 
     function convertLegacyCategoriesToTree(cats) {
@@ -743,10 +648,7 @@
       for (const [sec, subjects] of Object.entries(cats)) {
         if (!subjects || typeof subjects !== "object") continue;
         for (const [subj, topics] of Object.entries(subjects)) {
-          if (!Array.isArray(topics)) continue;
-          topics.forEach(t => {
-            if (t && t.id && t.title) stubs.push({ section: sec, subject: subj, id: t.id, title: t.title });
-          });
+          if (Array.isArray(topics)) topics.forEach(t => { if (t && t.id && t.title) stubs.push({ section: sec, subject: subj, id: t.id, title: t.title }); });
         }
       }
       mergeStubsIntoTree(tree, stubs);
@@ -756,106 +658,77 @@
     function findNodeById(nodes, id) {
       for (const n of (nodes || [])) {
         if (n.id === id) return n;
-        if (n.children && n.children.length) {
-          const found = findNodeById(n.children, id);
-          if (found) return found;
-        }
+        if (n.children && n.children.length) { const f = findNodeById(n.children, id); if (f) return f; }
       }
       return null;
     }
 
     function findNodeWithTrail(nodes, targetId, trail) {
       for (const n of (nodes || [])) {
-        const nextTrail = [...trail, n];
-        if (n.id === targetId) return nextTrail;
-        if (n.children && n.children.length) {
-          const found = findNodeWithTrail(n.children, targetId, nextTrail);
-          if (found) return found;
-        }
+        const next = [...trail, n];
+        if (n.id === targetId) return next;
+        if (n.children && n.children.length) { const f = findNodeWithTrail(n.children, targetId, next); if (f) return f; }
       }
       return null;
     }
 
     function matchAncientNodeId(title) {
-      for (const rule of ANCIENT_MATCH_RULES) {
-        if (rule.regex.test(title)) return rule.id;
-      }
+      for (const rule of ANCIENT_MATCH_RULES) if (rule.regex.test(title)) return rule.id;
       return null;
     }
 
-    function findBestTargetNode(tree, sectionKey, subjectName) {
-      const sec = tree[sectionKey];
+    function findBestTargetNode(tree, secKey, subjName) {
+      const sec = tree[secKey];
       if (!sec) return null;
-      const normSubj = normalizeText(subjectName);
-      const aliases = SUBJECT_ALIASES[sectionKey] || {};
-      if (aliases[normSubj]) {
-        const n = findNodeById(sec.children, aliases[normSubj]);
-        if (n) return n;
-      }
+      const norm = normalizeText(subjName);
+      const aliasId = (SUBJECT_ALIASES[secKey] || {})[norm];
+      if (aliasId) { const n = findNodeById(sec.children, aliasId); if (n) return n; }
       let matched = null;
-      function scan(nodes) {
+      (function scan(nodes) {
         for (const n of (nodes || [])) {
-          if (normalizeText(n.title) === normSubj) { matched = n; return; }
+          if (normalizeText(n.title) === norm || (n.shortLabel && normalizeText(n.shortLabel) === norm)) { matched = n; return; }
           if (n.children && n.children.length) scan(n.children);
           if (matched) return;
         }
-      }
-      scan(sec.children);
+      })(sec.children);
       return matched;
     }
 
     function mergeStubsIntoTree(tree, stubs) {
       let matchedCount = 0;
       const unmatched = [];
-      const linkedTopicIds = new Set();
-
-      function collectLinked(nodes) {
-        for (const n of (nodes || [])) {
-          if (n.topicId) linkedTopicIds.add(n.topicId);
-          if (n.children) collectLinked(n.children);
-        }
-      }
-      Object.values(tree).forEach(s => collectLinked(s.children));
+      const linkedIds = new Set();
+      (function collect(nodes) {
+        for (const n of (nodes || [])) { if (n.topicId) linkedIds.add(n.topicId); if (n.children) collect(n.children); }
+      })([].concat(...Object.values(tree).map(s => s.children || [])));
 
       for (const stub of stubs) {
-        if (!stub || !stub.id || linkedTopicIds.has(stub.id)) {
-          if (stub && stub.id && linkedTopicIds.has(stub.id)) matchedCount++;
-          continue;
-        }
-        const secKey = tree[stub.section] ? stub.section : "GK";
+        if (!stub || !stub.id) continue;
+        if (linkedIds.has(stub.id)) { matchedCount++; continue; }
+        const secKey = resolveSectionKey(stub.section);
         const subjNorm = normalizeText(stub.subject);
         let placed = false;
 
-        if (secKey === "GK" && (subjNorm.includes("ancient") || /^AH\d+/i.test(stub.id))) {
+        if (secKey === "Recent Cases") {
+          const target = findBestTargetNode(tree, "Recent Cases", stub.subject) || findBestTargetNode(tree, "Recent Cases", stub.title);
+          if (target) { target.topicId = stub.id; linkedIds.add(stub.id); matchedCount++; placed = true; }
+        }
+        if (!placed && secKey === "GK" && (subjNorm.includes("ancient") || /^AH\d+/i.test(stub.id))) {
           const ancId = matchAncientNodeId(stub.title);
           if (ancId) {
             const node = findNodeById(tree["GK"].children, ancId);
-            if (node && !node.topicId) {
-              node.topicId = stub.id;
-              linkedTopicIds.add(stub.id);
-              matchedCount++;
-              placed = true;
-            }
+            if (node && !node.topicId) { node.topicId = stub.id; linkedIds.add(stub.id); matchedCount++; placed = true; }
           }
         }
-
-        if (!placed) {
+        if (!placed && secKey !== "Recent Cases") {
           const target = findBestTargetNode(tree, secKey, stub.subject);
           if (target) {
-            const normStubTitle = normalizeText(stub.title);
+            const nt = normalizeText(stub.title);
             if (target.children && target.children.length) {
-              const childMatch = target.children.find(c => normalizeText(c.title) === normStubTitle && !c.topicId);
-              if (childMatch) {
-                childMatch.topicId = stub.id;
-                linkedTopicIds.add(stub.id);
-                matchedCount++;
-                placed = true;
-              }
-            } else if (normStubTitle === normalizeText(target.title) && !target.topicId) {
-              target.topicId = stub.id;
-              linkedTopicIds.add(stub.id);
-              matchedCount++;
-              placed = true;
+              const cm = target.children.find(c => normalizeText(c.title) === nt && !c.topicId);
+              if (cm) { cm.topicId = stub.id; linkedIds.add(stub.id); matchedCount++; placed = true; }
+            } else if (target.tabProfile === "lang3" || ((nt === normalizeText(target.title) || nt === subjNorm) && !target.topicId)) {
+              target.topicId = stub.id; linkedIds.add(stub.id); matchedCount++; placed = true;
             }
             if (!placed) {
               if (!Array.isArray(target.children)) target.children = [];
@@ -863,28 +736,13 @@
               const prefix = target.num && /^\d+(\.\d+)*$/.test(target.num) ? `${target.num}.${nextIdx}` : `${nextIdx}`;
               target.children.push({
                 id: `${target.id}_${stub.id.replace(/[^a-zA-Z0-9_-]/g, "")}`,
-                num: prefix,
-                title: stripLeadingNumber(stub.title) || stub.title,
-                topicId: stub.id
+                num: prefix, title: stripLeadingNumber(stub.title) || stub.title, topicId: stub.id, isDynamic: true
               });
-              linkedTopicIds.add(stub.id);
-              matchedCount++;
-              placed = true;
+              linkedIds.add(stub.id); matchedCount++; placed = true;
             }
           }
         }
-
-        if (!placed) {
-          unmatched.push(stub.title);
-          const fallbackList = tree[secKey].children;
-          fallbackList.push({
-            id: `unmapped_${stub.id.replace(/[^a-zA-Z0-9_-]/g, "")}`,
-            num: `${fallbackList.length + 1}`,
-            title: stripLeadingNumber(stub.title) || stub.title,
-            topicId: stub.id
-          });
-          linkedTopicIds.add(stub.id);
-        }
+        if (!placed) unmatched.push(stub.title || stub.id);
       }
       return { matchedCount, unmatched };
     }
@@ -893,17 +751,14 @@
       currentCategory = cat;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+      document.getElementById("topicView").style.display = "none";
+      document.getElementById("homeView").style.display = "block";
       renderDirectory();
     }
 
-    function collapseAll() {
-      expandedNodes.clear();
-      renderDirectory();
-    }
-
-    function toggleNodeExpand(nodeId) {
-      if (expandedNodes.has(nodeId)) expandedNodes.delete(nodeId);
-      else expandedNodes.add(nodeId);
+    function collapseAll() { expandedNodes.clear(); renderDirectory(); }
+    function toggleNodeExpand(id) {
+      if (expandedNodes.has(id)) expandedNodes.delete(id); else expandedNodes.add(id);
       renderDirectory();
     }
 
@@ -916,48 +771,41 @@
 
         const btn = document.createElement("button");
         btn.type = "button";
-        const depthClass = depth === 0 ? "depth-0" : depth === 1 ? "depth-1" : "depth-2";
-        btn.className = `tree-row ${depthClass}${hasChildren ? " folder" : ""}${isOpen ? " open" : ""}`;
+        btn.className = `tree-row ${depth === 0 ? "depth-0" : depth === 1 ? "depth-1" : "depth-2"}${hasChildren ? " folder" : ""}${isOpen ? " open" : ""}`;
 
         const left = document.createElement("span");
         left.className = "tree-left";
         const icon = hasChildren ? `<span class="chevron">▸</span>` : `<span class="leaf-dot">•</span>`;
-        const numPrefix = node.num ? `<span class="node-num">${escapeHtml(formatNum(node.num, false))}</span>` : "";
+        const numPrefix = node.num ? `<span class="node-num">${escapeHtml(formatNum(node.num, false))}</span> ` : "";
         left.innerHTML = `${icon}<span>${numPrefix}${escapeHtml(node.title)}</span>`;
 
         const meta = document.createElement("span");
         meta.className = "node-meta";
         if (hasChildren) {
-          const stats = getLeafStats(node);
+          const s = getLeafStats(node);
           const pill = document.createElement("span");
-          pill.className = stats.done === stats.total && stats.total > 0 ? "count-pill all-done" : "count-pill";
-          pill.textContent = `${stats.done}/${stats.total}`;
+          pill.className = s.done === s.total && s.total > 0 ? "count-pill all-done" : "count-pill";
+          pill.textContent = `${s.done}/${s.total}`;
           meta.appendChild(pill);
-        } else {
-          const trackId = node.topicId || node.id;
-          if (completedTopics.includes(trackId)) {
-            meta.innerHTML = `<span class="done-tag">✓ Done</span>`;
-          } else if (!node.topicId) {
-            meta.innerHTML = `<span class="empty-tag">Pending</span>`;
-          }
+        } else if (completedTopics.includes(node.topicId || node.id)) {
+          meta.innerHTML = `<span class="done-tag">✓ Done</span>`;
+        } else if (!node.topicId) {
+          meta.innerHTML = `<span class="empty-tag">Pending</span>`;
         }
 
         btn.appendChild(left);
         btn.appendChild(meta);
-        btn.onclick = () => {
-          if (hasChildren) toggleNodeExpand(node.id);
-          else openTopic(node, currentCategory);
-        };
+        btn.onclick = () => { if (hasChildren) toggleNodeExpand(node.id); else openTopic(node, currentCategory); };
         wrapper.appendChild(btn);
 
         if (hasChildren && isOpen) {
           const childBox = document.createElement("div");
           childBox.className = "tree-children";
           if (node.note) {
-            const noteEl = document.createElement("div");
-            noteEl.className = "sub-note";
-            noteEl.textContent = node.note;
-            childBox.appendChild(noteEl);
+            const ne = document.createElement("div");
+            ne.className = "sub-note";
+            ne.textContent = node.note;
+            childBox.appendChild(ne);
           }
           renderNodeList(node.children, depth + 1, childBox);
           wrapper.appendChild(childBox);
@@ -970,79 +818,107 @@
       const container = document.getElementById("subjectsContainer");
       container.innerHTML = "";
       if (!directoryTree) directoryTree = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE));
-      const sec = directoryTree[currentCategory] || { children: [], note: "" };
+      ensureRecentCasesSection(directoryTree);
 
+      const sec = directoryTree[currentCategory] || { children: [], note: "" };
       const noteBox = document.getElementById("sectionNoteBox");
-      if (sec.note) {
-        noteBox.textContent = sec.note;
-        noteBox.style.display = "block";
-      } else {
-        noteBox.style.display = "none";
+      noteBox.textContent = sec.note || "";
+      noteBox.style.display = sec.note ? "block" : "none";
+
+      if (currentCategory === "Recent Cases") {
+        document.getElementById("dirToolbar").style.display = "none";
+        renderRecentCasesView(container, sec.children || []);
+        updateProgress();
+        return;
       }
 
+      document.getElementById("dirToolbar").style.display = "flex";
       document.getElementById("collapseAllBtn").style.display = expandedNodes.size > 0 ? "inline-block" : "none";
-
-      if (!sec.children || sec.children.length === 0) {
+      if (!sec.children || !sec.children.length) {
         container.innerHTML = `<div class="card"><p style="margin:0; color:#475569;">No headings configured in this section yet.</p></div>`;
       } else {
+        const c = sec.children.length;
+        const unit = currentCategory === "Law (Mains)" ? "paper" : "main heading";
+        document.getElementById("dirHint").textContent = `${c} ${unit}${c === 1 ? "" : "s"} — tap to expand or collapse.`;
         renderNodeList(sec.children, 0, container);
       }
       updateProgress();
     }
 
-    function getTabsConfig(node, sectionKey) {
-      const secProfile = (directoryTree && directoryTree[sectionKey] && directoryTree[sectionKey].tabProfile) || "gk3";
-      const profile = node.tabProfile || secProfile;
-      if (profile === "prelims4") {
-        return {
-          tabs: [
-            { id: "index", label: "Index" },
-            { id: "pyqs", label: "PYQs" },
-            { id: "short_notes", label: "Short Notes" },
-            { id: "practice", label: "Practice" }
-          ],
-          showLandmarkNote: true
+    function renderRecentCasesView(container, items) {
+      const card = document.createElement("div");
+      card.className = "card";
+      if (!items.length) { card.innerHTML = "<p><i>No subjects configured.</i></p>"; container.appendChild(card); return; }
+
+      const tabBar = document.createElement("div");
+      tabBar.className = "rc-tabs";
+      const heading = document.createElement("div");
+      heading.className = "rc-heading";
+      const body = document.createElement("div");
+      body.className = "rich-content";
+
+      const activeItem = items.find(i => i.id === activeRecentCaseId) || items[0];
+      activeRecentCaseId = activeItem.id;
+
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = item.id === activeRecentCaseId ? "rc-tab active" : "rc-tab";
+        btn.textContent = item.shortLabel || item.title;
+        btn.onclick = () => {
+          activeRecentCaseId = item.id;
+          tabBar.querySelectorAll(".rc-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadRecentCaseContent(item, heading, body);
         };
+        tabBar.appendChild(btn);
+      });
+
+      card.appendChild(tabBar);
+      card.appendChild(heading);
+      card.appendChild(body);
+      container.appendChild(card);
+      loadRecentCaseContent(activeItem, heading, body);
+    }
+
+    async function loadRecentCaseContent(item, headingEl, bodyEl) {
+      const lbl = item.shortLabel || item.title;
+      headingEl.textContent = `${lbl} — ${item.title}`;
+      if (!item.topicId) {
+        bodyEl.innerHTML = isCurrentUserAdmin
+          ? `<p><i>No judgments uploaded for <b>${escapeHtml(lbl)}</b> yet. Upload a <code>.js</code> file under <code>STUDY_DATA["Recent Cases"]["${escapeHtml(lbl)}"]</code>.</i></p>`
+          : `<p><i>No recent judgments added for ${escapeHtml(item.title)} yet.</i></p>`;
+        return;
       }
-      if (profile === "mains3") {
-        return {
-          tabs: [
-            { id: "theory", label: "Theory" },
-            { id: "judgments", label: "Landmark Judgments" },
-            { id: "mains_practice", label: "Practice & PYQs" }
-          ],
-          showLandmarkNote: false
-        };
+      bodyEl.innerHTML = "<p><i>Loading judgments...</i></p>";
+      try {
+        const data = await window.upjCloud.loadTopic(item.topicId);
+        if (activeRecentCaseId !== item.id) return;
+        bodyEl.innerHTML = data ? (data.judgments || data.notes || data.content || "<p><i>No judgments added yet.</i></p>") : "<p><i>No recent judgments found for this subject.</i></p>";
+      } catch (err) {
+        if (activeRecentCaseId === item.id) bodyEl.innerHTML = `<p style="color:#b91c1c;">Could not load judgments: ${escapeHtml(err.message || "Network error")}</p>`;
       }
-      if (profile === "pyqs_only") {
-        return { tabs: [{ id: "pyqs", label: "PYQs" }], showLandmarkNote: false };
-      }
-      if (profile === "practice_only") {
-        return { tabs: [{ id: "practice", label: "Practice Questions" }], showLandmarkNote: false };
-      }
-      return {
-        tabs: [
-          { id: "theory", label: "Theory" },
-          { id: "pyqs", label: "PYQs" },
-          { id: "practice", label: "Practice Questions" }
-        ],
-        showLandmarkNote: false
-      };
+    }
+
+    function getTabsConfig(node, secKey) {
+      const p = node.tabProfile || ((directoryTree[secKey] || {}).tabProfile) || "gk3";
+      if (p === "prelims4") return { tabs: [{ id: "index", label: "1. Index" }, { id: "pyqs", label: "2. PYQs" }, { id: "short_notes", label: "3. Short Notes" }, { id: "practice", label: "4. Practice" }], showLandmarkNote: true };
+      if (p === "mains3") return { tabs: [{ id: "theory", label: "1. Theory" }, { id: "judgments", label: "2. Landmark Judgments" }, { id: "mains_practice", label: "3. Practice Questions including PYQ" }], showLandmarkNote: false };
+      if (p === "lang3") return { tabs: [{ id: "lang_essay", label: "1. Essay", dataKey: "essay" }, { id: "lang_precis", label: "2. Precis", dataKey: "precis" }, { id: "lang_translation", label: "3. Translation", dataKey: "translation" }], showLandmarkNote: false };
+      if (p === "pyqs_only") return { tabs: [{ id: "pyqs", label: "Combined PYQs" }], showLandmarkNote: false };
+      if (p === "practice_only") return { tabs: [{ id: "practice", label: "Combined Practice Questions" }], showLandmarkNote: false };
+      return { tabs: [{ id: "theory", label: "Theory" }, { id: "pyqs", label: "PYQs" }, { id: "practice", label: "Practice Questions" }], showLandmarkNote: false };
     }
 
     function switchSubTab(tabId, btn) {
       document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      Object.entries(activeTabPanels).forEach(([id, el]) => {
-        el.style.display = (id === tabId) ? "block" : "none";
-      });
+      Object.entries(activeTabPanels).forEach(([id, el]) => { el.style.display = id === tabId ? "block" : "none"; });
     }
 
-    async function openTopic(node, sectionKey) {
+    async function openTopic(node, secKey) {
       currentNode = node;
-      currentNodeSection = sectionKey;
       currentTrackId = node.topicId || node.id;
-      currentTopicData = null;
       showMastered = false;
       hasInteractedInTopic = false;
       activeMcqLists = {};
@@ -1050,21 +926,17 @@
       document.getElementById("homeView").style.display = "none";
       document.getElementById("topicView").style.display = "block";
 
-      const secLabel = (directoryTree[sectionKey] && directoryTree[sectionKey].label) || sectionKey;
-      const trail = findNodeWithTrail((directoryTree[sectionKey] && directoryTree[sectionKey].children) || [], node.id, []) || [node];
-      const crumbParts = [secLabel, ...trail.slice(0, -1).map(n => `${formatNum(n.num, true)}${n.title}`)];
-      document.getElementById("topicBreadcrumb").textContent = crumbParts.join(" › ");
-
+      const secLabel = (directoryTree[secKey] && directoryTree[secKey].label) || secKey;
+      const trail = findNodeWithTrail((directoryTree[secKey] && directoryTree[secKey].children) || [], node.id, []) || [node];
+      document.getElementById("topicBreadcrumb").textContent = [secLabel, ...trail.slice(0, -1).map(n => `${formatNum(n.num, true)}${n.title}`)].join(" › ");
       document.getElementById("topicTitle").textContent = `${formatNum(node.num, true)}${node.title}`;
 
-      const cfg = getTabsConfig(node, sectionKey);
+      const cfg = getTabsConfig(node, secKey);
       document.getElementById("landmarkNoteBox").style.display = cfg.showLandmarkNote ? "block" : "none";
 
       const bar = document.getElementById("subTabsBar");
-      const panelsWrap = document.getElementById("topicPanels");
-      bar.innerHTML = "";
-      panelsWrap.innerHTML = "";
-      activeTabPanels = {};
+      const wrap = document.getElementById("topicPanels");
+      bar.innerHTML = ""; wrap.innerHTML = ""; activeTabPanels = {};
 
       cfg.tabs.forEach((t, idx) => {
         const btn = document.createElement("button");
@@ -1077,7 +949,8 @@
         const panel = document.createElement("div");
         panel.id = `panel_${t.id}`;
         panel.style.display = idx === 0 ? "block" : "none";
-        panelsWrap.appendChild(panel);
+        if (["theory", "index", "short_notes", "judgments"].includes(t.id)) panel.className = "rich-content";
+        wrap.appendChild(panel);
         activeTabPanels[t.id] = panel;
       });
 
@@ -1085,421 +958,260 @@
       window.scrollTo(0, 0);
 
       if (!node.topicId) {
-        const hint = isCurrentUserAdmin
-          ? `<p><i>No content uploaded for this topic yet. Use the orange <b>Upload</b> button to add a <code>.js</code> file for it.</i></p>`
-          : `<p><i>Content for this topic will be added soon.</i></p>`;
-        Object.values(activeTabPanels).forEach(p => { p.innerHTML = hint; });
+        if (node.tabProfile === "lang3") {
+          cfg.tabs.forEach(t => renderLanguageTab(activeTabPanels[t.id], t.dataKey, null));
+        } else {
+          const hint = isCurrentUserAdmin ? `<p><i>No content uploaded yet. Use the orange <b>Upload</b> button to add a <code>.js</code> file.</i></p>` : `<p><i>Content for this topic will be added soon.</i></p>`;
+          Object.values(activeTabPanels).forEach(p => { p.innerHTML = hint; });
+        }
         return;
       }
 
-      const firstPanel = activeTabPanels[cfg.tabs[0].id];
-      if (firstPanel) firstPanel.innerHTML = "<p><i>Loading topic...</i></p>";
-
+      const first = activeTabPanels[cfg.tabs[0].id];
+      if (first) first.innerHTML = "<p><i>Loading topic...</i></p>";
       try {
-        const fullTopic = await window.upjCloud.loadTopic(node.topicId);
+        const full = await window.upjCloud.loadTopic(node.topicId);
         if (!currentNode || currentNode.id !== node.id) return;
-        if (!fullTopic) {
-          Object.values(activeTabPanels).forEach(p => { p.innerHTML = "<p><i>Topic content not found in Firestore.</i></p>"; });
-          return;
-        }
-        currentTopicData = fullTopic;
-        renderLoadedTopicPanels(cfg.tabs, fullTopic);
+        if (!full) { Object.values(activeTabPanels).forEach(p => { p.innerHTML = "<p><i>Topic content not found in Firestore.</i></p>"; }); return; }
+        renderLoadedTopicPanels(cfg.tabs, full);
       } catch (err) {
-        if (!currentNode || currentNode.id !== node.id) return;
-        if (firstPanel) {
-          firstPanel.innerHTML = `<p style="color:#b91c1c;">Could not load topic: ${escapeHtml(err.message || "Network error")}</p>`;
-        }
+        if (currentNode && currentNode.id === node.id && first) first.innerHTML = `<p style="color:#b91c1c;">Could not load topic: ${escapeHtml(err.message || "Network error")}</p>`;
       }
     }
 
     function renderLoadedTopicPanels(tabs, topic) {
       tabs.forEach(t => {
-        const panel = activeTabPanels[t.id];
-        if (!panel) return;
-        if (t.id === "theory") {
-          panel.innerHTML = topic.notes || "<p><i>No theory notes added yet.</i></p>";
-        } else if (t.id === "index") {
-          panel.innerHTML = topic.index || "<p><i>No section index added yet.</i></p>";
-        } else if (t.id === "short_notes") {
-          panel.innerHTML = topic.shortNotes || topic.notes || "<p><i>No short notes added yet.</i></p>";
-        } else if (t.id === "judgments") {
-          panel.innerHTML = topic.judgments || "<p><i>No landmark judgments added yet.</i></p>";
-        } else if (t.id === "pyqs") {
-          activeMcqLists["panel_pyqs"] = Array.isArray(topic.pyqs) ? topic.pyqs : [];
-          renderMCQList("panel_pyqs", activeMcqLists["panel_pyqs"], false);
-        } else if (t.id === "practice") {
-          activeMcqLists["panel_practice"] = Array.isArray(topic.practice) ? topic.practice : [];
-          renderMCQList("panel_practice", activeMcqLists["panel_practice"], false);
-        } else if (t.id === "mains_practice") {
-          renderMainsPractice(panel, topic);
-        }
+        const p = activeTabPanels[t.id];
+        if (!p) return;
+        if (t.id === "theory") p.innerHTML = topic.notes || "<p><i>No theory notes added yet.</i></p>";
+        else if (t.id === "index") p.innerHTML = topic.index || "<p><i>No section index added yet.</i></p>";
+        else if (t.id === "short_notes") p.innerHTML = topic.shortNotes || topic.notes || "<p><i>No short notes added yet.</i></p>";
+        else if (t.id === "judgments") p.innerHTML = topic.judgments || "<p><i>No landmark judgments added yet.</i></p>";
+        else if (t.id === "pyqs") { activeMcqLists["panel_pyqs"] = Array.isArray(topic.pyqs) ? topic.pyqs : []; renderMCQList("panel_pyqs", activeMcqLists["panel_pyqs"], false); }
+        else if (t.id === "practice") { activeMcqLists["panel_practice"] = Array.isArray(topic.practice) ? topic.practice : (Array.isArray(topic.practise) ? topic.practise : []); renderMCQList("panel_practice", activeMcqLists["panel_practice"], false); }
+        else if (t.id === "mains_practice") renderMainsPractice(p, topic);
+        else if (t.dataKey) renderLanguageTab(p, t.dataKey, (topic[t.dataKey] && typeof topic[t.dataKey] === "object") ? topic[t.dataKey] : null);
       });
+    }
+
+    function renderLanguageTab(panel, dataKey, secData) {
+      panel.innerHTML = "";
+      const bar = document.createElement("div");
+      bar.className = "nested-tabs";
+      const pyqBtn = document.createElement("button");
+      pyqBtn.type = "button"; pyqBtn.className = "nested-tab active"; pyqBtn.textContent = "1. PYQs";
+      const pracBtn = document.createElement("button");
+      pracBtn.type = "button"; pracBtn.className = "nested-tab"; pracBtn.textContent = "2. Practice Questions";
+      const pyqP = document.createElement("div"); pyqP.id = `panel_${dataKey}_pyqs`;
+      const pracP = document.createElement("div"); pracP.id = `panel_${dataKey}_practice`; pracP.style.display = "none";
+
+      pyqBtn.onclick = () => { pyqBtn.classList.add("active"); pracBtn.classList.remove("active"); pyqP.style.display = "block"; pracP.style.display = "none"; };
+      pracBtn.onclick = () => { pracBtn.classList.add("active"); pyqBtn.classList.remove("active"); pracP.style.display = "block"; pyqP.style.display = "none"; };
+
+      bar.appendChild(pyqBtn); bar.appendChild(pracBtn);
+      panel.appendChild(bar); panel.appendChild(pyqP); panel.appendChild(pracP);
+
+      const pyqs = secData && Array.isArray(secData.pyqs) ? secData.pyqs : [];
+      const pracs = secData ? (Array.isArray(secData.practice) ? secData.practice : (Array.isArray(secData.practise) ? secData.practise : [])) : [];
+      renderLangItems(pyqP, pyqP.id, pyqs, "PYQs");
+      renderLangItems(pracP, pracP.id, pracs, "Practice Questions");
+    }
+
+    function renderLangItems(el, id, items, label) {
+      if (!items.length) { el.innerHTML = `<p><i>${escapeHtml(isCurrentUserAdmin ? `No ${label} uploaded yet.` : `${label} will be added soon.`)}</i></p>`; return; }
+      if (items.every(it => it && Array.isArray(it.options) && it.options.length > 0)) {
+        activeMcqLists[id] = items; renderMCQList(id, items, false);
+      } else {
+        renderSubjective(el, items);
+      }
     }
 
     function renderMainsPractice(panel, topic) {
       panel.innerHTML = "";
       const subj = Array.isArray(topic.subjective) ? topic.subjective : [];
       const pyqs = Array.isArray(topic.pyqs) ? topic.pyqs : [];
-      const prac = Array.isArray(topic.practice) ? topic.practice : [];
-      if (!subj.length && !pyqs.length && !prac.length) {
-        panel.innerHTML = "<p><i>No practice questions or PYQs added yet.</i></p>";
-        return;
-      }
+      const prac = Array.isArray(topic.practice) ? topic.practice : (Array.isArray(topic.practise) ? topic.practise : []);
+      if (!subj.length && !pyqs.length && !prac.length) { panel.innerHTML = "<p><i>No practice questions or PYQs added yet.</i></p>"; return; }
       if (subj.length) {
-        const h = document.createElement("div");
-        h.className = "section-divider";
-        h.textContent = "Subjective Questions & PYQs";
-        panel.appendChild(h);
-        const sWrap = document.createElement("div");
-        sWrap.id = "panel_mains_subj";
-        panel.appendChild(sWrap);
-        renderSubjective(sWrap, subj);
+        const h = document.createElement("div"); h.className = "section-divider"; h.textContent = "Subjective Questions & PYQs";
+        const sw = document.createElement("div"); sw.id = "panel_mains_subj";
+        panel.appendChild(h); panel.appendChild(sw); renderSubjective(sw, subj);
       }
-      const combinedMcqs = [...pyqs, ...prac];
-      if (combinedMcqs.length) {
-        const h2 = document.createElement("div");
-        h2.className = "section-divider";
-        h2.textContent = "Objective Practice & PYQs";
-        panel.appendChild(h2);
-        const mWrap = document.createElement("div");
-        mWrap.id = "panel_mains_mcqs";
-        panel.appendChild(mWrap);
-        activeMcqLists["panel_mains_mcqs"] = combinedMcqs;
-        renderMCQList("panel_mains_mcqs", combinedMcqs, false);
+      const mcqs = [...pyqs, ...prac];
+      if (mcqs.length) {
+        const h2 = document.createElement("div"); h2.className = "section-divider"; h2.textContent = "Objective Practice & PYQs";
+        const mw = document.createElement("div"); mw.id = "panel_mains_mcqs";
+        panel.appendChild(h2); panel.appendChild(mw);
+        activeMcqLists["panel_mains_mcqs"] = mcqs; renderMCQList("panel_mains_mcqs", mcqs, false);
       }
     }
 
-    function renderMCQList(containerId, list, isRetryWrong) {
-      const div = document.getElementById(containerId);
+    function renderMCQList(cid, list, isRetryWrong) {
+      const div = document.getElementById(cid);
       if (!div) return;
       div.innerHTML = "";
-      if (!list || list.length === 0) {
-        div.innerHTML = "<p><i>No questions added yet.</i></p>";
-        return;
-      }
+      if (!list || !list.length) { div.innerHTML = "<p><i>No questions added yet.</i></p>"; return; }
 
-      const fullList = activeMcqLists[containerId] || list;
-      const masteredCount = fullList.filter(q => (mcqStreaks[q.id] || 0) >= MASTERY_TARGET).length;
+      const full = activeMcqLists[cid] || list;
+      const mastered = full.filter(q => (mcqStreaks[q.id] || 0) >= MASTERY_TARGET).length;
+      const tb = document.createElement("div"); tb.className = "toolbar";
+      tb.innerHTML = isRetryWrong
+        ? `<span>Drilling <b>${list.length}</b> wrong question${list.length === 1 ? "" : "s"}</span><div><button class="small-btn" onclick="refreshCurrentMCQs('${cid}')">Back to All</button></div>`
+        : `<span>Mastered: <b>${mastered}/${full.length}</b></span><div><button class="small-btn" onclick="toggleShowMastered('${cid}')">${showMastered ? "Hide Mastered" : "Show Mastered"}</button> <button class="small-btn" onclick="refreshCurrentMCQs('${cid}')">Practice Again</button></div>`;
+      div.appendChild(tb);
 
-      const toolbar = document.createElement("div");
-      toolbar.className = "toolbar";
-      if (isRetryWrong) {
-        toolbar.innerHTML = `
-          <span>Drilling <b>${list.length}</b> wrong question${list.length === 1 ? "" : "s"}</span>
-          <div><button class="small-btn" onclick="refreshCurrentMCQs('${containerId}')">Back to All</button></div>
-        `;
-      } else {
-        toolbar.innerHTML = `
-          <span>Mastered: <b>${masteredCount}/${fullList.length}</b></span>
-          <div>
-            <button class="small-btn" onclick="toggleShowMastered('${containerId}')">${showMastered ? "Hide Mastered" : "Show Mastered"}</button>
-            <button class="small-btn" onclick="refreshCurrentMCQs('${containerId}')">Practice Again</button>
-          </div>
-        `;
-      }
-      div.appendChild(toolbar);
-
-      let visibleCount = 0;
-      let answeredCount = 0;
-      let correctCount = 0;
-      const wrongQuestions = [];
-      const scoreCard = document.createElement("div");
-      scoreCard.className = "score-card";
+      let vis = 0, ans = 0, ok = 0;
+      const wrong = [];
+      const sc = document.createElement("div"); sc.className = "score-card";
 
       list.forEach((q, idx) => {
         const streak = mcqStreaks[q.id] || 0;
-        const isMastered = streak >= MASTERY_TARGET;
-        if (isMastered && !showMastered && !isRetryWrong) return;
-        visibleCount++;
+        const isM = streak >= MASTERY_TARGET;
+        if (isM && !showMastered && !isRetryWrong) return;
+        vis++;
 
-        const box = document.createElement("div");
-        box.className = "mcq-box";
-
-        const meta = document.createElement("div");
-        meta.className = "mcq-meta";
-
+        const box = document.createElement("div"); box.className = "mcq-box";
+        const meta = document.createElement("div"); meta.className = "mcq-meta";
         const tag = document.createElement("span");
-        tag.className = isMastered ? "streak-tag mastered" : "streak-tag";
-        tag.textContent = isMastered ? `✓ Mastered (${streak}/${MASTERY_TARGET})` : `Streak: ${streak}/${MASTERY_TARGET}`;
-        meta.appendChild(tag);
+        tag.className = isM ? "streak-tag mastered" : "streak-tag";
+        tag.textContent = isM ? `✓ Mastered (${streak}/${MASTERY_TARGET})` : `Streak: ${streak}/${MASTERY_TARGET}`;
+        const idTag = document.createElement("span"); idTag.className = "q-id-tag"; idTag.textContent = `ID: ${q.id}`;
+        meta.appendChild(tag); meta.appendChild(idTag); box.appendChild(meta);
 
-        const idTag = document.createElement("span");
-        idTag.className = "q-id-tag";
-        idTag.textContent = `ID: ${q.id}`;
-        meta.appendChild(idTag);
-        box.appendChild(meta);
+        const qt = document.createElement("p"); qt.style.margin = "6px 0 10px"; qt.innerHTML = `<b>Q${idx + 1}. ${q.question}</b>`;
+        box.appendChild(qt);
 
-        const qText = document.createElement("p");
-        qText.style.margin = "6px 0 10px";
-        qText.innerHTML = `<b>Q${idx + 1}. ${q.question}</b>`;
-        box.appendChild(qText);
+        const exp = document.createElement("div"); exp.className = "explanation";
+        exp.innerHTML = `${q.ref ? `<div class="exp-ref">Reference: ${escapeHtml(q.ref)}</div>` : ""}<div><b>Explanation:</b> ${q.explanation || ""}</div>`;
 
-        const exp = document.createElement("div");
-        exp.className = "explanation";
-        const refHtml = q.ref ? `<div class="exp-ref">Reference: ${escapeHtml(q.ref)}</div>` : "";
-        exp.innerHTML = `${refHtml}<div><b>Explanation:</b> ${q.explanation}</div>`;
+        const tBtn = document.createElement("button"); tBtn.type = "button"; tBtn.className = "exp-toggle-btn";
+        let cLbl = "Show Explanation", oLbl = "Hide Explanation";
+        tBtn.onclick = () => { const open = exp.style.display === "block"; exp.style.display = open ? "none" : "block"; tBtn.textContent = open ? cLbl : oLbl; };
 
-        const toggleBtn = document.createElement("button");
-        toggleBtn.type = "button";
-        toggleBtn.className = "exp-toggle-btn";
-        let closedLabel = "Show Explanation";
-        let openLabel = "Hide Explanation";
-        toggleBtn.onclick = () => {
-          const isOpen = exp.style.display === "block";
-          exp.style.display = isOpen ? "none" : "block";
-          toggleBtn.textContent = isOpen ? closedLabel : openLabel;
-        };
-
-        (q.options || []).forEach((opt, oIdx) => {
-          const optBtn = document.createElement("button");
-          optBtn.className = "option-btn";
-          optBtn.textContent = opt;
-          optBtn.onclick = () => {
+        (q.options || []).forEach((opt, oi) => {
+          const ob = document.createElement("button"); ob.className = "option-btn"; ob.textContent = opt;
+          ob.onclick = () => {
             hasInteractedInTopic = true;
-            const allBtns = box.querySelectorAll(".option-btn");
-            allBtns.forEach(b => b.disabled = true);
-            if (oIdx === q.answer) {
-              optBtn.classList.add("correct");
-              mcqStreaks[q.id] = (mcqStreaks[q.id] || 0) + 1;
-              correctCount++;
-              closedLabel = "View Reference & Explanation";
-              openLabel = "Hide Reference & Explanation";
-              toggleBtn.className = "exp-toggle-btn subtle";
+            const all = box.querySelectorAll(".option-btn");
+            all.forEach(b => b.disabled = true);
+            if (oi === q.answer) {
+              ob.classList.add("correct"); mcqStreaks[q.id] = (mcqStreaks[q.id] || 0) + 1; ok++;
+              cLbl = "View Reference & Explanation"; oLbl = "Hide Reference & Explanation"; tBtn.className = "exp-toggle-btn subtle";
             } else {
-              optBtn.classList.add("wrong");
-              if (allBtns[q.answer]) allBtns[q.answer].classList.add("correct");
-              mcqStreaks[q.id] = 0;
-              wrongQuestions.push(q);
-              closedLabel = "Show Explanation";
-              openLabel = "Hide Explanation";
-              toggleBtn.className = "exp-toggle-btn wrong-btn";
+              ob.classList.add("wrong"); if (all[q.answer]) all[q.answer].classList.add("correct");
+              mcqStreaks[q.id] = 0; wrong.push(q);
+              cLbl = "Show Explanation"; oLbl = "Hide Explanation"; tBtn.className = "exp-toggle-btn wrong-btn";
             }
             saveLocalAndSync();
-
-            const newStreak = mcqStreaks[q.id];
-            tag.className = newStreak >= MASTERY_TARGET ? "streak-tag mastered" : "streak-tag";
-            tag.textContent = newStreak >= MASTERY_TARGET ? `✓ Mastered (${newStreak}/${MASTERY_TARGET})` : `Streak: ${newStreak}/${MASTERY_TARGET}`;
-            toggleBtn.textContent = closedLabel;
-            toggleBtn.style.display = "inline-block";
-
-            answeredCount++;
-            if (answeredCount === visibleCount) {
-              showScoreCard(scoreCard, containerId, correctCount, visibleCount, wrongQuestions, isRetryWrong);
-            }
+            const ns = mcqStreaks[q.id];
+            tag.className = ns >= MASTERY_TARGET ? "streak-tag mastered" : "streak-tag";
+            tag.textContent = ns >= MASTERY_TARGET ? `✓ Mastered (${ns}/${MASTERY_TARGET})` : `Streak: ${ns}/${MASTERY_TARGET}`;
+            tBtn.textContent = cLbl; tBtn.style.display = "inline-block";
+            if (++ans === vis) showScoreCard(sc, cid, ok, vis, wrong, isRetryWrong);
           };
-          box.appendChild(optBtn);
+          box.appendChild(ob);
         });
-
-        box.appendChild(toggleBtn);
-        box.appendChild(exp);
-        div.appendChild(box);
+        box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
       });
 
-      if (visibleCount === 0) {
-        div.innerHTML += "<p style='color:#16a34a; font-weight:600;'>🎉 All questions in this section are mastered (5/5)!</p>";
-      } else {
-        div.appendChild(scoreCard);
-      }
+      if (!vis) {
+        const done = document.createElement("p"); done.style.cssText = "color:#16a34a; font-weight:600;";
+        done.textContent = "🎉 All questions in this section are mastered (5/5)!";
+        div.appendChild(done);
+      } else div.appendChild(sc);
     }
 
-    function showScoreCard(scoreCard, containerId, correctCount, totalCount, wrongQuestions, isRetryWrong) {
-      const wrongCount = wrongQuestions.length;
-      const pct = Math.round((correctCount / totalCount) * 100);
-      const msg = pct === 100
-        ? "Perfect round — keep the streak going!"
-        : pct >= 75
-          ? "Solid score — review any misses below."
-          : "Drill the wrong questions to lock them in.";
-
-      const wrongBtnHtml = wrongCount > 0
-        ? `<button class="score-btn retry-wrong" id="${containerId}_retryWrong">Retry Wrong Only (${wrongCount})</button>`
-        : "";
-      const allBtnLabel = isRetryWrong ? "Back to Full Topic" : "Retry Topic";
-
-      scoreCard.innerHTML = `
-        <h3>${isRetryWrong ? "Wrong-Questions Drill Complete" : "Topic Round Complete"}</h3>
-        <div class="score-big">${correctCount} / ${totalCount} (${pct}%)</div>
+    function showScoreCard(sc, cid, ok, total, wrong, isRetryWrong) {
+      const pct = Math.round((ok / total) * 100);
+      const msg = pct === 100 ? "Perfect round — keep the streak going!" : pct >= 75 ? "Solid score — review any misses below." : "Drill the wrong questions to lock them in.";
+      sc.innerHTML = `<h3>${isRetryWrong ? "Wrong-Questions Drill Complete" : "Topic Round Complete"}</h3>
+        <div class="score-big">${ok} / ${total} (${pct}%)</div>
         <p style="margin:4px 0 0; font-size:0.88rem; color:#475569;">${msg}</p>
-        <div class="score-stats">
-          <span class="score-stat-correct">✓ Correct: ${correctCount}</span>
-          <span class="score-stat-wrong">✗ Wrong: ${wrongCount}</span>
-        </div>
-        <div class="score-actions">
-          ${wrongBtnHtml}
-          <button class="score-btn" id="${containerId}_retryAll">${allBtnLabel}</button>
-        </div>
-      `;
-      scoreCard.style.display = "block";
-
-      const retryAllBtn = document.getElementById(`${containerId}_retryAll`);
-      if (retryAllBtn) retryAllBtn.onclick = () => refreshCurrentMCQs(containerId);
-      const retryWrongBtn = document.getElementById(`${containerId}_retryWrong`);
-      if (retryWrongBtn) retryWrongBtn.onclick = () => renderMCQList(containerId, wrongQuestions, true);
+        <div class="score-stats"><span class="score-stat-correct">✓ Correct: ${ok}</span><span class="score-stat-wrong">✗ Wrong: ${wrong.length}</span></div>
+        <div class="score-actions">${wrong.length ? `<button class="score-btn retry-wrong" id="${cid}_rw">Retry Wrong Only (${wrong.length})</button>` : ""}<button class="score-btn" id="${cid}_ra">${isRetryWrong ? "Back to Full Topic" : "Retry Topic"}</button></div>`;
+      sc.style.display = "block";
+      const ra = document.getElementById(`${cid}_ra`); if (ra) ra.onclick = () => refreshCurrentMCQs(cid);
+      const rw = document.getElementById(`${cid}_rw`); if (rw) rw.onclick = () => renderMCQList(cid, wrong, true);
     }
 
-    function toggleShowMastered(containerId) {
-      showMastered = !showMastered;
-      refreshCurrentMCQs(containerId);
-    }
+    function toggleShowMastered(cid) { showMastered = !showMastered; refreshCurrentMCQs(cid); }
+    function refreshCurrentMCQs(cid) { hasInteractedInTopic = false; renderMCQList(cid, activeMcqLists[cid] || [], false); }
 
-    function refreshCurrentMCQs(containerId) {
-      const list = activeMcqLists[containerId] || [];
-      hasInteractedInTopic = false;
-      renderMCQList(containerId, list, false);
-    }
-
-    function renderSubjective(containerEl, list) {
-      containerEl.innerHTML = "";
+    function renderSubjective(el, list) {
+      el.innerHTML = "";
       list.forEach(item => {
-        const box = document.createElement("div");
-        box.className = "subj-box";
-        box.innerHTML = `
-          <div><b>${item.question}</b></div>
-          <button class="reveal-btn" type="button" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">Show / Hide Model Answer</button>
-          <div class="subj-ans">${item.answer}</div>
-        `;
-        containerEl.appendChild(box);
+        const box = document.createElement("div"); box.className = "subj-box";
+        box.innerHTML = `${item.ref ? `<div class="subj-ref">${escapeHtml(item.ref)}</div>` : ""}<div><b>${item.question || ""}</b></div>
+          <button class="reveal-btn" type="button" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='block'?'none':'block'">Show / Hide Model Answer</button>
+          <div class="subj-ans rich-content">${item.answer || "<i>No model answer added yet.</i>"}</div>`;
+        el.appendChild(box);
       });
     }
 
     function updateCompleteBtn() {
       if (!currentTrackId) return;
       const btn = document.getElementById("completeBtn");
-      const isDone = completedTopics.includes(currentTrackId);
-      btn.textContent = isDone ? "✓ Completed (Click to Undo)" : "Mark Topic as Completed";
-      btn.className = isDone ? "complete-btn completed" : "complete-btn";
+      const done = completedTopics.includes(currentTrackId);
+      btn.textContent = done ? "✓ Completed (Click to Undo)" : "Mark Topic as Completed";
+      btn.className = done ? "complete-btn completed" : "complete-btn";
     }
-
     function toggleComplete() {
       if (!currentTrackId) return;
-      const idx = completedTopics.indexOf(currentTrackId);
-      if (idx > -1) completedTopics.splice(idx, 1);
-      else completedTopics.push(currentTrackId);
-      saveLocalAndSync();
-      updateCompleteBtn();
-      updateProgress();
+      const i = completedTopics.indexOf(currentTrackId);
+      if (i > -1) completedTopics.splice(i, 1); else completedTopics.push(currentTrackId);
+      saveLocalAndSync(); updateCompleteBtn(); updateProgress();
     }
-
-    function goHome() {
-      document.getElementById("topicView").style.display = "none";
-      document.getElementById("homeView").style.display = "block";
-      renderDirectory();
-    }
-
-    function openAccountModal() {
-      document.getElementById("accountMsg").style.display = "none";
-      document.getElementById("accountModal").classList.add("open");
-    }
-
-    function openAdminModal() {
-      const msg = document.getElementById("adminMsg");
-      msg.className = "modal-msg";
-      msg.textContent = "";
-      document.getElementById("adminModal").classList.add("open");
-    }
-
-    function closeModals() {
-      document.getElementById("accountModal").classList.remove("open");
-      document.getElementById("adminModal").classList.remove("open");
-    }
+    function goHome() { document.getElementById("topicView").style.display = "none"; document.getElementById("homeView").style.display = "block"; renderDirectory(); }
+    function openAccountModal() { document.getElementById("accountMsg").style.display = "none"; document.getElementById("accountModal").classList.add("open"); }
+    function openAdminModal() { const m = document.getElementById("adminMsg"); m.className = "modal-msg"; m.textContent = ""; document.getElementById("adminModal").classList.add("open"); }
+    function closeModals() { document.getElementById("accountModal").classList.remove("open"); document.getElementById("adminModal").classList.remove("open"); }
 
     window.upjApp = {
       getState: () => ({ completedTopics, mcqStreaks }),
-      getTree: () => directoryTree || JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE)),
-      setDirectoryFromDoc: (dirData) => {
-        if (dirData && dirData.tree && typeof dirData.tree === "object") {
-          directoryTree = dirData.tree;
-        } else if (dirData && dirData.categories && typeof dirData.categories === "object") {
-          directoryTree = convertLegacyCategoriesToTree(dirData.categories);
-        } else {
-          directoryTree = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE));
-        }
+      setDirectoryFromDoc: (d) => {
+        if (d && d.tree && typeof d.tree === "object") directoryTree = ensureRecentCasesSection(d.tree);
+        else if (d && d.categories && typeof d.categories === "object") directoryTree = convertLegacyCategoriesToTree(d.categories);
+        else directoryTree = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE));
         renderDirectory();
       },
-      setTree: (tree) => {
-        directoryTree = tree;
-        renderDirectory();
-      },
-      applyProgress: (newCompleted, newStreaks) => {
-        completedTopics = Array.isArray(newCompleted) ? newCompleted : [];
-        mcqStreaks = (newStreaks && typeof newStreaks === "object") ? newStreaks : {};
+      setTree: (t) => { directoryTree = ensureRecentCasesSection(t); renderDirectory(); },
+      applyProgress: (c, s) => {
+        completedTopics = Array.isArray(c) ? c : [];
+        mcqStreaks = (s && typeof s === "object") ? s : {};
         updateProgress();
-        if (document.getElementById("homeView").style.display !== "none") {
-          renderDirectory();
-        } else if (currentNode) {
+        if (document.getElementById("homeView").style.display !== "none") renderDirectory();
+        else if (currentNode) {
           updateCompleteBtn();
-          if (!hasInteractedInTopic) {
-            Object.keys(activeMcqLists).forEach(cid => {
-              if (activeMcqLists[cid].length) renderMCQList(cid, activeMcqLists[cid], false);
-            });
-          }
+          if (!hasInteractedInTopic) Object.keys(activeMcqLists).forEach(cid => { if (activeMcqLists[cid].length) renderMCQList(cid, activeMcqLists[cid], false); });
         }
       },
-      updateSyncUI: (user, status, statusText) => {
-        const dot = document.getElementById("syncDot");
-        const label = document.getElementById("syncLabel");
-        dot.className = status === "saving" ? "sync-dot saving" : status === "error" ? "sync-dot error" : "sync-dot";
-        label.textContent = status === "saving" ? "Syncing..." : status === "error" ? "Sync Issue" : "Synced";
-        if (user) {
-          document.getElementById("accountEmail").textContent = user.email || "";
-          document.getElementById("accountSyncStatus").textContent = statusText || "Connected to cloud.";
-        }
+      updateSyncUI: (user, status, text) => {
+        document.getElementById("syncDot").className = status === "saving" ? "sync-dot saving" : status === "error" ? "sync-dot error" : "sync-dot";
+        document.getElementById("syncLabel").textContent = status === "saving" ? "Syncing..." : status === "error" ? "Sync Issue" : "Synced";
+        if (user) { document.getElementById("accountEmail").textContent = user.email || ""; document.getElementById("accountSyncStatus").textContent = text || "Connected to cloud."; }
       },
-      showApp: (email, isAdmin, showPlaceholderWarn) => {
+      showApp: (email, isAdmin, warn) => {
         isCurrentUserAdmin = !!isAdmin;
         document.getElementById("adminBtn").style.display = isAdmin ? "inline-flex" : "none";
-        document.getElementById("adminUidNotice").style.display = showPlaceholderWarn ? "block" : "none";
-        setWatermark(email);
-        showScreen("appScreen");
+        document.getElementById("adminUidNotice").style.display = warn ? "block" : "none";
+        setWatermark(email); showScreen("appScreen");
       },
-      showLogin: () => {
-        isCurrentUserAdmin = false;
-        currentNode = null;
-        currentTopicData = null;
-        expandedNodes.clear();
-        directoryTree = null;
-        setWatermark("");
-        closeModals();
-        showScreen("loginScreen");
-      },
+      showLogin: () => { isCurrentUserAdmin = false; currentNode = null; expandedNodes.clear(); directoryTree = null; setWatermark(""); closeModals(); showScreen("loginScreen"); },
       showDenied: (email, uid) => {
-        isCurrentUserAdmin = false;
-        currentNode = null;
-        currentTopicData = null;
-        setWatermark("");
+        isCurrentUserAdmin = false; currentNode = null; setWatermark("");
         document.getElementById("deniedEmail").textContent = email || "-";
         document.getElementById("deniedUid").textContent = uid || "-";
-        document.getElementById("deniedMsg").className = "modal-msg";
-        showScreen("deniedScreen");
+        document.getElementById("deniedMsg").className = "modal-msg"; showScreen("deniedScreen");
       },
-      showLoadingError: (text) => {
-        document.getElementById("loadingText").textContent = text;
-        document.getElementById("loadingActions").style.display = "block";
-        showScreen("loadingScreen");
-      },
-      showLoading: (text) => {
-        document.getElementById("loadingText").textContent = text || "Verifying access...";
-        document.getElementById("loadingActions").style.display = "none";
-        showScreen("loadingScreen");
-      }
+      showLoadingError: (t) => { document.getElementById("loadingText").textContent = t; document.getElementById("loadingActions").style.display = "block"; showScreen("loadingScreen"); },
+      showLoading: (t) => { document.getElementById("loadingText").textContent = t || "Verifying access..."; document.getElementById("loadingActions").style.display = "none"; showScreen("loadingScreen"); }
     };
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      signOut,
-      sendPasswordResetEmail
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const ADMIN_UID = "vnT3EEq1AbM7gYlmF6X5ep1cwBL2";
 
@@ -1516,71 +1228,38 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let currentUser = null;
-    let approvedAccess = false;
-    let initialSyncDone = false;
-    let saveTimer = null;
-    let topicCache = {};
-
-    function formatTimeNow() {
-      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function showMsg(id, text, type) {
-      const el = document.getElementById(id);
-      el.textContent = text;
-      el.className = `modal-msg ${type}`;
-    }
+    let currentUser = null, approvedAccess = false, initialSyncDone = false, saveTimer = null, topicCache = {};
+    const fmtNow = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const showMsg = (id, t, type) => { const el = document.getElementById(id); el.textContent = t; el.className = `modal-msg ${type}`; };
 
     function friendlyAuthError(err) {
-      const code = err && err.code ? err.code : "";
-      switch (code) {
-        case "auth/invalid-credential":
-        case "auth/wrong-password":
-        case "auth/user-not-found":
-          return "Incorrect email or password.";
-        case "auth/invalid-email":
-          return "Please enter a valid email address.";
-        case "auth/too-many-requests":
-          return "Too many attempts. Please wait a minute and try again.";
-        case "auth/user-disabled":
-          return "This account has been disabled.";
-        case "auth/network-request-failed":
-          return "Network error. Check your internet connection.";
-        default:
-          return err && err.message ? err.message : "Could not sign in.";
+      switch ((err && err.code) || "") {
+        case "auth/invalid-credential": case "auth/wrong-password": case "auth/user-not-found": return "Incorrect email or password.";
+        case "auth/invalid-email": return "Please enter a valid email address.";
+        case "auth/too-many-requests": return "Too many attempts. Please wait a minute and try again.";
+        case "auth/user-disabled": return "This account has been disabled.";
+        case "auth/network-request-failed": return "Network error. Check your internet connection.";
+        default: return (err && err.message) || "Could not sign in.";
       }
     }
 
     function clearBrowserState() {
       topicCache = {};
-      localStorage.removeItem("upj_completed");
-      localStorage.removeItem("upj_streaks");
-      localStorage.removeItem("upj_uid");
-      localStorage.removeItem("upj_dirty");
+      ["upj_completed", "upj_streaks", "upj_uid", "upj_dirty"].forEach(k => localStorage.removeItem(k));
       window.upjApp.applyProgress([], {});
     }
 
     async function writeCloudProgress() {
       if (!currentUser || !approvedAccess || !initialSyncDone) return false;
-      const state = window.upjApp.getState();
+      const st = window.upjApp.getState();
       window.upjApp.updateSyncUI(currentUser, "saving", "Saving to cloud...");
       try {
-        await setDoc(doc(db, "users", currentUser.uid), {
-          email: currentUser.email || "",
-          completedTopics: state.completedTopics,
-          mcqStreaks: state.mcqStreaks,
-          updatedAt: new Date().toISOString()
-        });
-        localStorage.setItem("upj_uid", currentUser.uid);
-        localStorage.setItem("upj_dirty", "0");
-        window.upjApp.updateSyncUI(currentUser, "synced", `Synced at ${formatTimeNow()}`);
-        return true;
+        await setDoc(doc(db, "users", currentUser.uid), { email: currentUser.email || "", completedTopics: st.completedTopics, mcqStreaks: st.mcqStreaks, updatedAt: new Date().toISOString() });
+        localStorage.setItem("upj_uid", currentUser.uid); localStorage.setItem("upj_dirty", "0");
+        window.upjApp.updateSyncUI(currentUser, "synced", `Synced at ${fmtNow()}`); return true;
       } catch (err) {
-        console.error("Firestore save error:", err);
-        localStorage.setItem("upj_dirty", "1");
-        window.upjApp.updateSyncUI(currentUser, "error", "Sync delayed — saved on this device.");
-        return false;
+        console.error("Firestore save error:", err); localStorage.setItem("upj_dirty", "1");
+        window.upjApp.updateSyncUI(currentUser, "error", "Sync delayed — saved on this device."); return false;
       }
     }
 
@@ -1588,18 +1267,12 @@
       if (!currentUser || !approvedAccess || !initialSyncDone) return;
       window.upjApp.updateSyncUI(currentUser, "saving", "Saving changes...");
       if (saveTimer) clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        saveTimer = null;
-        writeCloudProgress();
-      }, 500);
+      saveTimer = setTimeout(() => { saveTimer = null; writeCloudProgress(); }, 500);
     }
 
     async function flushSaveNow() {
       if (!currentUser || !approvedAccess || !initialSyncDone) return true;
-      if (saveTimer) {
-        clearTimeout(saveTimer);
-        saveTimer = null;
-      }
+      if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
       return await writeCloudProgress();
     }
 
@@ -1607,323 +1280,205 @@
       initialSyncDone = false;
       const dirSnap = await getDoc(doc(db, "meta", "directory"));
       window.upjApp.setDirectoryFromDoc(dirSnap.exists() ? dirSnap.data() : null);
-
       const localState = window.upjApp.getState();
-      const localUid = localStorage.getItem("upj_uid");
-      const isDirty = localStorage.getItem("upj_dirty") === "1";
-
-      const userSnap = await getDoc(doc(db, "users", user.uid));
-      const cloudData = userSnap.exists() ? userSnap.data() : {};
-      const cloudCompleted = Array.isArray(cloudData.completedTopics) ? cloudData.completedTopics : [];
-      const cloudStreaks = (cloudData.mcqStreaks && typeof cloudData.mcqStreaks === "object") ? cloudData.mcqStreaks : {};
-
-      if (localUid === user.uid && isDirty) {
+      const dirty = localStorage.getItem("upj_uid") === user.uid && localStorage.getItem("upj_dirty") === "1";
+      const uSnap = await getDoc(doc(db, "users", user.uid));
+      const cd = uSnap.exists() ? uSnap.data() : {};
+      if (dirty) {
         window.upjApp.applyProgress(localState.completedTopics, localState.mcqStreaks);
-        initialSyncDone = true;
-        return await writeCloudProgress();
-      } else {
-        localStorage.setItem("upj_completed", JSON.stringify(cloudCompleted));
-        localStorage.setItem("upj_streaks", JSON.stringify(cloudStreaks));
-        localStorage.setItem("upj_uid", user.uid);
-        localStorage.setItem("upj_dirty", "0");
-        window.upjApp.applyProgress(cloudCompleted, cloudStreaks);
-        initialSyncDone = true;
-        window.upjApp.updateSyncUI(user, "synced", `Synced at ${formatTimeNow()}`);
-        return true;
+        initialSyncDone = true; return await writeCloudProgress();
       }
+      const cc = Array.isArray(cd.completedTopics) ? cd.completedTopics : [];
+      const cs = (cd.mcqStreaks && typeof cd.mcqStreaks === "object") ? cd.mcqStreaks : {};
+      localStorage.setItem("upj_completed", JSON.stringify(cc));
+      localStorage.setItem("upj_streaks", JSON.stringify(cs));
+      localStorage.setItem("upj_uid", user.uid); localStorage.setItem("upj_dirty", "0");
+      window.upjApp.applyProgress(cc, cs);
+      initialSyncDone = true; window.upjApp.updateSyncUI(user, "synced", `Synced at ${fmtNow()}`); return true;
     }
 
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
-        currentUser = null;
-        approvedAccess = false;
-        initialSyncDone = false;
+        currentUser = null; approvedAccess = false; initialSyncDone = false;
         if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
-        clearBrowserState();
-        window.upjApp.showLogin();
-        return;
+        clearBrowserState(); window.upjApp.showLogin(); return;
       }
-
-      currentUser = user;
-      approvedAccess = false;
-      window.upjApp.showLoading("Checking access...");
-
-      const placeholderNotReplaced = (ADMIN_UID === "PASTE_YOUR_UID_HERE");
-      const isAdminMatch = !placeholderNotReplaced && user.uid === ADMIN_UID;
-      let isAdmin = isAdminMatch;
-      let showPlaceholderWarn = false;
-
+      currentUser = user; approvedAccess = false; window.upjApp.showLoading("Checking access...");
+      const isPlaceholder = ADMIN_UID.startsWith("PASTE_");
+      const isAdminMatch = !isPlaceholder && user.uid === ADMIN_UID;
+      let warn = false;
       try {
         if (!isAdminMatch) {
-          const apprSnap = await getDoc(doc(db, "approvedUsers", user.uid));
-          if (!apprSnap.exists()) {
-            if (placeholderNotReplaced) {
-              try {
-                await getDoc(doc(db, "meta", "directory"));
-                showPlaceholderWarn = true;
-              } catch (dirErr) {
-                if (dirErr && dirErr.code === "permission-denied") {
-                  window.upjApp.showDenied(user.email, user.uid);
-                  return;
-                }
-                throw dirErr;
-              }
-            } else {
-              window.upjApp.showDenied(user.email, user.uid);
-              return;
-            }
+          const appr = await getDoc(doc(db, "approvedUsers", user.uid));
+          if (!appr.exists()) {
+            if (isPlaceholder) {
+              try { await getDoc(doc(db, "meta", "directory")); warn = true; }
+              catch (de) { if (de && de.code === "permission-denied") { window.upjApp.showDenied(user.email, user.uid); return; } throw de; }
+            } else { window.upjApp.showDenied(user.email, user.uid); return; }
           }
         }
-
         approvedAccess = true;
-        window.upjApp.showApp(user.email, isAdmin, showPlaceholderWarn);
+        window.upjApp.showApp(user.email, isAdminMatch, warn);
         await loadDirectoryAndProgress(user);
       } catch (err) {
         console.error("Startup error:", err);
-        if (err && err.code === "permission-denied") {
-          window.upjApp.showDenied(user.email, user.uid);
-        } else {
-          window.upjApp.showLoadingError("Could not connect to database. Check your internet and retry.");
-        }
+        if (err && err.code === "permission-denied") window.upjApp.showDenied(user.email, user.uid);
+        else window.upjApp.showLoadingError("Could not connect to database. Check your internet and retry.");
       }
     });
 
-    async function loadTopic(topicId) {
-      if (topicCache[topicId]) return topicCache[topicId];
-      const snap = await getDoc(doc(db, "topics", topicId));
+    async function loadTopic(tid) {
+      if (topicCache[tid]) return topicCache[tid];
+      const snap = await getDoc(doc(db, "topics", tid));
       if (!snap.exists()) return null;
-      const data = snap.data();
-      topicCache[topicId] = data;
-      return data;
+      return (topicCache[tid] = snap.data());
     }
 
     async function signOutNow() {
-      if (saveTimer || localStorage.getItem("upj_dirty") === "1") {
-        await flushSaveNow();
-      }
+      if (saveTimer || localStorage.getItem("upj_dirty") === "1") await flushSaveNow();
       await signOut(auth);
     }
 
-    window.upjCloud = {
-      isSignedIn: () => !!currentUser && approvedAccess,
-      scheduleSave,
-      flushSaveNow,
-      loadTopic,
-      signOutNow
-    };
+    window.upjCloud = { isSignedIn: () => !!currentUser && approvedAccess, scheduleSave, flushSaveNow, loadTopic, signOutNow };
 
     document.getElementById("applyDirBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("applyDirBtn");
-      btn.disabled = true;
-      showMsg("adminMsg", "Reading existing Firestore directory & applying new hierarchy...", "info");
+      const btn = document.getElementById("applyDirBtn"); btn.disabled = true;
+      showMsg("adminMsg", "Applying updated 4-section directory & preserving linked topics...", "info");
       try {
-        const dirSnap = await getDoc(doc(db, "meta", "directory"));
-        const oldData = dirSnap.exists() ? dirSnap.data() : {};
+        const snap = await getDoc(doc(db, "meta", "directory"));
+        const oldData = snap.exists() ? snap.data() : {};
         const newTree = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE));
-
-        const existingLinked = {};
+        const linked = {}, dyn = {};
         if (oldData.tree && typeof oldData.tree === "object") {
-          function harvest(nodes) {
+          (function harvest(nodes, pid) {
             for (const n of (nodes || [])) {
-              if (n.topicId) existingLinked[n.id] = n.topicId;
-              if (n.children) harvest(n.children);
+              if (n.isDynamic && pid && n.topicId) { (dyn[pid] = dyn[pid] || []).push(n); }
+              else if (n.topicId) linked[n.id] = n.topicId;
+              if (n.children) harvest(n.children, n.id);
             }
-          }
-          Object.values(oldData.tree).forEach(s => harvest(s.children));
-          function applyLinks(nodes) {
+          })([].concat(...Object.values(oldData.tree).map(s => s.children || [])), null);
+          (function apply(nodes) {
             for (const n of (nodes || [])) {
-              if (existingLinked[n.id] && !n.topicId) n.topicId = existingLinked[n.id];
-              if (n.children) applyLinks(n.children);
+              if (linked[n.id] && !n.topicId) n.topicId = linked[n.id];
+              if (n.children) apply(n.children);
+              if (dyn[n.id]) {
+                if (!Array.isArray(n.children)) n.children = [];
+                const seen = new Set(n.children.map(c => c.topicId).filter(Boolean));
+                dyn[n.id].forEach(dc => { if (!seen.has(dc.topicId)) { n.children.push(dc); seen.add(dc.topicId); } });
+              }
             }
-          }
-          Object.values(newTree).forEach(s => applyLinks(s.children));
+          })([].concat(...Object.values(newTree).map(s => s.children || [])));
         }
-
         const stubs = [];
         if (oldData.categories && typeof oldData.categories === "object") {
           for (const [sec, subjects] of Object.entries(oldData.categories)) {
             if (!subjects || typeof subjects !== "object") continue;
             for (const [subj, topics] of Object.entries(subjects)) {
-              if (!Array.isArray(topics)) continue;
-              topics.forEach(t => {
-                if (t && t.id && t.title) stubs.push({ section: sec, subject: subj, id: t.id, title: t.title });
-              });
+              if (Array.isArray(topics)) topics.forEach(t => { if (t && t.id && t.title) stubs.push({ section: sec, subject: subj, id: t.id, title: t.title }); });
             }
           }
         }
         const res = mergeStubsIntoTree(newTree, stubs);
-
-        await setDoc(doc(db, "meta", "directory"), {
-          tree: newTree,
-          categories: oldData.categories || {},
-          updatedAt: new Date().toISOString()
-        });
-
-        window.upjApp.setTree(newTree);
-        const extra = res.unmatched.length
-          ? ` Unmatched (added safely at bottom): ${res.unmatched.join(", ")}.`
-          : "";
-        showMsg("adminMsg", `Done! New collapsible directory saved. Auto-linked ${res.matchedCount} existing topic(s).${extra}`, "success");
+        await setDoc(doc(db, "meta", "directory"), { tree: newTree, categories: oldData.categories || {}, updatedAt: new Date().toISOString() });
+        topicCache = {}; window.upjApp.setTree(newTree);
+        showMsg("adminMsg", `Done! Updated 4-section directory saved. Linked ${res.matchedCount} existing topic(s).${res.unmatched.length ? ` Unmatched (kept in Firestore): ${res.unmatched.join(", ")}.` : ""}`, "success");
       } catch (err) {
-        console.error("Directory update error:", err);
-        showMsg("adminMsg", err.message || "Could not update directory.", "error");
-      } finally {
-        btn.disabled = false;
-      }
+        console.error("Directory update error:", err); showMsg("adminMsg", err.message || "Could not update directory.", "error");
+      } finally { btn.disabled = false; }
     });
 
     async function uploadStudyDataObject(parsed) {
-      if (!parsed || typeof parsed !== "object") {
-        throw new Error("Could not find STUDY_DATA inside the selected file(s).");
-      }
-      const dirSnap = await getDoc(doc(db, "meta", "directory"));
-      const dirData = dirSnap.exists() ? dirSnap.data() : {};
-      const tree = dirData.tree
-        ? JSON.parse(JSON.stringify(dirData.tree))
-        : convertLegacyCategoriesToTree(dirData.categories || {});
-
-      let uploadedCount = 0;
-      let maxBytes = 0;
-      const encoder = new TextEncoder();
-      const uploadedStubs = [];
+      if (!parsed || typeof parsed !== "object") throw new Error("Could not find STUDY_DATA inside the selected file(s).");
+      const snap = await getDoc(doc(db, "meta", "directory"));
+      const dirData = snap.exists() ? snap.data() : {};
+      const tree = dirData.tree ? ensureRecentCasesSection(JSON.parse(JSON.stringify(dirData.tree))) : convertLegacyCategoriesToTree(dirData.categories || {});
+      let count = 0, maxBytes = 0;
+      const enc = new TextEncoder(), stubs = [];
 
       for (const [catName, subjects] of Object.entries(parsed)) {
         if (!subjects || typeof subjects !== "object") continue;
-        for (const [subjName, topics] of Object.entries(subjects)) {
-          if (!Array.isArray(topics)) continue;
-          for (const topic of topics) {
-            if (!topic || !topic.id || !topic.title) continue;
-            const topicId = String(topic.id).trim();
-            if (!topicId || topicId.includes("/")) {
-              throw new Error(`Invalid topic id: "${topicId}"`);
-            }
+        const secKey = resolveSectionKey(catName);
+        for (const [subjName, raw] of Object.entries(subjects)) {
+          const items = Array.isArray(raw) ? raw : (raw && typeof raw === "object" ? [raw] : []);
+          for (const topic of items) {
+            if (!topic || typeof topic !== "object") continue;
+            const rc = secKey === "Recent Cases" ? findBestTargetNode(tree, "Recent Cases", subjName) : null;
+            const tid = String(topic.id || (rc ? rc.id : "")).trim();
+            const ttl = String(topic.title || subjName).trim();
+            if (!tid || tid.includes("/") || !ttl) throw new Error(`Invalid topic id or title under "${subjName}".`);
             const payload = {
-              id: topicId,
-              title: String(topic.title),
-              category: catName,
-              subject: subjName,
-              notes: topic.notes || "",
-              shortNotes: topic.shortNotes || "",
-              index: topic.index || "",
-              judgments: topic.judgments || "",
+              id: tid, title: ttl, category: secKey, subject: subjName,
+              notes: topic.notes || "", shortNotes: topic.shortNotes || "", index: topic.index || "", judgments: topic.judgments || "",
               pyqs: Array.isArray(topic.pyqs) ? topic.pyqs : [],
-              practice: Array.isArray(topic.practice) ? topic.practice : [],
+              practice: Array.isArray(topic.practice) ? topic.practice : (Array.isArray(topic.practise) ? topic.practise : []),
               subjective: Array.isArray(topic.subjective) ? topic.subjective : [],
+              essay: (topic.essay && typeof topic.essay === "object") ? topic.essay : null,
+              precis: (topic.precis && typeof topic.precis === "object") ? topic.precis : null,
+              translation: (topic.translation && typeof topic.translation === "object") ? topic.translation : null,
               updatedAt: new Date().toISOString()
             };
-            const bytes = encoder.encode(JSON.stringify(payload)).length;
-            if (bytes > 950000) {
-              throw new Error(`Topic "${topic.title}" is ${(bytes / 1024).toFixed(0)} KB, close to Firestore's 1 MiB limit.`);
-            }
+            const bytes = enc.encode(JSON.stringify(payload)).length;
+            if (bytes > 950000) throw new Error(`Topic "${ttl}" is ${(bytes / 1024).toFixed(0)} KB, close to Firestore's 1 MiB limit.`);
             if (bytes > maxBytes) maxBytes = bytes;
-            showMsg("adminMsg", `Uploading ${topicId}: ${topic.title}...`, "info");
-            await setDoc(doc(db, "topics", topicId), payload);
-            uploadedStubs.push({ section: catName, subject: subjName, id: topicId, title: String(topic.title) });
-            uploadedCount++;
+            showMsg("adminMsg", `Uploading ${tid}: ${ttl}...`, "info");
+            await setDoc(doc(db, "topics", tid), payload);
+            stubs.push({ section: secKey, subject: subjName, id: tid, title: ttl }); count++;
           }
         }
       }
-
-      if (uploadedCount === 0) {
-        throw new Error("No valid topics found (each topic needs an id and title).");
-      }
-
-      mergeStubsIntoTree(tree, uploadedStubs);
-      await setDoc(doc(db, "meta", "directory"), {
-        tree,
-        categories: dirData.categories || {},
-        updatedAt: new Date().toISOString()
-      });
-
-      topicCache = {};
-      window.upjApp.setTree(tree);
-      return { uploadedCount, maxKB: (maxBytes / 1024).toFixed(1) };
+      if (!count) throw new Error("No valid topics found inside the selected file(s).");
+      const mr = mergeStubsIntoTree(tree, stubs);
+      await setDoc(doc(db, "meta", "directory"), { tree, categories: dirData.categories || {}, updatedAt: new Date().toISOString() });
+      topicCache = {}; window.upjApp.setTree(tree);
+      return { uploadedCount: count, maxKB: (maxBytes / 1024).toFixed(1), unmatched: mr.unmatched };
     }
 
     document.getElementById("uploadFilesBtn").addEventListener("click", async () => {
-      const input = document.getElementById("adminFileInput");
-      const files = Array.from(input.files || []);
-      if (files.length === 0) {
-        showMsg("adminMsg", "Select one or more .js files first.", "error");
-        return;
-      }
-      const btn = document.getElementById("uploadFilesBtn");
-      btn.disabled = true;
+      const files = Array.from(document.getElementById("adminFileInput").files || []);
+      if (!files.length) { showMsg("adminMsg", "Select one or more .js files first.", "error"); return; }
+      const btn = document.getElementById("uploadFilesBtn"); btn.disabled = true;
       try {
-        files.sort((a, b) => (a.name === "data.js" ? -1 : b.name === "data.js" ? 1 : a.name.localeCompare(b.name)));
-        const contents = [];
-        for (const f of files) contents.push(await f.text());
-        const combined = contents.join("\n;\n");
-        const parsed = new Function(`${combined}\n;return (typeof STUDY_DATA !== "undefined" ? STUDY_DATA : null);`)();
+        files.sort((a, b) => a.name === "data.js" ? -1 : b.name === "data.js" ? 1 : a.name.localeCompare(b.name));
+        const parts = []; for (const f of files) parts.push(await f.text());
+        const parsed = new Function(`${parts.join("\n;\n")}\n;return (typeof STUDY_DATA !== "undefined" ? STUDY_DATA : null);`)();
         const res = await uploadStudyDataObject(parsed);
-        showMsg("adminMsg", `Done! Uploaded ${res.uploadedCount} topic(s) privately (largest: ${res.maxKB} KB of 1024 KB max).`, "success");
-      } catch (err) {
-        console.error("Upload error:", err);
-        showMsg("adminMsg", err.message || "Upload failed.", "error");
-      } finally {
-        btn.disabled = false;
-      }
+        showMsg("adminMsg", `Done! Uploaded ${res.uploadedCount} item(s) privately (largest: ${res.maxKB} KB of 1024 KB max).${res.unmatched.length ? ` Note: no matching folder for: ${res.unmatched.join(", ")}.` : ""}`, "success");
+      } catch (err) { console.error("Upload error:", err); showMsg("adminMsg", err.message || "Upload failed.", "error"); }
+      finally { btn.disabled = false; }
     });
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
+      const pw = document.getElementById("loginPassword").value;
       const btn = document.getElementById("loginSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
-      document.getElementById("loginMsg").className = "modal-msg";
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        document.getElementById("loginPassword").value = "";
-      } catch (err) {
-        showMsg("loginMsg", friendlyAuthError(err), "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Sign In";
-      }
+      btn.disabled = true; btn.textContent = "Signing in..."; document.getElementById("loginMsg").className = "modal-msg";
+      try { await signInWithEmailAndPassword(auth, email, pw); document.getElementById("loginPassword").value = ""; }
+      catch (err) { showMsg("loginMsg", friendlyAuthError(err), "error"); }
+      finally { btn.disabled = false; btn.textContent = "Sign In"; }
     });
 
     document.getElementById("forgotBtn").addEventListener("click", async () => {
       const email = document.getElementById("loginEmail").value.trim();
-      if (!email) {
-        showMsg("loginMsg", "Enter your email address above first, then click Forgot password.", "error");
-        return;
-      }
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showMsg("loginMsg", "If an account exists for that email, a password reset link has been sent.", "success");
-      } catch (err) {
-        showMsg("loginMsg", friendlyAuthError(err), "error");
-      }
+      if (!email) { showMsg("loginMsg", "Enter your email address above first, then click Forgot password.", "error"); return; }
+      try { await sendPasswordResetEmail(auth, email); showMsg("loginMsg", "If an account exists for that email, a password reset link has been sent.", "success"); }
+      catch (err) { showMsg("loginMsg", friendlyAuthError(err), "error"); }
     });
 
     document.getElementById("syncNowBtn").addEventListener("click", async () => {
       if (!currentUser || !approvedAccess) return;
       try {
-        const ok = localStorage.getItem("upj_dirty") === "1"
-          ? await flushSaveNow()
-          : (topicCache = {}, await loadDirectoryAndProgress(currentUser));
+        const ok = localStorage.getItem("upj_dirty") === "1" ? await flushSaveNow() : (topicCache = {}, await loadDirectoryAndProgress(currentUser));
         showMsg("accountMsg", ok ? "Progress synced with cloud." : "Sync delayed — check connection.", ok ? "success" : "error");
-      } catch (err) {
-        showMsg("accountMsg", "Sync failed — check connection.", "error");
-      }
+      } catch { showMsg("accountMsg", "Sync failed — check connection.", "error"); }
     });
 
     document.getElementById("signOutBtn").addEventListener("click", async () => {
-      try {
-        await signOutNow();
-      } catch (err) {
-        showMsg("accountMsg", friendlyAuthError(err), "error");
-      }
+      try { await signOutNow(); } catch (err) { showMsg("accountMsg", friendlyAuthError(err), "error"); }
     });
 
     window.addEventListener("beforeunload", () => {
-      if (saveTimer && currentUser && approvedAccess && initialSyncDone) {
-        clearTimeout(saveTimer);
-        saveTimer = null;
-        writeCloudProgress();
-      }
+      if (saveTimer && currentUser && approvedAccess && initialSyncDone) { clearTimeout(saveTimer); saveTimer = null; writeCloudProgress(); }
     });
   </script>
 </body>
