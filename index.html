@@ -1468,17 +1468,38 @@
             const tid = String(topic.id || (rc ? rc.id : "")).trim();
             const ttl = String(topic.title || subjName).trim();
             if (!tid || tid.includes("/") || !ttl) throw new Error(`Invalid topic id or title under "${subjName}".`);
-            const payload = {
-              id: tid, title: ttl, category: secKey, subject: subjName,
-              notes: topic.notes || "", shortNotes: topic.shortNotes || "", index: topic.index || "", judgments: topic.judgments || "",
-              pyqs: Array.isArray(topic.pyqs) ? topic.pyqs : [],
-              practice: Array.isArray(topic.practice) ? topic.practice : (Array.isArray(topic.practise) ? topic.practise : []),
-              subjective: Array.isArray(topic.subjective) ? topic.subjective : [],
-              essay: (topic.essay && typeof topic.essay === "object") ? topic.essay : null,
-              precis: (topic.precis && typeof topic.precis === "object") ? topic.precis : null,
-              translation: (topic.translation && typeof topic.translation === "object") ? topic.translation : null,
-              updatedAt: new Date().toISOString()
-            };
+const existingSnap = await getDoc(doc(db, "topics", tid));
+const prev = existingSnap.exists() ? existingSnap.data() : {};
+
+const hasNonEmptyArray = (val) => Array.isArray(val) && val.length > 0;
+const pickText = (incoming, fallback) =>
+  (typeof incoming === "string" && incoming.trim().length > 0) ? incoming : (fallback || "");
+const pickArr = (incoming, fallback) =>
+  hasNonEmptyArray(incoming) ? incoming : (Array.isArray(fallback) ? fallback : []);
+const pickObj = (incoming, fallback) =>
+  (incoming && typeof incoming === "object" && Object.keys(incoming).length > 0) ? incoming : (fallback || null);
+
+const incomingPractice = Array.isArray(topic.practice)
+  ? topic.practice
+  : (Array.isArray(topic.practise) ? topic.practise : []);
+
+const payload = {
+  id: tid,
+  title: pickText(ttl, prev.title || subjName),
+  category: secKey,
+  subject: subjName,
+  notes: pickText(topic.notes, prev.notes),
+  shortNotes: pickText(topic.shortNotes, prev.shortNotes),
+  index: pickText(topic.index, prev.index),
+  judgments: pickText(topic.judgments, prev.judgments),
+  pyqs: pickArr(topic.pyqs, prev.pyqs),
+  practice: pickArr(incomingPractice, prev.practice),
+  subjective: pickArr(topic.subjective, prev.subjective),
+  essay: pickObj(topic.essay, prev.essay),
+  precis: pickObj(topic.precis, prev.precis),
+  translation: pickObj(topic.translation, prev.translation),
+  updatedAt: new Date().toISOString()
+};
             const bytes = enc.encode(JSON.stringify(payload)).length;
             if (bytes > 950000) throw new Error(`Topic "${ttl}" is ${(bytes / 1024).toFixed(0)} KB, close to Firestore's 1 MiB limit.`);
             if (bytes > maxBytes) maxBytes = bytes;
