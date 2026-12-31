@@ -1161,10 +1161,25 @@ localStorage.setItem("upj_last_topic", node.id);
       let vis = 0, ans = 0, ok = 0;
       const wrong = [];
       const sc = document.createElement("div"); sc.className = "score-card";
-const chapterGroups = new Map();
+const chapterNames = {};
+      const idxPanel = document.getElementById("panel_index");
+      if (idxPanel) {
+        idxPanel.querySelectorAll("summary, h2, h3, h4, b, strong").forEach(el => {
+          const txt = el.textContent.replace(/\s+/g, " ").trim();
+          const m = txt.match(/^(?:Chapter|Ch\.)\s*([IVXLC\d]+)\s*[:\-–—.]\s*(.+)$/i);
+          if (m && m[2]) {
+            const key = m[1].toUpperCase();
+            if (!chapterNames[key]) chapterNames[key] = m[2].replace(/\s*\(\s*Secs?\.?[^)]*\)\s*$/i, "").trim();
+          }
+        });
+      }
+
+      const chapterGroups = new Map();
       const chapterOf = (q) => {
         const m = String(q.ref || "").match(/\bCh\.\s*([IVXLC\d]+)/i);
-        return m ? `Chapter ${m[1].toUpperCase()}` : null;
+        if (!m) return null;
+        const num = m[1].toUpperCase();
+        return chapterNames[num] ? `Chapter ${num} — ${chapterNames[num]}` : `Chapter ${num}`;
       };
       const useChapters = !isRetryWrong && list.some(q => chapterOf(q) !== null);
       const getContainerFor = (q) => {
