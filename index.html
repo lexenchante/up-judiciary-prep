@@ -167,7 +167,9 @@
     .admin-section { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-top: 12px; background: #f8fafc; }
     .admin-section h3 { margin: 0 0 6px; font-size: 0.92rem; color: #0f172a; }
     .admin-file { width: 100%; font-size: 0.82rem; margin-top: 6px; }
-
+.fab-group { position: fixed; right: 14px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 60; }
+ .fab-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #cbd5e1; background: #0f172a; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.22); display: flex; align-items: center; justify-content: center; }
+ .fab-btn:hover { background: #2563eb; border-color: #2563eb; }
     @media (max-width: 480px) {
       header h1 { font-size: 0.96rem; }
       .progress-badge, .auth-btn { font-size: 0.74rem; padding: 4px 9px; }
@@ -201,6 +203,7 @@
   .mcq-chapter { background: #1e293b !important; border-color: #475569 !important; }
       .mcq-chapter summary { background: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
       .mcq-chapter-count { background: #334155 !important; color: #e2e8f0 !important; }
+  .fab-btn { background: #1e293b !important; border-color: #475569 !important; color: #f8fafc !important; }
   :root { color-scheme: dark; }
   body { background: #0b1120; color: #e2e8f0; }
   header { background: #020617; border-bottom: 1px solid #1e293b; }
@@ -1174,34 +1177,58 @@ const chapterNames = {};
         });
       }
 
-      const chapterGroups = new Map();
-      const chapterOf = (q) => {
-        const m = String(q.ref || "").match(/\bCh\.\s*([IVXLC\d]+)/i);
-        if (!m) return null;
-        const num = m[1].toUpperCase();
-        return chapterNames[num] ? `Chapter ${num} — ${chapterNames[num]}` : `Chapter ${num}`;
-      };
-      const useChapters = !isRetryWrong && list.some(q => chapterOf(q) !== null);
-      const getContainerFor = (q) => {
-        if (!useChapters) return div;
-        const key = chapterOf(q) || "Other Questions";
-        if (!chapterGroups.has(key)) {
-          const det = document.createElement("details");
-          det.className = "mcq-chapter";
-          const sum = document.createElement("summary");
-          sum.innerHTML = `<span>${escapeHtml(key)}</span><span class="mcq-chapter-count" data-count="0">0 Qs</span>`;
-          const body = document.createElement("div");
-          body.className = "mcq-chapter-body";
-          det.appendChild(sum);
-          det.appendChild(body);
-          div.appendChild(det);
-          chapterGroups.set(key, { sum, body, count: 0 });
-        }
-        const g = chapterGroups.get(key);
-        g.count++;
-        g.sum.querySelector(".mcq-chapter-count").textContent = `${g.count} Q${g.count === 1 ? "" : "s"}`;
-        return g.body;
-      };
+      const chapterMap = new Map();
+   const chapterOf = (q) => {
+     const m = String(q.ref || "").match(/\bCh\.\s*([IVXLC\d]+)/i);
+     if (!m) return null;
+     const num = m[1].toUpperCase();
+     return chapterNames[num] ? `Chapter ${num} — ${chapterNames[num]}` : `Chapter ${num}`;
+   };
+
+   const useChapters = !isRetryWrong && list.some(q => chapterOf(q) !== null);
+   if (useChapters && !activeMcqLists[`${cid}_chapter_mode`]) {
+     list.forEach(q => {
+       const key = chapterOf(q) || "Other Questions";
+       if (!chapterMap.has(key)) chapterMap.set(key, []);
+       chapterMap.get(key).push(q);
+     });
+
+     chapterMap.forEach((qs, title) => {
+       const chMastered = qs.filter(q => (mcqStreaks[q.id] || 0) >= MASTERY_TARGET).length;
+       const row = document.createElement("button");
+       row.type = "button";
+       row.className = "tree-row depth-0";
+       row.style.marginBottom = "8px";
+       row.innerHTML = `<span class="tree-left"><span>${escapeHtml(title)}</span></span><span class="node-meta"><span class="count-pill${chMastered === qs.length ? " all-done" : ""}">${chMastered}/${qs.length}</span></span>`;
+       row.onclick = () => {
+         activeMcqLists[`${cid}_chapter_mode`] = title;
+         activeMcqLists[`${cid}_active_qs`] = qs;
+         renderMCQList(cid, qs, false);
+         window.scrollTo(0, 0);
+       };
+       div.appendChild(row);
+     });
+     return;
+   }
+
+   if (activeMcqLists[`${cid}_chapter_mode`]) {
+     const chBack = document.createElement("button");
+     chBack.type = "button";
+     chBack.className = "back-btn";
+     chBack.textContent = "← Back to Chapters";
+     chBack.onclick = () => {
+       delete activeMcqLists[`${cid}_chapter_mode`];
+       delete activeMcqLists[`${cid}_active_qs`];
+       renderMCQList(cid, full, false);
+       window.scrollTo(0, 0);
+     };
+     div.insertBefore(chBack, tb);
+
+     const chHeading = document.createElement("div");
+     chHeading.className = "section-divider";
+     chHeading.textContent = activeMcqLists[`${cid}_chapter_mode`];
+     div.insertBefore(chHeading, tb);
+   }
       list.forEach((q, idx) => {
         const streak = mcqStreaks[q.id] || 0;
         const isM = streak >= MASTERY_TARGET;
@@ -1249,7 +1276,7 @@ const chapterNames = {};
           };
           box.appendChild(ob);
         });
-box.appendChild(tBtn); box.appendChild(exp); getContainerFor(q).appendChild(box);
+box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
       });
 
       if (!vis) {
@@ -1273,7 +1300,7 @@ box.appendChild(tBtn); box.appendChild(exp); getContainerFor(q).appendChild(box)
     }
 
     function toggleShowMastered(cid) { showMastered = !showMastered; refreshCurrentMCQs(cid); }
-    function refreshCurrentMCQs(cid) { hasInteractedInTopic = false; renderMCQList(cid, activeMcqLists[cid] || [], false); }
+    function refreshCurrentMCQs(cid) { hasInteractedInTopic = false; renderMCQList(cid, activeMcqLists[`${cid}_active_qs`] || activeMcqLists[cid] || [], false); }
 
     function renderSubjective(el, list) {
       el.innerHTML = "";
@@ -1664,5 +1691,9 @@ const payload = {
       if (saveTimer && currentUser && approvedAccess && initialSyncDone) { clearTimeout(saveTimer); saveTimer = null; writeCloudProgress(); }
     });
   </script>
+<div class="fab-group">
+  <button class="fab-btn" type="button" title="Go to Top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <button class="fab-btn" type="button" title="Go to Home" onclick="goHome()">⌂</button>
+</div>
 </body>
 </html>
