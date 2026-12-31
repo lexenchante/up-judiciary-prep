@@ -97,6 +97,14 @@
     .match-table td { padding: 8px 10px; border: 1px solid #cbd5e1; vertical-align: top; line-height: 1.4; font-weight: 400; word-break: break-word; }
     .match-table tr:nth-child(even) td { background: #f8fafc; }
     .q-line { display: block; margin-top: 6px; font-weight: 400; }
+    .mcq-chapter { border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; background: #fff; overflow: hidden; }
+    .mcq-chapter summary { cursor: pointer; padding: 12px 14px; font-weight: 700; font-size: 0.94rem; color: #0f172a; background: #f8fafc; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mcq-chapter summary::-webkit-details-marker { display: none; }
+    .mcq-chapter summary::after { content: "▸"; color: #2563eb; transition: transform .15s ease; }
+    .mcq-chapter[open] summary::after { transform: rotate(90deg); }
+    .mcq-chapter[open] summary { border-bottom: 1px solid #cbd5e1; }
+    .mcq-chapter-body { padding: 10px 10px 2px; }
+    .mcq-chapter-count { font-size: 0.76rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #e2e8f0; color: #334155; white-space: nowrap; }
 
     .mcq-box { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; background: #fafafa; }
     .mcq-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
@@ -190,6 +198,9 @@
       .match-table tr:nth-child(even) td {
         background: #273549 !important;
       }
+  .mcq-chapter { background: #1e293b !important; border-color: #475569 !important; }
+      .mcq-chapter summary { background: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+      .mcq-chapter-count { background: #334155 !important; color: #e2e8f0 !important; }
   :root { color-scheme: dark; }
   body { background: #0b1120; color: #e2e8f0; }
   header { background: #020617; border-bottom: 1px solid #1e293b; }
@@ -1150,7 +1161,32 @@ localStorage.setItem("upj_last_topic", node.id);
       let vis = 0, ans = 0, ok = 0;
       const wrong = [];
       const sc = document.createElement("div"); sc.className = "score-card";
-
+const chapterGroups = new Map();
+      const chapterOf = (q) => {
+        const m = String(q.ref || "").match(/\bCh\.\s*([IVXLC\d]+)/i);
+        return m ? `Chapter ${m[1].toUpperCase()}` : null;
+      };
+      const useChapters = !isRetryWrong && list.some(q => chapterOf(q) !== null);
+      const getContainerFor = (q) => {
+        if (!useChapters) return div;
+        const key = chapterOf(q) || "Other Questions";
+        if (!chapterGroups.has(key)) {
+          const det = document.createElement("details");
+          det.className = "mcq-chapter";
+          const sum = document.createElement("summary");
+          sum.innerHTML = `<span>${escapeHtml(key)}</span><span class="mcq-chapter-count" data-count="0">0 Qs</span>`;
+          const body = document.createElement("div");
+          body.className = "mcq-chapter-body";
+          det.appendChild(sum);
+          det.appendChild(body);
+          div.appendChild(det);
+          chapterGroups.set(key, { sum, body, count: 0 });
+        }
+        const g = chapterGroups.get(key);
+        g.count++;
+        g.sum.querySelector(".mcq-chapter-count").textContent = `${g.count} Q${g.count === 1 ? "" : "s"}`;
+        return g.body;
+      };
       list.forEach((q, idx) => {
         const streak = mcqStreaks[q.id] || 0;
         const isM = streak >= MASTERY_TARGET;
@@ -1198,7 +1234,7 @@ localStorage.setItem("upj_last_topic", node.id);
           };
           box.appendChild(ob);
         });
-        box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
+box.appendChild(tBtn); box.appendChild(exp); getContainerFor(q).appendChild(box);
       });
 
       if (!vis) {
