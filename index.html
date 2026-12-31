@@ -1248,7 +1248,7 @@ localStorage.setItem("upj_last_topic", node.id);
       if (i > -1) completedTopics.splice(i, 1); else completedTopics.push(currentTrackId);
       saveLocalAndSync(); updateCompleteBtn(); updateProgress();
     }
-    function goHome() { localStorage.removeItem("upj_last_topic"); localStorage.removeItem("upj_last_subtab");
+    function goHome() { localStorage.removeItem("upj_last_topic"); localStorage.removeItem("upj_last_subtab"); document.getElementById("topicView").style.display = "none"; document.getElementById("homeView").style.display = "block"; renderDirectory(); }
     function openAccountModal() { document.getElementById("accountMsg").style.display = "none"; document.getElementById("accountModal").classList.add("open"); }
     function openAdminModal() { const m = document.getElementById("adminMsg"); m.className = "modal-msg"; m.textContent = ""; document.getElementById("adminModal").classList.add("open"); }
     function closeModals() { document.getElementById("accountModal").classList.remove("open"); document.getElementById("adminModal").classList.remove("open"); }
