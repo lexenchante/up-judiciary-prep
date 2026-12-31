@@ -303,7 +303,7 @@
         <button class="auth-btn admin-btn" id="adminBtn" type="button" style="display:none;" onclick="openAdminModal()">Upload</button>
         <button class="auth-btn" id="accountBtn" type="button" onclick="openAccountModal()">
           <span class="sync-dot" id="syncDot"></span>
-          <span id="syncLabel">Synced</span>
+          <span id="syncLabel">Account</span>
         </button>
       </div>
     </header>
@@ -831,6 +831,8 @@
 
     function switchCategory(cat, btn) {
       currentCategory = cat;
+      localStorage.setItem("upj_last_cat", cat);
+  localStorage.removeItem("upj_last_topic");
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("topicView").style.display = "none";
@@ -993,6 +995,7 @@
     }
 
     function switchSubTab(tabId, btn) {
+      localStorage.setItem("upj_last_subtab", tabId);
       document.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
       Object.entries(activeTabPanels).forEach(([id, el]) => { el.style.display = id === tabId ? "block" : "none"; });
@@ -1001,6 +1004,8 @@
     async function openTopic(node, secKey) {
       currentNode = node;
       currentTrackId = node.topicId || node.id;
+      localStorage.setItem("upj_last_cat", secKey);
+localStorage.setItem("upj_last_topic", node.id);
       showMastered = false;
       hasInteractedInTopic = false;
       activeMcqLists = {};
@@ -1243,7 +1248,7 @@
       if (i > -1) completedTopics.splice(i, 1); else completedTopics.push(currentTrackId);
       saveLocalAndSync(); updateCompleteBtn(); updateProgress();
     }
-    function goHome() { document.getElementById("topicView").style.display = "none"; document.getElementById("homeView").style.display = "block"; renderDirectory(); }
+    function goHome() { localStorage.removeItem("upj_last_topic"); localStorage.removeItem("upj_last_subtab");
     function openAccountModal() { document.getElementById("accountMsg").style.display = "none"; document.getElementById("accountModal").classList.add("open"); }
     function openAdminModal() { const m = document.getElementById("adminMsg"); m.className = "modal-msg"; m.textContent = ""; document.getElementById("adminModal").classList.add("open"); }
     function closeModals() { document.getElementById("accountModal").classList.remove("open"); document.getElementById("adminModal").classList.remove("open"); }
@@ -1254,7 +1259,31 @@
         if (d && d.tree && typeof d.tree === "object") directoryTree = ensureRecentCasesSection(d.tree);
         else if (d && d.categories && typeof d.categories === "object") directoryTree = convertLegacyCategoriesToTree(d.categories);
         else directoryTree = JSON.parse(JSON.stringify(DEFAULT_DIRECTORY_TREE));
+        const savedCat = localStorage.getItem("upj_last_cat");
+        if (savedCat && directoryTree[savedCat]) {
+          currentCategory = savedCat;
+          const labelMap = { "Law (Prelims)": "Law- Pre", "Law (Mains)": "Law- Mains" };
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.toggle("active", b.textContent.trim() === (labelMap[savedCat] || savedCat));
+          });
+        }
         renderDirectory();
+        const savedTopicId = localStorage.getItem("upj_last_topic");
+        if (savedTopicId && directoryTree[currentCategory]) {
+          const targetNode = findNodeById(directoryTree[currentCategory].children || [], savedTopicId);
+          if (targetNode) {
+            openTopic(targetNode, currentCategory).then(() => {
+              const savedSub = localStorage.getItem("upj_last_subtab");
+              if (savedSub && activeTabPanels[savedSub]) {
+                switchSubTab(savedSub, null);
+                const cfg = getTabsConfig(targetNode, currentCategory);
+                document.querySelectorAll(".sub-tab").forEach((b, i) => {
+                  b.classList.toggle("active", cfg.tabs[i] && cfg.tabs[i].id === savedSub);
+                });
+              }
+            });
+          }
+        }
       },
       setTree: (t) => { directoryTree = ensureRecentCasesSection(t); renderDirectory(); },
       applyProgress: (c, s) => {
@@ -1269,7 +1298,7 @@
       },
       updateSyncUI: (user, status, text) => {
         document.getElementById("syncDot").className = status === "saving" ? "sync-dot saving" : status === "error" ? "sync-dot error" : "sync-dot";
-        document.getElementById("syncLabel").textContent = status === "saving" ? "Syncing..." : status === "error" ? "Sync Issue" : "Synced";
+        document.getElementById("syncLabel").textContent = status === "saving" ? "Syncing..." : status === "error" ? "Sync Issue" : "Account";
         if (user) { document.getElementById("accountEmail").textContent = user.email || ""; document.getElementById("accountSyncStatus").textContent = text || "Connected to cloud."; }
       },
       showApp: (email, isAdmin, warn) => {
@@ -1327,7 +1356,7 @@
 
     function clearBrowserState() {
       topicCache = {};
-      ["upj_completed", "upj_streaks", "upj_uid", "upj_dirty"].forEach(k => localStorage.removeItem(k));
+    ["upj_completed", "upj_streaks", "upj_uid", "upj_dirty", "upj_last_cat", "upj_last_topic", "upj_last_subtab"].forEach(k => localStorage.removeItem(k));
       window.upjApp.applyProgress([], {});
     }
 
