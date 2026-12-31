@@ -170,6 +170,26 @@
     }
     /* Automatic Browser / Phone Dark Mode */
 @media (prefers-color-scheme: dark) {
+  .match-table,
+      .rich-content table {
+        background: #1e293b !important;
+        color: #f1f5f9 !important;
+      }
+      .match-table th,
+      .rich-content th {
+        background: #0f172a !important;
+        color: #f8fafc !important;
+        border-color: #475569 !important;
+      }
+      .match-table td,
+      .rich-content td {
+        background: #1e293b !important;
+        color: #f1f5f9 !important;
+        border-color: #475569 !important;
+      }
+      .match-table tr:nth-child(even) td {
+        background: #273549 !important;
+      }
   :root { color-scheme: dark; }
   body { background: #0b1120; color: #e2e8f0; }
   header { background: #020617; border-bottom: 1px solid #1e293b; }
