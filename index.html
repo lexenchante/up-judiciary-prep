@@ -180,10 +180,15 @@
     @keyframes flashJump { 0%, 100% { box-shadow: none; } 30%, 70% { box-shadow: 0 0 0 3px #f59e0b; background: #fef9c3; } }
     .jump-highlight { animation: flashJump 2.2s ease; border-radius: 8px; }
     @media (prefers-color-scheme: dark) {
+      .group-toggle button { background: #1e293b !important; border-color: #475569 !important; color: #f8fafc !important; }
+      .group-toggle button.active { background: #2563eb !important; border-color: #2563eb !important; color: #fff !important; }
    .search-hit { background: #1e293b !important; border-color: #475569 !important; color: #f8fafc !important; }
    .search-hit-snippet { color: #cbd5e1 !important; }
    .search-hit mark { background: #ca8a04 !important; color: #fff !important; }
  }
+    .group-toggle { display: inline-flex; gap: 6px; margin: 6px 0 12px; }
+    .group-toggle button { border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .group-toggle button.active { background: #2563eb; border-color: #2563eb; color: #fff; }
     @media (max-width: 480px) {
       header h1 { font-size: 0.96rem; }
       .progress-badge, .auth-btn { font-size: 0.74rem; padding: 4px 9px; }
@@ -1216,39 +1221,94 @@ const chapterNames = {};
         });
       }
 
-      const chapterMap = new Map();
-   const chapterOf = (q) => {
-     const m = String(q.ref || "").match(/\bCh\.\s*([IVXLC\d]+)/i);
-     if (!m) return null;
-     const num = m[1].toUpperCase();
-     return chapterNames[num] ? `Chapter ${num} — ${chapterNames[num]}` : `Chapter ${num}`;
-   };
+const chapterMap = new Map();
+      const chapterOf = (q) => {
+        const m = String(q.ref || "").match(/\bCh\.\s*([IVXLC\d]+)/i);
+        if (!m) return null;
+        const num = m[1].toUpperCase();
+        return chapterNames[num] ? `Chapter ${num} — ${chapterNames[num]}` : `Chapter ${num}`;
+      };
+      const yearNumOf = (q) => {
+        const m = String(q.year || q.ref || q.question || "").match(/\b(19|20)\d{2}\b/);
+        return m ? parseInt(m[0], 10) : 0;
+      };
+      const yearOf = (q) => {
+        const y = yearNumOf(q);
+        return y ? `Year ${y}` : "Other Questions";
+      };
 
-   const useChapters = false;
-   if (useChapters && !activeMcqLists[`${cid}_chapter_mode`]) {
-     list.forEach(q => {
-       const key = chapterOf(q) || "Other Questions";
-       if (!chapterMap.has(key)) chapterMap.set(key, []);
-       chapterMap.get(key).push(q);
-     });
+      const hasChapters = list.some(q => chapterOf(q) !== null);
+      const hasYears = list.some(q => yearNumOf(q) > 0);
+      const modeKey = `${cid}_group_mode`;
+      if (!activeMcqLists[modeKey]) {
+        activeMcqLists[modeKey] = hasChapters ? "chapter" : "year";
+      }
+      const mode = activeMcqLists[modeKey];
+      const useGroups = !isRetryWrong && (hasChapters || hasYears);
 
-     chapterMap.forEach((qs, title) => {
-       const chMastered = qs.filter(q => (mcqStreaks[q.id] || 0) >= MASTERY_TARGET).length;
-       const row = document.createElement("button");
-       row.type = "button";
-       row.className = "tree-row depth-0";
-       row.style.marginBottom = "8px";
-       row.innerHTML = `<span class="tree-left"><span>${escapeHtml(title)}</span></span><span class="node-meta"><span class="count-pill${chMastered === qs.length ? " all-done" : ""}">${chMastered}/${qs.length}</span></span>`;
-       row.onclick = () => {
-         activeMcqLists[`${cid}_chapter_mode`] = title;
-         activeMcqLists[`${cid}_active_qs`] = qs;
-         renderMCQList(cid, qs, false);
-         window.scrollTo(0, 0);
-       };
-       div.appendChild(row);
-     });
-     return;
-   }
+      if (useGroups && !activeMcqLists[`${cid}_chapter_mode`]) {
+        // Toggle bar (only shown if both Chapter & Year data exist)
+        if (hasChapters && hasYears) {
+          const toggle = document.createElement("div");
+          toggle.className = "group-toggle";
+          [
+            { id: "chapter", label: "Topic / Chapter-wise" },
+            { id: "year", label: "Year-wise" }
+          ].forEach(opt => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = opt.label;
+            if (mode === opt.id) b.className = "active";
+            b.onclick = () => {
+              activeMcqLists[modeKey] = opt.id;
+              renderMCQList(cid, list, false);
+            };
+            toggle.appendChild(b);
+          });
+          div.appendChild(toggle);
+        }
+
+        // Group questions based on selected mode
+        list.forEach(q => {
+          const key = (mode === "year")
+            ? yearOf(q)
+            : (chapterOf(q) || yearOf(q));
+          if (!chapterMap.has(key)) chapterMap.set(key, []);
+          chapterMap.get(key).push(q);
+        });
+
+        // Sort years newest-first when in Year-wise mode
+        let entries = Array.from(chapterMap.entries());
+        if (mode === "year") {
+          entries.sort((a, b) => {
+            const ya = parseInt((a[0].match(/\d{4}/) || [0])[0], 10);
+            const yb = parseInt((b[0].match(/\d{4}/) || [0])[0], 10);
+            return yb - ya;
+          });
+        }
+
+        entries.forEach(([title, qs]) => {
+          // Sort chronologically (oldest -> newest) inside each topic/chapter
+          const sortedQs = (mode === "chapter")
+            ? [...qs].sort((a, b) => yearNumOf(a) - yearNumOf(b))
+            : qs;
+
+          const chMastered = sortedQs.filter(q => (mcqStreaks[q.id] || 0) >= MASTERY_TARGET).length;
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "tree-row depth-0";
+          row.style.marginBottom = "8px";
+          row.innerHTML = `<span class="tree-left"><span>${escapeHtml(title)}</span></span><span class="node-meta"><span class="count-pill${chMastered === sortedQs.length ? " all-done" : ""}">${chMastered}/${sortedQs.length}</span></span>`;
+          row.onclick = () => {
+            activeMcqLists[`${cid}_chapter_mode`] = title;
+            activeMcqLists[`${cid}_active_qs`] = sortedQs;
+            renderMCQList(cid, sortedQs, false);
+            window.scrollTo(0, 0);
+          };
+          div.appendChild(row);
+        });
+        return;
+      }
 
    if (activeMcqLists[`${cid}_chapter_mode`]) {
      const chBack = document.createElement("button");
