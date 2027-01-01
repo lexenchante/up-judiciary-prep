@@ -901,7 +901,7 @@ color-scheme: dark;
           meta.appendChild(pill);
         } else if (completedTopics.includes(node.topicId || node.id)) {
           meta.innerHTML = `<span class="done-tag">✓ Done</span>`;
-        } else if (!node.topicId
+        } else if (!node.topicId) {
           meta.innerHTML = `<span class="empty-tag">Pending</span>`;
         }
 
