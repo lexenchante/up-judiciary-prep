@@ -1200,7 +1200,7 @@ const chapterNames = {};
      return chapterNames[num] ? `Chapter ${num} — ${chapterNames[num]}` : `Chapter ${num}`;
    };
 
-   const useChapters = !isRetryWrong && list.some(q => chapterOf(q) !== null);
+   const useChapters = false;
    if (useChapters && !activeMcqLists[`${cid}_chapter_mode`]) {
      list.forEach(q => {
        const key = chapterOf(q) || "Other Questions";
