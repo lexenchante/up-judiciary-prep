@@ -389,7 +389,12 @@
         <input class="admin-file" id="adminFileInput" type="file" multiple accept=".js" />
         <button class="modal-submit" id="uploadFilesBtn" type="button">Upload Selected Files</button>
       </div>
-
+<div class="admin-section">
+     <h3>3. Compare IDs (Firebase vs. index.html)</h3>
+     <button class="modal-submit secondary" id="auditIdsBtn" type="button">Run ID Audit</button>
+     <pre id="auditOutput" class="allow-select" style="display:none; margin-top:8px; background:#0f172a; color:#e2e8f0; padding:10px; border-radius:6px; font-size:0.75rem; max-height:260px; overflow:auto; white-space:pre-wrap;"></pre>
+   </div>
+      
       <div class="modal-msg" id="adminMsg"></div>
     </div>
   </div>
@@ -1401,7 +1406,7 @@ box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
     const ADMIN_UID = "vnT3EEq1AbM7gYlmF6X5ep1cwBL2";
 
@@ -1691,6 +1696,62 @@ const payload = {
     window.addEventListener("beforeunload", () => {
       if (saveTimer && currentUser && approvedAccess && initialSyncDone) { clearTimeout(saveTimer); saveTimer = null; writeCloudProgress(); }
     });
+    document.getElementById("auditIdsBtn").addEventListener("click", async () => {
+   const btn = document.getElementById("auditIdsBtn");
+   const out = document.getElementById("auditOutput");
+   btn.disabled = true;
+   out.style.display = "block";
+   out.textContent = "Scanning Firestore topics...";
+   try {
+     const snap = await getDocs(collection(db, "topics"));
+     const fbDocs = {};
+     snap.forEach(d => {
+       const data = d.data() || {};
+       fbDocs[d.id] = {
+         title: data.title || "",
+         pyqs: Array.isArray(data.pyqs) ? data.pyqs.length : 0,
+         practice: Array.isArray(data.practice) ? data.practice.length : 0,
+         hasNotes: !!((data.notes || "").trim() || (data.shortNotes || "").trim() || (data.index || "").trim())
+       };
+     });
+
+     const indexIds = new Set();
+     (function scan(nodes) {
+       for (const n of (nodes || [])) {
+         if (n.id) indexIds.add(n.id);
+         if (n.topicId) indexIds.add(n.topicId);
+         if (n.children) scan(n.children);
+       }
+     })([].concat(...Object.values(DEFAULT_DIRECTORY_TREE).map(s => s.children || [])));
+
+     const matched = [];
+     const onlyInFirebase = [];
+     const onlyInIndex = [];
+
+     Object.keys(fbDocs).sort().forEach(id => {
+       const info = fbDocs[id];
+       const line = `${id}  (PYQs: ${info.pyqs}, Prac: ${info.practice}, Notes: ${info.hasNotes ? "Yes" : "No"})`;
+       if (indexIds.has(id)) matched.push(line);
+       else onlyInFirebase.push(line);
+     });
+
+     indexIds.forEach(id => {
+       if (!fbDocs[id]) onlyInIndex.push(id);
+     });
+
+     out.textContent =
+       `=== ONLY IN FIREBASE (Mismatches / Duplicates: ${onlyInFirebase.length}) ===\n` +
+       (onlyInFirebase.join("\n") || "(none)") +
+       `\n\n=== MATCHED IN BOTH (${matched.length}) ===\n` +
+       (matched.join("\n") || "(none)") +
+       `\n\n=== ONLY IN INDEX.HTML (Not in Firestore: ${onlyInIndex.length}) ===\n` +
+       (onlyInIndex.sort().join("\n") || "(none)");
+   } catch (err) {
+     out.textContent = "Audit error: " + (err.message || err);
+   } finally {
+     btn.disabled = false;
+   }
+ });
   </script>
 <div class="fab-group">
   <button class="fab-btn" type="button" title="Go to Top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
