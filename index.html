@@ -1448,14 +1448,40 @@ box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
       if (!q || q.length < 2) { status.textContent = deepSearchIndex ? "Type at least 2 characters to search." : status.textContent; return; }
       if (!deepSearchIndex) return;
 
-      const hits = [];
-      for (const entry of deepSearchIndex) {
-        const idx = entry.text.toLowerCase().indexOf(q);
-        if (idx !== -1 || entry.title.toLowerCase().includes(q)) {
-          hits.push({ entry, idx });
-          if (hits.length >= 40) break;
-        }
-      }
+      const compact = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+   const qCompact = compact(q);
+   const qWords = q.split(/\s+/).filter(w => w.length >= 2);
+
+   const hits = [];
+   for (const entry of deepSearchIndex) {
+     const lowText = entry.text.toLowerCase();
+     const lowTitle = entry.title.toLowerCase();
+     let idx = lowText.indexOf(q);
+     let matched = idx !== -1 || lowTitle.includes(q);
+
+     // 1. Space & punctuation-ignoring match (e.g. "sec53a" -> "Section 53A")
+     if (!matched && qCompact.length >= 2) {
+       if (compact(lowText).includes(qCompact) || compact(lowTitle).includes(qCompact)) {
+         matched = true;
+         const firstChunk = qCompact.slice(0, 3);
+         idx = Math.max(0, lowText.indexOf(firstChunk));
+       }
+     }
+
+     // 2. Multi-word match (e.g. "transfer minor" anywhere in the same entry)
+     if (!matched && qWords.length > 1) {
+       const combined = lowTitle + " " + lowText;
+       if (qWords.every(w => combined.includes(w) || compact(combined).includes(compact(w)))) {
+         matched = true;
+         idx = Math.max(0, lowText.indexOf(qWords[0]));
+       }
+     }
+
+     if (matched) {
+       hits.push({ entry, idx });
+       if (hits.length >= 40) break;
+     }
+   }
       status.textContent = hits.length ? `Showing ${hits.length} match${hits.length === 1 ? "" : "es"}${hits.length === 40 ? " (top 40)" : ""}.` : `No matches found for "${q}".`;
 
       hits.forEach(({ entry, idx }) => {
