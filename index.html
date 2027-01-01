@@ -11,6 +11,7 @@
     body { margin: 0; background: #f4f6f8; color: #1e293b; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
     input, textarea, .allow-select { -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text; }
     @media print { body { display: none !important; } }
+    body.admin-unlocked, body.admin-unlocked * { -webkit-user-select: text !important; -moz-user-select: text !important; -ms-user-select: text !important; user-select: text !important; }
 
     #watermarkOverlay { position: fixed; inset: 0; pointer-events: none; z-index: 90; background-repeat: repeat; }
 
@@ -648,6 +649,7 @@
     let mcqStreaks = JSON.parse(localStorage.getItem("upj_streaks") || "{}");
 
     function isEditable(t) {
+      if (isCurrentUserAdmin) return true;
       if (!t) return false;
       const tag = (t.tagName || "").toUpperCase();
       return tag === "INPUT" || tag === "TEXTAREA" || t.isContentEditable;
@@ -1387,13 +1389,14 @@ box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
       },
       showApp: (email, isAdmin, warn) => {
         isCurrentUserAdmin = !!isAdmin;
+        document.body.classList.toggle("admin-unlocked", !!isAdmin);
         document.getElementById("adminBtn").style.display = isAdmin ? "inline-flex" : "none";
         document.getElementById("adminUidNotice").style.display = warn ? "block" : "none";
         setWatermark(email); showScreen("appScreen");
       },
-      showLogin: () => { isCurrentUserAdmin = false; currentNode = null; expandedNodes.clear(); directoryTree = null; setWatermark(""); closeModals(); showScreen("loginScreen"); },
+      showLogin: () => { isCurrentUserAdmin = false; document.body.classList.remove("admin-unlocked"); currentNode = null; expandedNodes.clear(); directoryTree = null; setWatermark(""); closeModals(); showScreen("loginScreen"); },
       showDenied: (email, uid) => {
-        isCurrentUserAdmin = false; currentNode = null; setWatermark("");
+        isCurrentUserAdmin = false; document.body.classList.remove("admin-unlocked"); currentNode = null; setWatermark("");
         document.getElementById("deniedEmail").textContent = email || "-";
         document.getElementById("deniedUid").textContent = uid || "-";
         document.getElementById("deniedMsg").className = "modal-msg"; showScreen("deniedScreen");
