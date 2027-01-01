@@ -177,6 +177,8 @@
     .search-hit-meta { font-size: 0.74rem; font-weight: 600; color: #2563eb; margin-bottom: 4px; }
     .search-hit-snippet { font-size: 0.82rem; color: #475569; line-height: 1.4; }
     .search-hit mark { background: #fef08a; color: #0f172a; border-radius: 3px; padding: 0 2px; }
+    @keyframes flashJump { 0%, 100% { box-shadow: none; } 30%, 70% { box-shadow: 0 0 0 3px #f59e0b; background: #fef9c3; } }
+    .jump-highlight { animation: flashJump 2.2s ease; border-radius: 8px; }
     @media (prefers-color-scheme: dark) {
    .search-hit { background: #1e293b !important; border-color: #475569 !important; color: #f8fafc !important; }
    .search-hit-snippet { color: #cbd5e1 !important; }
@@ -1424,12 +1426,12 @@ box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
           if (data.shortNotes) built.push({ ...base, tabId: "short_notes", where: "Short Notes", text: stripHtmlText(data.shortNotes) });
           if (data.judgments) built.push({ ...base, tabId: "judgments", where: "Judgments", text: stripHtmlText(data.judgments) });
           (Array.isArray(data.pyqs) ? data.pyqs : []).forEach(q => {
-            built.push({ ...base, tabId: "pyqs", where: `PYQ (${q.id || ""})`, text: stripHtmlText(`${q.ref || ""} ${q.question || ""} ${(q.options || []).join(" ")} ${q.explanation || ""}`) });
-          });
-          const prac = Array.isArray(data.practice) ? data.practice : (Array.isArray(data.practise) ? data.practise : []);
-          prac.forEach(q => {
-            built.push({ ...base, tabId: "practice", where: `Practice (${q.id || ""})`, text: stripHtmlText(`${q.ref || ""} ${q.question || ""} ${(q.options || []).join(" ")} ${q.explanation || ""}`) });
-          });
+         built.push({ ...base, tabId: "pyqs", qid: q.id, qObj: q, where: `PYQ (${q.id || ""})`, text: stripHtmlText(`${q.ref || ""} ${q.question || ""} ${(q.options || []).join(" ")} ${q.explanation || ""}`) });
+       });
+       const prac = Array.isArray(data.practice) ? data.practice : (Array.isArray(data.practise) ? data.practise : []);
+       prac.forEach(q => {
+         built.push({ ...base, tabId: "practice", qid: q.id, qObj: q, where: `Practice (${q.id || ""})`, text: stripHtmlText(`${q.ref || ""} ${q.question || ""} ${(q.options || []).join(" ")} ${q.explanation || ""}`) });
+       });
         } catch (e) {}
       }
       deepSearchIndex = built;
@@ -1468,15 +1470,63 @@ box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
         btn.innerHTML = `<div class="search-hit-title">${escapeHtml(entry.title)}</div><div class="search-hit-meta">${escapeHtml(entry.secKey)} • ${escapeHtml(entry.where)}</div><div class="search-hit-snippet">${safe}</div>`;
         btn.onclick = () => {
           closeModals();
+          const doScroll = (el) => {
+            if (!el) return;
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.classList.remove("jump-highlight");
+            void el.offsetWidth;
+            el.classList.add("jump-highlight");
+          };
+
           if (entry.secKey === "Recent Cases") {
             currentCategory = "Recent Cases";
             activeRecentCaseId = entry.node.id;
             document.getElementById("topicView").style.display = "none";
             document.getElementById("homeView").style.display = "block";
             renderDirectory();
+            setTimeout(() => {
+              const els = document.querySelectorAll(".rich-content p, .rich-content div, .rich-content h3, .rich-content li");
+              for (const el of els) {
+                if (el.textContent.toLowerCase().includes(q)) { doScroll(el); break; }
+              }
+            }, 600);
           } else {
             openTopic(entry.node, entry.secKey).then(() => {
-              if (activeTabPanels[entry.tabId]) switchSubTab(entry.tabId, null);
+              if (!activeTabPanels[entry.tabId]) return;
+              switchSubTab(entry.tabId, null);
+              const cfg = getTabsConfig(entry.node, entry.secKey);
+              document.querySelectorAll(".sub-tab").forEach((b, i) => {
+                b.classList.toggle("active", cfg.tabs[i] && cfg.tabs[i].id === entry.tabId);
+              });
+
+              // Case A: Exact PYQ or Practice question -> open it directly and scroll to it
+              if (entry.qid && (entry.tabId === "pyqs" || entry.tabId === "practice")) {
+                const cid = `panel_${entry.tabId}`;
+                const allQs = activeMcqLists[cid] || [];
+                const targetQ = allQs.find(x => x.id === entry.qid) || entry.qObj;
+                if (targetQ) {
+                  activeMcqLists[`${cid}_chapter_mode`] = `Search Result: ${entry.qid}`;
+                  activeMcqLists[`${cid}_active_qs`] = [targetQ];
+                  renderMCQList(cid, [targetQ], false);
+                  setTimeout(() => doScroll(document.querySelector(`#${cid} .mcq-box`)), 120);
+                  return;
+                }
+              }
+
+              // Case B: Index / Notes / Short Notes / Judgments -> open any <details> and scroll to match
+              setTimeout(() => {
+                const panel = activeTabPanels[entry.tabId];
+                if (!panel) return;
+                const matches = panel.querySelectorAll("summary, p, li, tr, h3, h4, div");
+                for (const el of matches) {
+                  if (el.children.length <= 2 && el.textContent.toLowerCase().includes(q)) {
+                    let parent = el.closest("details");
+                    while (parent) { parent.open = true; parent = parent.parentElement && parent.parentElement.closest("details"); }
+                    doScroll(el);
+                    break;
+                  }
+                }
+              }, 150);
             });
           }
         };
