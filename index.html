@@ -1277,15 +1277,32 @@ const chapterMap = new Map();
           chapterMap.get(key).push(q);
         });
 
-        // Sort years newest-first when in Year-wise mode
-        let entries = Array.from(chapterMap.entries());
-        if (mode === "year") {
-          entries.sort((a, b) => {
-            const ya = parseInt((a[0].match(/\d{4}/) || [0])[0], 10);
-            const yb = parseInt((b[0].match(/\d{4}/) || [0])[0], 10);
-            return yb - ya;
-          });
-        }
+// Sort years newest-first, OR sort chapters properly (I, II, III, IV...)
+     const romanToNum = (str) => {
+       const m = str.match(/^Chapter\s+([IVXLC\d]+)/i);
+       if (!m) return 9999;
+       const token = m[1].toUpperCase();
+       if (/^\d+$/.test(token)) return parseInt(token, 10);
+       const vals = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+       let total = 0;
+       for (let i = 0; i < token.length; i++) {
+         const curr = vals[token[i]] || 0;
+         const next = vals[token[i + 1]] || 0;
+         total += curr < next ? -curr : curr;
+       }
+       return total || 9999;
+     };
+
+     let entries = Array.from(chapterMap.entries());
+     if (mode === "year") {
+       entries.sort((a, b) => {
+         const ya = parseInt((a[0].match(/\d{4}/) || [0])[0], 10);
+         const yb = parseInt((b[0].match(/\d{4}/) || [0])[0], 10);
+         return yb - ya;
+       });
+     } else {
+       entries.sort((a, b) => romanToNum(a[0]) - romanToNum(b[0]));
+     }
 
         entries.forEach(([title, qs]) => {
           // Sort chronologically (oldest -> newest) inside each topic/chapter
