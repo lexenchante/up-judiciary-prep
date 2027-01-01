@@ -171,6 +171,17 @@
 .fab-group { position: fixed; right: 14px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 60; }
  .fab-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid #cbd5e1; background: #0f172a; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.22); display: flex; align-items: center; justify-content: center; }
  .fab-btn:hover { background: #2563eb; border-color: #2563eb; }
+    .search-hit { border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; background: #f8fafc; text-align: left; width: 100%; display: block; color: #0f172a; }
+    .search-hit:hover { border-color: #2563eb; background: #eff6ff; }
+    .search-hit-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 3px; }
+    .search-hit-meta { font-size: 0.74rem; font-weight: 600; color: #2563eb; margin-bottom: 4px; }
+    .search-hit-snippet { font-size: 0.82rem; color: #475569; line-height: 1.4; }
+    .search-hit mark { background: #fef08a; color: #0f172a; border-radius: 3px; padding: 0 2px; }
+    @media (prefers-color-scheme: dark) {
+   .search-hit { background: #1e293b !important; border-color: #475569 !important; color: #f8fafc !important; }
+   .search-hit-snippet { color: #cbd5e1 !important; }
+   .search-hit mark { background: #ca8a04 !important; color: #fff !important; }
+ }
     @media (max-width: 480px) {
       header h1 { font-size: 0.96rem; }
       .progress-badge, .auth-btn { font-size: 0.74rem; padding: 4px 9px; }
@@ -321,6 +332,7 @@ color-scheme: dark;
 <button class="auth-btn" id="themeToggleBtn" type="button" title="Toggle Day / Night Mode" onclick="toggleTheme()">🌙</button>
         <span class="progress-badge" id="progressBadge">0/0 (0%)</span>
         <button class="auth-btn admin-btn" id="adminBtn" type="button" style="display:none;" onclick="openAdminModal()">Upload</button>
+        <button class="auth-btn" id="searchBtn" type="button" title="Search sections, cases & MCQs" onclick="openSearchModal()">🔍 Search</button>
         <button class="auth-btn" id="accountBtn" type="button" onclick="openAccountModal()">
           <span class="sync-dot" id="syncDot"></span>
           <span id="syncLabel">Account</span>
@@ -362,6 +374,16 @@ color-scheme: dark;
     </div>
   </div>
 
+  <div class="modal-backdrop" id="searchModal" onclick="if(event.target===this) closeModals()">
+    <div class="modal" style="max-width:560px;">
+      <button class="modal-close" type="button" aria-label="Close" onclick="closeModals()">×</button>
+      <h2>Deep Search</h2>
+      <p class="modal-sub">Search sections (e.g. <i>Section 53A</i>, <i>BNS 103</i>), case names, notes, or MCQs.</p>
+      <input class="auth-input" id="globalSearchInput" type="search" placeholder="Type section, doctrine, case name, or keyword..." oninput="runDeepSearch()" />
+      <div id="searchStatus" class="modal-sub" style="margin-top:8px; margin-bottom:4px;"></div>
+      <div id="searchResults" style="max-height:55vh; overflow-y:auto; margin-top:8px;"></div>
+    </div>
+  </div>
   <div class="modal-backdrop" id="accountModal" onclick="if(event.target===this) closeModals()">
     <div class="modal">
       <button class="modal-close" type="button" aria-label="Close" onclick="closeModals()">×</button>
@@ -1358,8 +1380,109 @@ box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
     function goHome() { localStorage.removeItem("upj_last_topic"); localStorage.removeItem("upj_last_subtab"); document.getElementById("topicView").style.display = "none"; document.getElementById("homeView").style.display = "block"; renderDirectory(); }
     function openAccountModal() { document.getElementById("accountMsg").style.display = "none"; document.getElementById("accountModal").classList.add("open"); }
     function openAdminModal() { const m = document.getElementById("adminMsg"); m.className = "modal-msg"; m.textContent = ""; document.getElementById("adminModal").classList.add("open"); }
-    function closeModals() { document.getElementById("accountModal").classList.remove("open"); document.getElementById("adminModal").classList.remove("open"); }
+    function closeModals() {
+      ["accountModal", "adminModal", "searchModal"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+      });
+    }
 
+    let deepSearchIndex = null;
+    let deepSearchLoading = false;
+
+    function stripHtmlText(h) {
+      return String(h || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function collectLinkedTopics(nodes, secKey, out) {
+      (nodes || []).forEach(n => {
+        if (n.topicId) out.push({ node: n, secKey });
+        if (n.children && n.children.length) collectLinkedTopics(n.children, secKey, out);
+      });
+    }
+
+    async function openSearchModal() {
+      document.getElementById("searchModal").classList.add("open");
+      const input = document.getElementById("globalSearchInput");
+      setTimeout(() => input.focus(), 50);
+
+      if (deepSearchIndex || deepSearchLoading || !directoryTree || !window.upjCloud) return;
+      deepSearchLoading = true;
+      const status = document.getElementById("searchStatus");
+      const linked = [];
+      Object.keys(directoryTree).forEach(k => collectLinkedTopics(directoryTree[k].children || [], k, linked));
+      status.textContent = `Indexing ${linked.length} uploaded topics (one-time per session)...`;
+
+      const built = [];
+      for (const item of linked) {
+        try {
+          const data = await window.upjCloud.loadTopic(item.node.topicId);
+          if (!data) continue;
+          const base = { node: item.node, secKey: item.secKey, title: item.node.title };
+          if (data.index) built.push({ ...base, tabId: "index", where: "Index", text: stripHtmlText(data.index) });
+          if (data.notes) built.push({ ...base, tabId: "theory", where: "Notes", text: stripHtmlText(data.notes) });
+          if (data.shortNotes) built.push({ ...base, tabId: "short_notes", where: "Short Notes", text: stripHtmlText(data.shortNotes) });
+          if (data.judgments) built.push({ ...base, tabId: "judgments", where: "Judgments", text: stripHtmlText(data.judgments) });
+          (Array.isArray(data.pyqs) ? data.pyqs : []).forEach(q => {
+            built.push({ ...base, tabId: "pyqs", where: `PYQ (${q.id || ""})`, text: stripHtmlText(`${q.ref || ""} ${q.question || ""} ${(q.options || []).join(" ")} ${q.explanation || ""}`) });
+          });
+          const prac = Array.isArray(data.practice) ? data.practice : (Array.isArray(data.practise) ? data.practise : []);
+          prac.forEach(q => {
+            built.push({ ...base, tabId: "practice", where: `Practice (${q.id || ""})`, text: stripHtmlText(`${q.ref || ""} ${q.question || ""} ${(q.options || []).join(" ")} ${q.explanation || ""}`) });
+          });
+        } catch (e) {}
+      }
+      deepSearchIndex = built;
+      deepSearchLoading = false;
+      status.textContent = `Ready — searching across ${linked.length} topics.`;
+      if (input.value.trim()) runDeepSearch();
+    }
+
+    function runDeepSearch() {
+      const q = document.getElementById("globalSearchInput").value.trim().toLowerCase();
+      const box = document.getElementById("searchResults");
+      const status = document.getElementById("searchStatus");
+      box.innerHTML = "";
+      if (!q || q.length < 2) { status.textContent = deepSearchIndex ? "Type at least 2 characters to search." : status.textContent; return; }
+      if (!deepSearchIndex) return;
+
+      const hits = [];
+      for (const entry of deepSearchIndex) {
+        const idx = entry.text.toLowerCase().indexOf(q);
+        if (idx !== -1 || entry.title.toLowerCase().includes(q)) {
+          hits.push({ entry, idx });
+          if (hits.length >= 40) break;
+        }
+      }
+      status.textContent = hits.length ? `Showing ${hits.length} match${hits.length === 1 ? "" : "es"}${hits.length === 40 ? " (top 40)" : ""}.` : `No matches found for "${q}".`;
+
+      hits.forEach(({ entry, idx }) => {
+        const start = Math.max(0, idx - 55);
+        const end = Math.min(entry.text.length, (idx === -1 ? 0 : idx) + q.length + 95);
+        const raw = (start > 0 ? "…" : "") + entry.text.slice(start, end) + (end < entry.text.length ? "…" : "");
+        const safe = escapeHtml(raw).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), m => `<mark>${m}</mark>`);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-hit";
+        btn.innerHTML = `<div class="search-hit-title">${escapeHtml(entry.title)}</div><div class="search-hit-meta">${escapeHtml(entry.secKey)} • ${escapeHtml(entry.where)}</div><div class="search-hit-snippet">${safe}</div>`;
+        btn.onclick = () => {
+          closeModals();
+          if (entry.secKey === "Recent Cases") {
+            currentCategory = "Recent Cases";
+            activeRecentCaseId = entry.node.id;
+            document.getElementById("topicView").style.display = "none";
+            document.getElementById("homeView").style.display = "block";
+            renderDirectory();
+          } else {
+            openTopic(entry.node, entry.secKey).then(() => {
+              if (activeTabPanels[entry.tabId]) switchSubTab(entry.tabId, null);
+            });
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
     window.upjApp = {
       getState: () => ({ completedTopics, mcqStreaks }),
       setDirectoryFromDoc: (d) => {
