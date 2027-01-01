@@ -901,7 +901,7 @@ color-scheme: dark;
           meta.appendChild(pill);
         } else if (completedTopics.includes(node.topicId || node.id)) {
           meta.innerHTML = `<span class="done-tag">✓ Done</span>`;
-        } else if (!node.topicId) {
+        } else if (!node.topicId
           meta.innerHTML = `<span class="empty-tag">Pending</span>`;
         }
 
@@ -1072,7 +1072,8 @@ localStorage.setItem("upj_last_topic", node.id);
       updateCompleteBtn();
       window.scrollTo(0, 0);
 
-      if (!node.topicId) {
+      const resolvedId = node.topicId || node.id;
+if (!resolvedId) {
         if (node.tabProfile === "lang3") {
           cfg.tabs.forEach(t => renderLanguageTab(activeTabPanels[t.id], t.dataKey, null));
         } else {
@@ -1085,7 +1086,7 @@ localStorage.setItem("upj_last_topic", node.id);
       const first = activeTabPanels[cfg.tabs[0].id];
       if (first) first.innerHTML = "<p><i>Loading topic...</i></p>";
       try {
-        const full = await window.upjCloud.loadTopic(node.topicId);
+        const full = await window.upjCloud.loadTopic(resolvedId);
         if (!currentNode || currentNode.id !== node.id) return;
         if (!full) { Object.values(activeTabPanels).forEach(p => { p.innerHTML = "<p><i>Topic content not found in Firestore.</i></p>"; }); return; }
         renderLoadedTopicPanels(cfg.tabs, full);
