@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="googlebot" content="noindex, nofollow" />
-  <title>UP Judiciary Prep</title>
+  <title>UP CJ Prep</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #f4f6f8; color: #1e293b; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
@@ -180,7 +180,7 @@
       .tree-children { margin-left: 8px; padding-left: 8px; }
     }
     /* Automatic Browser / Phone Dark Mode */
-@media (prefers-color-scheme: dark) {
+body.dark-mode {
   .match-table,
       .rich-content table {
         background: #1e293b !important;
@@ -312,8 +312,10 @@
 
   <div id="appScreen" style="display:none;">
     <header>
-      <h1>UP Judiciary Prep</h1>
+      <h1 style="cursor:pointer;" onclick="goHome()">UP CJ Prep</h1>
       <div class="header-right">
+        <button class="auth-btn" type="button" title="Go to Top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="auth-btn" id="themeToggleBtn" type="button" title="Toggle Day / Night Mode" onclick="toggleTheme()">🌙</button>
         <span class="progress-badge" id="progressBadge">0/0 (0%)</span>
         <button class="auth-btn admin-btn" id="adminBtn" type="button" style="display:none;" onclick="openAdminModal()">Upload</button>
         <button class="auth-btn" id="accountBtn" type="button" onclick="openAccountModal()">
@@ -1335,6 +1337,20 @@ box.appendChild(tBtn); box.appendChild(exp); div.appendChild(box);
       if (i > -1) completedTopics.splice(i, 1); else completedTopics.push(currentTrackId);
       saveLocalAndSync(); updateCompleteBtn(); updateProgress();
     }
+    function toggleTheme() {
+  const isDark = document.body.classList.toggle("dark-mode");
+  localStorage.setItem("upj_theme", isDark ? "dark" : "light");
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+}
+(function applySavedTheme() {
+  const saved = localStorage.getItem("upj_theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const useDark = saved ? saved === "dark" : prefersDark;
+  document.body.classList.toggle("dark-mode", useDark);
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) btn.textContent = useDark ? "☀️" : "🌙";
+})();
     function goHome() { localStorage.removeItem("upj_last_topic"); localStorage.removeItem("upj_last_subtab"); document.getElementById("topicView").style.display = "none"; document.getElementById("homeView").style.display = "block"; renderDirectory(); }
     function openAccountModal() { document.getElementById("accountMsg").style.display = "none"; document.getElementById("accountModal").classList.add("open"); }
     function openAdminModal() { const m = document.getElementById("adminMsg"); m.className = "modal-msg"; m.textContent = ""; document.getElementById("adminModal").classList.add("open"); }
@@ -1758,9 +1774,6 @@ const payload = {
       }
     });
   </script>
-<div class="fab-group">
-  <button class="fab-btn" type="button" title="Go to Top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-  <button class="fab-btn" type="button" title="Go to Home" onclick="goHome()">⌂</button>
-</div>
+
 </body>
 </html>
